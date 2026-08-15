@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>U21MIP12 - Unit I: Foundations of Computer Integrated Manufacturing</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- MathJax CDN for LaTeX mathematical equations -->
+<script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-btn.active {
+            border-color: #2563eb;
+            color: #2563eb;
+            background-color: #eff6ff;
+        }
+        .blink-pulse {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .math-scroll {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding-bottom: 0.5rem;
+        }
+    </style>
+<link href="assets/css/cims-theme.css" rel="stylesheet"/></head>
+<body class="bg-slate-50 font-sans text-slate-800 leading-relaxed">
+<!-- Header Navigation -->
+
+<!-- Top Global Navigation Header -->
+<header class="cims-global-header">
+<div class="cims-header-container">
+<a class="cims-brand" href="index.html">
+<span class="cims-brand-badge">U21MIP12</span>
+<div class="cims-brand-title">
+<span class="cims-brand-main">Computer Integrated Systems</span>
+<span class="cims-brand-sub">B.E. Mechatronics Engineering • R2021 CBCS</span>
+</div>
+</a>
+<nav aria-label="Main Navigation">
+<ul class="cims-nav-links">
+<li class="cims-nav-item"><a href="index.html">🏠 Home</a></li>
+<li class="cims-nav-item active"><a href="cims_unit1_portal.html">Unit I</a></li>
+<li class="cims-nav-item"><a href="cims_unit2_portal.html">Unit II</a></li>
+<li class="cims-nav-item"><a href="cims_unit3_portal.html">Unit III</a></li>
+<li class="cims-nav-item"><a href="cims_unit4_portal.html">Unit IV</a></li>
+<li class="cims-nav-item"><a href="cims_unit5_portal.html">Unit V</a></li>
+<li class="cims-nav-item"><a href="index.html#simulators">⚙️ All Simulators</a></li>
+<li class="cims-nav-item"><a href="index.html#syllabus">📋 Syllabus</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<!-- Sub-Navigation & Breadcrumbs -->
+<div class="cims-unit-subnav">
+<div class="cims-subnav-container">
+<div class="cims-breadcrumbs">
+<a href="index.html">Course Portal</a>
+<span>/</span>
+<span class="text-white font-semibold">Unit I: Introduction &amp; CIM Architecture</span>
+</div>
+<div class="cims-unit-switcher-pills">
+<span class="text-xs text-slate-400 mr-1 hidden sm:inline">Jump to Unit:</span>
+<a class="cims-unit-pill active" href="cims_unit1_portal.html">U1</a>
+<a class="cims-unit-pill" href="cims_unit2_portal.html">U2</a>
+<a class="cims-unit-pill" href="cims_unit3_portal.html">U3</a>
+<a class="cims-unit-pill" href="cims_unit4_portal.html">U4</a>
+<a class="cims-unit-pill" href="cims_unit5_portal.html">U5</a>
+</div>
+</div>
+</div>
+
+<!-- Main Banner with Background Image -->
+<div class="relative bg-slate-900 text-white py-16 px-4 shadow-inner overflow-hidden">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 z-0">
+<img alt="Advanced Manufacturing" class="w-full h-full object-cover opacity-20" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&amp;fit=crop&amp;w=1920&amp;q=80"/>
+<div class="absolute inset-0 bg-gradient-to-r from-blue-900/90 to-indigo-950/90"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto">
+<div class="md:flex md:items-center md:justify-between">
+<div class="max-w-3xl">
+<span class="inline-block px-3 py-1 bg-blue-500/30 text-blue-200 rounded-md text-xs font-bold uppercase tracking-widest mb-4 border border-blue-400/30">Module Overview</span>
+<h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white drop-shadow-md">Unit I: Foundations of Computer Integrated Manufacturing</h2>
+<p class="text-lg text-slate-200 mt-5 leading-relaxed font-light max-w-2xl">
+                        An exhaustive, industrial-grade learning repository mapping theoretical architectures, quantitative production models, network standards, database mechanics, and the USA principle.
+                    </p>
+</div>
+<div class="mt-8 md:mt-0 flex flex-col items-start md:items-end space-y-3">
+<div class="text-sm text-slate-300 font-medium uppercase tracking-wider">Target Learning Levels:</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-2 bg-blue-600/80 rounded-lg text-sm font-semibold border border-blue-400 shadow-sm backdrop-blur-sm">Bloom's K2: Understand</span>
+<span class="px-4 py-2 bg-indigo-600/80 rounded-lg text-sm font-semibold border border-indigo-400 shadow-sm backdrop-blur-sm">Bloom's K3: Apply</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Syllabus & CO Section -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 -translate-y-8 relative z-20">
+<div class="bg-white rounded-2xl border border-slate-200 shadow-lg p-8">
+<h3 class="text-xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-3 flex items-center">
+<svg class="w-6 h-6 mr-2 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                Syllabus &amp; Course Outcome Alignment
+            </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm">
+<div>
+<h4 class="font-bold text-blue-700 mb-2">Syllabus Outline (Unit I):</h4>
+<p class="text-slate-600 leading-relaxed">
+                        Scope of CAD, CAM, CAD/CAM, and CIM; Historical evolution of CIM; The CIM wheel and CIM cycle; Production concepts and mathematical models (Cycle Time, Production Rate, Manufacturing Lead Time, Work-In-Process, Machine Utilization, and Availability); CIM hardware and software architectures; The Three-Step Process for CIM implementation (The USA Principle); Computers in CIM, industrial LAN/WAN networks, and advanced communication standards (MAP/TOP protocols).
+                    </p>
+</div>
+<div>
+<h4 class="font-bold text-indigo-700 mb-2">Mapped Course Outcome (CO1):</h4>
+<p class="text-slate-600 leading-relaxed mb-4">
+                        Comprehend and analyze the integration of computer-based design, planning, scheduling, execution, and communication technologies in modern manufacturing systems.
+                    </p>
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-sm">
+<span class="font-semibold text-slate-700">Curriculum standards:</span>
+<ul class="list-disc list-inside text-slate-600 space-y-1 mt-1">
+<li>K2 level assessment for system architectures and protocols</li>
+<li>K3 level assessment for quantitative production problems and break-even choices</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Navigation Tabs -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+<div class="border-b border-slate-200 overflow-x-auto">
+<nav aria-label="Tabs" class="flex flex-nowrap -mb-px space-x-2 pb-2 md:pb-0">
+<button class="tab-btn active whitespace-nowrap px-4 py-3 border-b-2 font-semibold text-sm rounded-t-lg hover:text-slate-600 hover:border-slate-300 transition-colors" id="btn-tab-scope" onclick="switchTab('tab-scope')">
+                    1. Scope &amp; Evolution
+                </button>
+<button class="tab-btn whitespace-nowrap px-4 py-3 border-b-2 font-semibold text-sm rounded-t-lg hover:text-slate-600 hover:border-slate-300 transition-colors" id="btn-tab-wheel" onclick="switchTab('tab-wheel')">
+                    2. CIM Wheel &amp; Cycle
+                </button>
+<button class="tab-btn whitespace-nowrap px-4 py-3 border-b-2 font-semibold text-sm rounded-t-lg hover:text-slate-600 hover:border-slate-300 transition-colors" id="btn-tab-math" onclick="switchTab('tab-math')">
+                    3. Production Math
+                </button>
+<button class="tab-btn whitespace-nowrap px-4 py-3 border-b-2 font-semibold text-sm rounded-t-lg hover:text-slate-600 hover:border-slate-300 transition-colors" id="btn-tab-infra" onclick="switchTab('tab-infra')">
+                    4. Infra &amp; Networks
+                </button>
+<button class="tab-btn whitespace-nowrap px-4 py-3 border-b-2 font-semibold text-sm rounded-t-lg hover:text-slate-600 hover:border-slate-300 transition-colors" id="btn-tab-usa" onclick="switchTab('tab-usa')">
+                    5. USA Implementation
+                </button>
+<button class="tab-btn whitespace-nowrap px-4 py-3 border-b-2 font-semibold text-sm rounded-t-lg hover:text-slate-600 hover:border-slate-300 text-blue-600 transition-colors" id="btn-tab-widgets" onclick="switchTab('tab-widgets')">
+                    🛠️ Simulators
+                </button>
+<button class="tab-btn whitespace-nowrap px-4 py-3 border-b-2 font-semibold text-sm rounded-t-lg hover:text-slate-600 hover:border-slate-300 text-indigo-600 transition-colors" id="btn-tab-assess" onclick="switchTab('tab-assess')">
+                    📝 Assessments
+                </button>
+</nav>
+</div>
+</div>
+<!-- Tab Contents Container -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- TAB 1: SCOPE & EVOLUTION -->
+<div class="tab-content active space-y-10" id="tab-scope">
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-12">
+<h3 class="text-3xl font-extrabold text-slate-900 tracking-tight">Scope, Evolution, and Boundaries</h3>
+<p class="text-slate-600 mt-4 leading-relaxed text-lg">
+                    To master computer-integrated manufacturing, one must first delineate the boundaries of its computer-aided subsets. Automation focuses on individual tasks; integration links those tasks into unified, continuous systems.
+                </p>
+<!-- Detailed Text Sections with Image -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mt-10">
+<div class="space-y-6">
+<div>
+<h4 class="font-bold text-slate-900 text-lg border-b border-slate-100 pb-2 mb-3">Defining the Boundaries</h4>
+<p class="text-sm text-slate-600 leading-relaxed mb-3">
+<strong>Computer-Aided Design (CAD)</strong> uses computer systems to support product definition. Its outputs include solid and surface models, engineering drawings, assemblies, dimensions, and tolerances. Modern CAD captures features, relationships, and design intent that can be reused by downstream applications.
+                            </p>
+<p class="text-sm text-slate-600 leading-relaxed mb-3">
+<strong>Computer-Aided Manufacturing (CAM)</strong> applies computer systems to manufacturing preparation and execution. Typical CAM functions include tool-path generation, NC programming, machining simulation, and robot programming. 
+                            </p>
+<p class="text-sm text-slate-600 leading-relaxed">
+<strong>CAD/CAM</strong> denotes the integration of design and manufacturing activities. Geometry created in CAD is directly utilized to generate tool paths, fixtures, and inspection programs without being redrawn.
+                            </p>
+</div>
+<div class="bg-slate-50 border border-slate-200 p-5 rounded-xl shadow-sm">
+<h5 class="font-bold text-blue-800 text-sm flex items-center">
+<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                                Key Takeaway
+                            </h5>
+<p class="text-sm text-slate-700 leading-relaxed mt-2">
+                                Automation makes an individual activity faster or more repeatable. Integration ensures that the activity receives the correct information, at the correct revision, and returns useful status to the rest of the enterprise.
+                            </p>
+</div>
+</div>
+<!-- Decorative/Context Image -->
+<div class="flex items-center justify-center">
+<div class="relative w-full h-full min-h-[300px] rounded-2xl overflow-hidden shadow-lg border border-slate-200">
+<img alt="CAD CAM Systems" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1537432376769-00f5c2f4c8d2?auto=format&amp;fit=crop&amp;w=800&amp;q=80"/>
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+<p class="text-white text-sm font-semibold">CAD/CAM Integration in Modern Engineering Workstations</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Scope Matrix Table -->
+<div class="mt-12 overflow-hidden border border-slate-200 rounded-xl shadow-sm">
+<table class="min-w-full divide-y divide-slate-200">
+<thead class="bg-slate-100">
+<tr>
+<th class="px-6 py-4 text-left text-xs font-extrabold text-slate-700 uppercase tracking-wider" scope="col">Concept</th>
+<th class="px-6 py-4 text-left text-xs font-extrabold text-slate-700 uppercase tracking-wider" scope="col">Primary Scope &amp; Boundaries</th>
+<th class="px-6 py-4 text-left text-xs font-extrabold text-slate-700 uppercase tracking-wider" scope="col">Representative Outputs &amp; Deliverables</th>
+</tr>
+</thead>
+<tbody class="bg-white divide-y divide-slate-200 text-sm">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-bold text-blue-700 whitespace-nowrap">CAD</td>
+<td class="px-6 py-4 text-slate-600 leading-relaxed">
+                                    Engineering analysis, solid geometric modeling, drafting, and assembly validation.
+                                </td>
+<td class="px-6 py-4 text-slate-600 font-mono text-xs bg-slate-50">
+                                    3D solid/surface models, engineering 2D drawings, assembly BOMs.
+                                </td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-bold text-blue-700 whitespace-nowrap">CAM</td>
+<td class="px-6 py-4 text-slate-600 leading-relaxed">
+                                    Conversion of design requirements into active production data, NC part programming, and machine toolpath simulation.
+                                </td>
+<td class="px-6 py-4 text-slate-600 font-mono text-xs bg-slate-50">
+                                    Executable G-codes, cutter-location path data, fixture set-up sheets.
+                                </td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-bold text-indigo-700 whitespace-nowrap">CAD/CAM</td>
+<td class="px-6 py-4 text-slate-600 leading-relaxed">
+                                    Bidirectional digital continuity between product geometry and manufacturing instructions, enabling change associativity.
+                                </td>
+<td class="px-6 py-4 text-slate-600 font-mono text-xs bg-slate-50">
+                                    Associative toolpaths that automatically update when dimensions change.
+                                </td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-bold text-slate-900 whitespace-nowrap">CIM</td>
+<td class="px-6 py-4 text-slate-600 leading-relaxed">
+                                    The coordination of all design, planning, scheduling, business, storage, execution, and customer support operations.
+                                </td>
+<td class="px-6 py-4 text-slate-600 font-mono text-xs bg-slate-50">
+                                    Enterprise-wide data continuity, automated order releases, closed-loop dashboards.
+                                </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- TAB 2: CIM WHEEL & CYCLE -->
+<div class="tab-content space-y-10" id="tab-wheel">
+
+<div class="mb-8 mt-6">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        Interactive Storyline Simulation: CIM Wheel Explorer
+                    </span>
+<a class="cims-btn cims-btn-secondary cims-btn-sm text-xs" href="Storylines/U21MIP12_CIM_Wheel/story.html" target="_blank">Launch Fullscreen ↗</a>
+</div>
+<div class="storyline-container">
+<iframe allowfullscreen="" src="Storylines/U21MIP12_CIM_Wheel/story.html" title="Interactive CIM Wheel Storyline Activity"></iframe>
+</div>
+</div>
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-12">
+<h3 class="text-3xl font-extrabold text-slate-900 tracking-tight">The CIM Wheel and Product Lifecycle</h3>
+<p class="text-slate-600 mt-4 leading-relaxed text-lg">
+                    The CIM Wheel acts as an analytical blueprint. Its circular shape indicates that product development and operational information flow in continuous feedback loops, grounded by a unified data core.
+                </p>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-10">
+<!-- Central Core -->
+<div class="border border-slate-200 rounded-2xl p-6 bg-white shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-2 bg-blue-500"></div>
+<div>
+<span class="inline-block px-3 py-1 bg-blue-50 text-blue-700 rounded-md text-xs font-bold uppercase tracking-wider mb-4 border border-blue-100">The Center</span>
+<h4 class="font-extrabold text-slate-900 text-xl">Integrated Information Core</h4>
+<p class="text-sm text-slate-500 mt-1 font-medium">The nervous system of the enterprise</p>
+<p class="text-sm text-slate-600 mt-4 leading-relaxed">
+                                Represents the unified database management system and communication networks. It ensures semantic agreement across all functional nodes, making certain that product identifiers and revision dates are identical everywhere.
+                            </p>
+</div>
+</div>
+<!-- Outer Sectors -->
+<div class="border border-slate-200 rounded-2xl p-6 bg-white shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-2 bg-indigo-500"></div>
+<div>
+<span class="inline-block px-3 py-1 bg-indigo-50 text-indigo-700 rounded-md text-xs font-bold uppercase tracking-wider mb-4 border border-indigo-100">The Sectors</span>
+<h4 class="font-extrabold text-slate-900 text-xl">Functional Divisions</h4>
+<p class="text-sm text-slate-500 mt-1 font-medium">Departments on the outer wheel</p>
+<ul class="list-disc list-inside text-sm text-slate-600 mt-4 space-y-2">
+<li><strong>Product Design (CAD):</strong> Modeling, kinematics.</li>
+<li><strong>Process Planning (CAPP):</strong> Work schedules.</li>
+<li><strong>Mfg Control (CAM):</strong> Shop floors, DNC.</li>
+<li><strong>Business (ERP):</strong> Sales, material planning.</li>
+</ul>
+</div>
+</div>
+<!-- Closed Cycle -->
+<div class="border border-slate-200 rounded-2xl p-6 bg-white shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-2 bg-emerald-500"></div>
+<div>
+<span class="inline-block px-3 py-1 bg-emerald-50 text-emerald-700 rounded-md text-xs font-bold uppercase tracking-wider mb-4 border border-emerald-100">The Loop</span>
+<h4 class="font-extrabold text-slate-900 text-xl">Closed Product Loop</h4>
+<p class="text-sm text-slate-500 mt-1 font-medium">Closing the feedback loop</p>
+<p class="text-sm text-slate-600 mt-4 leading-relaxed">
+                                The cycle closes when downstream evidence is fed back upstream. Recurring failure records can trigger design revisions; automated inspection logs adjust controller tolerances. This creates an adaptive learning system.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 3: PRODUCTION MATH (Fully Fixed LaTeX) -->
+<div class="tab-content space-y-10" id="tab-math">
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-12">
+<h3 class="text-3xl font-extrabold text-slate-900 tracking-tight">Quantitative Production Models</h3>
+<p class="text-slate-600 mt-4 leading-relaxed">
+                    Analyzing manufacturing systems requires solid mathematical modeling. The following formulations form the structural foundation of automated batch, job-shop, and continuous-flow operations. All formulas are rendered in strict LaTeX.
+                </p>
+<!-- Mathematical Formulations Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-10">
+<div class="border border-slate-200 rounded-2xl p-8 bg-slate-50 shadow-sm">
+<h4 class="font-extrabold text-slate-900 text-lg mb-6 border-b border-slate-200 pb-3 flex items-center">
+<svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                            Core Time &amp; Rate Equations
+                        </h4>
+<div class="space-y-6 text-sm text-slate-700">
+<div>
+<span class="font-bold text-slate-900 block mb-2">Cycle Time ($T_c$):</span>
+<p class="text-slate-600 mb-2">The actual time a part spends at a given manufacturing station:</p>
+<div class="math-scroll bg-white p-3 rounded border border-slate-200">
+                                    $$T_c = T_o + T_h + T_t$$
+                                </div>
+<p class="mt-2 text-xs text-slate-500">Where $T_o$ is processing time, $T_h$ is handling time, and $T_t$ is tool changing time.</p>
+</div>
+<div>
+<span class="font-bold text-slate-900 block mb-2">Manufacturing Lead Time ($MLT$):</span>
+<p class="text-slate-600 mb-2">Elapsed time between releasing an order and completing it:</p>
+<div class="math-scroll bg-white p-3 rounded border border-slate-200">
+                                    $$MLT = n(T_{su} + Q T_c + T_{no})$$
+                                </div>
+<p class="mt-2 text-xs text-slate-500">Where $n$ is machine count, $T_{su}$ is setup time, $Q$ is batch quantity, and $T_{no}$ is non-operation transit time.</p>
+</div>
+<div>
+<span class="font-bold text-indigo-700 block mb-2">Work-In-Process ($WIP$):</span>
+<div class="math-scroll bg-indigo-50 p-3 rounded border border-indigo-100">
+                                    $$WIP = R_p \times MLT$$
+                                </div>
+<p class="mt-2 text-xs text-slate-500">Where $R_p$ is the equivalent production rate of the line.</p>
+</div>
+</div>
+</div>
+<div class="border border-slate-200 rounded-2xl p-8 bg-slate-50 shadow-sm">
+<h4 class="font-extrabold text-slate-900 text-lg mb-6 border-b border-slate-200 pb-3 flex items-center">
+<svg class="w-5 h-5 mr-2 text-emerald-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                            Capacity, Cost &amp; Queuing Math
+                        </h4>
+<div class="space-y-6 text-sm text-slate-700">
+<div>
+<span class="font-bold text-slate-900 block mb-2">Machine Utilization ($U$) &amp; Availability ($A$):</span>
+<div class="math-scroll bg-white p-3 rounded border border-slate-200">
+                                    $$U = \frac{\text{Actual Operating Hours}}{\text{Scheduled Hours}}, \quad A = \frac{MTBF}{MTBF + MTTR}$$
+                                </div>
+</div>
+<div>
+<span class="font-bold text-slate-900 block mb-2">Break-Even Analysis ($Q_{BE}$):</span>
+<p class="text-slate-600 mb-2">Threshold where manual vs. CNC costs equalize:</p>
+<div class="math-scroll bg-white p-3 rounded border border-slate-200">
+                                    $$FC_{\text{manual}} + VC_{\text{manual}} \cdot Q = FC_{\text{CNC}} + VC_{\text{CNC}} \cdot Q$$
+                                    $$Q_{BE} = \frac{FC_{\text{CNC}} - FC_{\text{manual}}}{VC_{\text{manual}} - VC_{\text{CNC}}}$$
+                                </div>
+</div>
+<div>
+<span class="font-bold text-emerald-700 block mb-2">M/M/1 Single-Station Queue Modeling:</span>
+<div class="math-scroll bg-emerald-50 p-3 rounded border border-emerald-100">
+                                    $$\text{Traffic Intensity (Utilization): } \rho = \frac{\lambda}{\mu} \quad (\text{Stable if } \rho &lt; 1)$$
+                                    $$\text{Average parts in system: } L = \frac{\rho}{1 - \rho} = \frac{\lambda}{\mu - \lambda}$$
+                                    $$\text{Average wait time in queue: } W_q = \frac{\lambda}{\mu(\mu - \lambda)}$$
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Solved Numerical Problems -->
+<div class="mt-12 border-t border-slate-200 pt-10">
+<h4 class="font-bold text-slate-900 text-2xl mb-8">Fully Solved Engineering Problems</h4>
+<div class="space-y-8">
+<!-- Problem 1 -->
+<div class="border border-slate-200 rounded-2xl p-6 bg-white shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center mb-4">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold mr-3">1</span>
+<h5 class="text-lg font-bold text-slate-900">Lead Time &amp; WIP Calculation</h5>
+</div>
+<p class="text-sm text-slate-700 bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                A batch of 150 cast-iron parts is processed through 5 workstations in sequence. Average setup time is 3.5 hours, average cycle time is 8.0 minutes (0.1333 hours), and non-operation time is 15 hours per station. Calculate (a) MLT, (b) average hourly production rate, and (c) WIP assuming 8 active batches.
+                            </p>
+<div class="mt-5 space-y-3 text-sm text-slate-800 math-scroll">
+<p><strong>(a) Calculate MLT:</strong></p>
+<p class="pl-4">$$MLT = 5 \cdot [3.5 + (150 \cdot 0.1333) + 15.0]$$</p>
+<p class="pl-4">$$MLT = 5 \cdot [3.5 + 20.0 + 15.0] = 5 \cdot [38.5] = 192.5 \text{ hours}$$</p>
+<p class="mt-4"><strong>(b) Production Rate per Machine ($R_p$):</strong></p>
+<p class="pl-4">$$T_p = \frac{T_{su}}{Q} + T_c = \frac{3.5}{150} + 0.1333 = 0.0233 + 0.1333 = 0.1566 \text{ hr/part}$$</p>
+<p class="pl-4">$$R_p = \frac{1}{T_p} = \frac{1}{0.1566} = 6.38 \text{ parts/hour}$$</p>
+<p class="mt-4"><strong>(c) Work-In-Process (WIP):</strong></p>
+<p class="pl-4">$$WIP = \text{Batch Size} \times \text{number of active batches} = 150 \times 8 = 1200 \text{ parts}$$</p>
+</div>
+</div>
+<!-- Problem 2 -->
+<div class="border border-slate-200 rounded-2xl p-6 bg-white shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center mb-4">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-bold mr-3">2</span>
+<h5 class="text-lg font-bold text-slate-900">Break-Even Process Selection</h5>
+</div>
+<p class="text-sm text-slate-700 bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                Manual milling has fixed cost $1,500 and variable $25/part. CNC has fixed cost $18,000 and variable $4/part. Calculate the break-even point.
+                            </p>
+<div class="mt-5 space-y-3 text-sm text-slate-800 math-scroll">
+<p><strong>Calculate $Q_{BE}$:</strong></p>
+<p class="pl-4">$$1500 + 25 \cdot Q_{BE} = 18000 + 4 \cdot Q_{BE}$$</p>
+<p class="pl-4">$$Q_{BE} = \frac{16500}{21} = 785.7 \approx 786 \text{ units}$$</p>
+<div class="mt-4 bg-indigo-50 text-indigo-900 p-3 rounded border border-indigo-100">
+<strong>Conclusion:</strong> For a run of 1,000 parts, select CNC machining since $1000 &gt; 786$ (lower variable costs dominate).
+                                </div>
+</div>
+</div>
+<!-- Problem 3 -->
+<div class="border border-slate-200 rounded-2xl p-6 bg-white shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center mb-4">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold mr-3">3</span>
+<h5 class="text-lg font-bold text-slate-900">Station Congestion (M/M/1)</h5>
+</div>
+<p class="text-sm text-slate-700 bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                Arrival rate $\lambda = 12 \text{ parts/hr}$, Service rate $\mu = 15 \text{ parts/hr}$. Find utilization $\rho$, queue length $L_q$, and time in system $W$.
+                            </p>
+<div class="mt-5 space-y-3 text-sm text-slate-800 math-scroll">
+<p><strong>(a) Utilization ($\rho$):</strong></p>
+<p class="pl-4">$$\rho = \frac{\lambda}{\mu} = \frac{12}{15} = 0.80 \text{ or } 80\%$$</p>
+<p class="mt-4"><strong>(b) Queue Length ($L_q$):</strong></p>
+<p class="pl-4">$$L_q = \frac{\rho^2}{1 - \rho} = \frac{0.80^2}{1 - 0.80} = \frac{0.64}{0.20} = 3.2 \text{ parts}$$</p>
+<p class="mt-4"><strong>(c) Time in Cell ($W$):</strong></p>
+<p class="pl-4">$$W = \frac{1}{\mu - \lambda} = \frac{1}{15 - 12} = \frac{1}{3} \text{ hours} = 20 \text{ minutes}$$</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 4: INFRASTRUCTURE & NETWORKS -->
+<div class="tab-content space-y-10" id="tab-infra">
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-12">
+<h3 class="text-3xl font-extrabold text-slate-900 tracking-tight">CIM Hardware, Software, &amp; Networks</h3>
+<div class="my-8 rounded-2xl overflow-hidden shadow-lg max-h-64 relative border border-slate-200">
+<img alt="Server Infrastructure" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"/>
+<div class="absolute inset-0 bg-gradient-to-r from-slate-900/80 to-transparent flex flex-col justify-center p-8 text-white">
+<h4 class="text-2xl font-bold">Industrial Network Topology</h4>
+<p class="mt-2 text-sm max-w-md text-slate-200">Segregating decision horizons and real-time execution speeds is vital for deterministic control loops.</p>
+</div>
+</div>
+<!-- Protocol Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
+<div class="border border-blue-200 rounded-2xl p-6 bg-gradient-to-br from-blue-50 to-white shadow-sm">
+<div class="flex items-center mb-3">
+<div class="p-2 bg-blue-600 rounded-lg text-white mr-3 shadow">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h4 class="font-extrabold text-slate-900 text-xl">MAP Protocol</h4>
+</div>
+<p class="text-xs font-semibold text-blue-700 uppercase tracking-wider mb-3">IEEE 802.4 Token Bus</p>
+<p class="text-sm text-slate-600 leading-relaxed">
+                            Specifically engineered to link heterogeneous hardware on the factory floor. MAP enforces deterministic, predictable data transfer times via a token-passing mechanism across broadband cable. Real-time priorities are strictly supported, preventing collision delays during critical machine operations.
+                        </p>
+</div>
+<div class="border border-indigo-200 rounded-2xl p-6 bg-gradient-to-br from-indigo-50 to-white shadow-sm">
+<div class="flex items-center mb-3">
+<div class="p-2 bg-indigo-600 rounded-lg text-white mr-3 shadow">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m3-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h4 class="font-extrabold text-slate-900 text-xl">TOP Protocol</h4>
+</div>
+<p class="text-xs font-semibold text-indigo-700 uppercase tracking-wider mb-3">IEEE 802.3 CSMA/CD</p>
+<p class="text-sm text-slate-600 leading-relaxed">
+                            Developed specifically for administration and engineering design environments. Recognizing that office communication is highly asynchronous and bursty, TOP adopts standard Ethernet. While MAP and TOP share ISO layers 2-6, their physical layers differ to suit their operational environments.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 5: USA IMPLEMENTATION -->
+<div class="tab-content space-y-10" id="tab-usa">
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-12">
+<h3 class="text-3xl font-extrabold text-slate-900 tracking-tight text-center">The USA Principle</h3>
+<p class="text-slate-500 mt-3 text-center max-w-2xl mx-auto">Introducing automation into a chaotic manual process only causes chaos to travel faster. Follow the structured roadmap.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+<!-- Simplify -->
+<div class="relative bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-lg transition-all text-center group pt-12 mt-6">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-700 text-white rounded-2xl flex items-center justify-center font-extrabold text-3xl shadow-lg shadow-blue-500/30 group-hover:-translate-y-1 transition-transform">
+                            S
+                        </div>
+<h4 class="font-bold text-slate-900 text-xl mt-2">Simplify</h4>
+<p class="text-sm text-blue-600 font-medium mb-4">Eliminate Waste</p>
+<p class="text-sm text-slate-600 leading-relaxed">
+                            Map the complete operational sequence. Remove non-value-adding tasks, standardize product tags, and establish a stable manual baseline before applying technology.
+                        </p>
+</div>
+<!-- Automate -->
+<div class="relative bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-lg transition-all text-center group pt-12 mt-6">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 bg-gradient-to-br from-indigo-500 to-indigo-700 text-white rounded-2xl flex items-center justify-center font-extrabold text-3xl shadow-lg shadow-indigo-500/30 group-hover:-translate-y-1 transition-transform">
+                            A
+                        </div>
+<h4 class="font-bold text-slate-900 text-xl mt-2">Automate</h4>
+<p class="text-sm text-indigo-600 font-medium mb-4">Deploy Hardware</p>
+<p class="text-sm text-slate-600 leading-relaxed">
+                            Once streamlined, deploy automated tech to improve speed and safety. Install CNC lathes, robot cells, or automatic sensors for precise tracking data.
+                        </p>
+</div>
+<!-- Integrate -->
+<div class="relative bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-lg transition-all text-center group pt-12 mt-6">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 bg-gradient-to-br from-emerald-500 to-emerald-700 text-white rounded-2xl flex items-center justify-center font-extrabold text-3xl shadow-lg shadow-emerald-500/30 group-hover:-translate-y-1 transition-transform">
+                            I
+                        </div>
+<h4 class="font-bold text-slate-900 text-xl mt-2">Integrate</h4>
+<p class="text-sm text-emerald-600 font-medium mb-4">Connect Databases</p>
+<p class="text-sm text-slate-600 leading-relaxed">
+                            Link hardware elements directly into the central core. Establish interfaces for automatic toolpath delivery, dynamic scheduling, and quality feedback loops.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 6: INTERACTIVE SIMULATORS -->
+<div class="tab-content space-y-10" id="tab-widgets">
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-12">
+<h3 class="text-3xl font-extrabold text-slate-900 tracking-tight">Interactive Engineering Simulators</h3>
+<p class="text-slate-600 mt-4 leading-relaxed">Adjust parameters to analyze performance variations in real-time. Mathematics dynamically adapt.</p>
+<!-- Simulator C: M/M/1 Queue -->
+<div class="border border-slate-200 rounded-2xl p-8 bg-slate-50 mt-10 shadow-sm">
+<h4 class="font-extrabold text-slate-900 text-xl mb-6 flex items-center">
+<svg class="w-6 h-6 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        M/M/1 Queue Stability Simulator
+                    </h4>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+<div class="space-y-6">
+<div>
+<label class="block font-bold text-slate-700 mb-2">Arrival Rate ($\lambda$): <span class="text-blue-600 font-mono text-lg bg-blue-50 px-2 py-1 rounded" id="val-lambda">10</span> parts/hr</label>
+<input class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600" id="input-lambda" max="40" min="1" oninput="calculateUnit1()" type="range" value="10"/>
+</div>
+<div>
+<label class="block font-bold text-slate-700 mb-2">Service Rate ($\mu$): <span class="text-blue-600 font-mono text-lg bg-blue-50 px-2 py-1 rounded" id="val-mu">15</span> parts/hr</label>
+<input class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600" id="input-mu" max="50" min="2" oninput="calculateUnit1()" type="range" value="15"/>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-inner flex flex-col justify-center">
+<div class="space-y-4 font-mono text-sm">
+<div class="flex justify-between items-center border-b border-slate-100 pb-2">
+<span class="text-slate-600 font-sans">Traffic Intensity ($\rho$):</span>
+<span class="font-bold text-slate-800 text-lg" id="out-rho">-- %</span>
+</div>
+<div class="flex justify-between items-center border-b border-slate-100 pb-2">
+<span class="text-slate-600 font-sans">System Status:</span>
+<span class="font-bold text-emerald-600 text-lg" id="out-status">Stable</span>
+</div>
+<div class="flex justify-between items-center border-b border-slate-100 pb-2">
+<span class="text-slate-600 font-sans">Avg Parts ($L$):</span>
+<span class="font-bold text-indigo-600 text-lg" id="out-l">--</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-600 font-sans">Avg Wait ($W$):</span>
+<span class="font-bold text-indigo-600 text-lg" id="out-w">-- min</span>
+</div>
+</div>
+<div class="mt-6 p-3 bg-slate-50 border border-slate-200 rounded text-xs text-slate-500 font-sans text-center" id="u1-queue-note">
+                                Stable when $\rho = \frac{\lambda}{\mu} &lt; 1.0$
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 7: ASSESSMENTS (Condensed for brevity, LaTeX fixed) -->
+<div class="tab-content space-y-10" id="tab-assess">
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-12">
+<h3 class="text-3xl font-extrabold text-slate-900 tracking-tight">Technical Assessments</h3>
+<div class="space-y-4 mt-8">
+<!-- SB3 Example -->
+<div class="border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<button class="w-full px-6 py-4 bg-slate-50 text-left font-bold text-slate-800 flex justify-between items-center" onclick="toggleCollapse('sb-ans-3')">
+<span>Q: State the mathematical stability condition for an M/M/1 queue.</span>
+<svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="hidden p-6 text-sm text-slate-700 leading-relaxed border-t border-slate-200 bg-white math-scroll" id="sb-ans-3">
+<strong>Answer:</strong><br/><br/>
+                            For a single machine cell, the stability condition requires the traffic intensity (utilization) $\rho$ to be strictly less than 1.0:<br/><br/>
+                            $$\rho = \frac{\lambda}{\mu} &lt; 1.0 \implies \lambda &lt; \mu$$<br/>
+                            Where $\lambda$ is arrival rate and $\mu$ is service rate. If $\lambda \ge \mu$, queue length and waiting time grow infinitely.
+                        </div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Curated YouTube Learning Resources Section (Dual-Mode Resilient) -->
+<section class="cims-video-section mt-10">
+<div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+<div>
+<h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+<span>📺</span> Curated Video Lectures &amp; Visual Case Studies
+                    </h3>
+<p class="text-xs text-slate-600">Verified lecture modules aligned with Unit I syllabus topics (NPTEL / IITs / Industrial Engineering).</p>
+</div>
+<span class="text-xs font-semibold px-2.5 py-1 bg-red-100 text-red-700 rounded-full">Unit I Resources</span>
+</div>
+<div class="cims-video-grid">
+<div class="cims-video-card" data-channel="Prof. J. Ramkumar • IIT Kanpur (NPTEL)" data-title="Introduction to CIM (noc20-me44-lec01)" data-video-id="49RET0N-ITY">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=49RET0N-ITY" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="Introduction to CIM (noc20-me44-lec01)" loading="lazy" onerror="this.src='https://img.youtube.com/vi/49RET0N-ITY/mqdefault.jpg'" src="https://img.youtube.com/vi/49RET0N-ITY/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">Introduction to CIM (noc20-me44-lec01)</h4>
+<span class="cims-video-channel">Prof. J. Ramkumar • IIT Kanpur (NPTEL)</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=49RET0N-ITY" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+<div class="cims-video-card" data-channel="Prof. J. Ramkumar • IIT Kanpur (NPTEL)" data-title="CIM Evolution &amp; Architecture (noc20-me44-lec02)" data-video-id="eFU7tSld7Yc">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=eFU7tSld7Yc" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="CIM Evolution &amp; Architecture (noc20-me44-lec02)" loading="lazy" onerror="this.src='https://img.youtube.com/vi/eFU7tSld7Yc/mqdefault.jpg'" src="https://img.youtube.com/vi/eFU7tSld7Yc/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">CIM Evolution &amp; Architecture (noc20-me44-lec02)</h4>
+<span class="cims-video-channel">Prof. J. Ramkumar • IIT Kanpur (NPTEL)</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=eFU7tSld7Yc" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+<div class="cims-video-card" data-channel="Prof. G. Srinivasan • IIT Madras (nptelhrd)" data-title="Manufacturing Systems Management &amp; Metrics" data-video-id="wbLItIE-78E">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=wbLItIE-78E" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="Manufacturing Systems Management &amp; Metrics" loading="lazy" onerror="this.src='https://img.youtube.com/vi/wbLItIE-78E/mqdefault.jpg'" src="https://img.youtube.com/vi/wbLItIE-78E/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">Manufacturing Systems Management &amp; Metrics</h4>
+<span class="cims-video-channel">Prof. G. Srinivasan • IIT Madras (nptelhrd)</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=wbLItIE-78E" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Previous / Next Unit Pagination -->
+<nav aria-label="Unit Pagination" class="cims-prev-next-nav">
+<a class="cims-pagination-link prev" href="index.html">
+<span class="cims-pagination-label">← Previous</span>
+<span class="cims-pagination-target">Course Master Dashboard</span>
+</a>
+<a class="cims-pagination-link next" href="cims_unit2_portal.html">
+<span class="cims-pagination-label">Next →</span>
+<span class="cims-pagination-target">Unit II: Automated Manufacturing Systems</span>
+</a>
+</nav>
+</main>
+<!-- Footer -->
+
+<!-- Global Footer -->
+<footer class="cims-footer">
+<div class="cims-footer-container">
+<div class="cims-footer-col">
+<h4>U21MIP12 Course Portal</h4>
+<p class="text-xs text-slate-400 mb-2">Unit I: Introduction &amp; CIM Architecture</p>
+<p class="text-xs text-slate-500">Autonomous Regulations R2021 CBCS • Vertical 2</p>
+</div>
+<div class="cims-footer-col">
+<h4>Unit Navigation</h4>
+<ul class="cims-footer-links text-xs space-y-1">
+<li><a href="index.html">Course Home</a></li>
+<li><a href="cims_unit1_portal.html">Unit I: Foundations &amp; CIM Architecture</a></li>
+<li><a href="cims_unit2_portal.html">Unit II: Automated Manufacturing Systems</a></li>
+<li><a href="cims_unit3_portal.html">Unit III: Group Technology &amp; FMS</a></li>
+<li><a href="cims_unit4_portal.html">Unit IV: Process Planning &amp; CNC Precision</a></li>
+<li><a href="cims_unit5_portal.html">Unit V: Process Control &amp; AIDC</a></li>
+</ul>
+</div>
+<div class="cims-footer-col">
+<h4>Department of Mechatronics Engineering</h4>
+<p class="text-xs text-slate-400">KPR Institute of Engineering and Technology<br/>Arasur, Coimbatore – 641407</p>
+<p class="text-xs text-slate-500 mt-2">Faculty: Joel E, AP (Sl. Gr.) / Mechatronics</p>
+</div>
+</div>
+<div class="cims-footer-bottom">
+<p>© 2026–2027 KPR Institute of Engineering and Technology • U21MIP12 Computer Integrated Systems</p>
+</div>
+</footer>
+<script src="assets/js/cims-common.js"></script>
+
+<!-- Core Javascript Code (With LaTeX string fixes) -->
+<script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active', 'text-blue-600', 'text-indigo-600', 'border-blue-600'));
+            
+            document.getElementById(tabId).classList.add('active');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                if(tabId === 'tab-widgets') activeBtn.classList.add('text-blue-600');
+                if(tabId === 'tab-assess') activeBtn.classList.add('text-indigo-600');
+            }
+            
+            // Re-render MathJax when tabs switch to ensure visibility calculations are correct
+            if(window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function toggleCollapse(divId) {
+            const el = document.getElementById(divId);
+            el.classList.toggle('hidden');
+        }
+
+        function calculateUnit1() {
+            // Simulator C calculations
+            const lambda = parseFloat(document.getElementById('input-lambda').value);
+            const mu = parseFloat(document.getElementById('input-mu').value);
+
+            document.getElementById('val-lambda').innerText = lambda;
+            document.getElementById('val-mu').innerText = mu;
+
+            const rho = (lambda / mu) * 100;
+            document.getElementById('out-rho').innerText = rho.toFixed(1) + " %";
+
+            const statusBox = document.getElementById('out-status');
+            if (lambda < mu) {
+                statusBox.innerText = "Stable";
+                statusBox.className = "font-bold text-emerald-500 text-lg";
+                
+                const l = lambda / (mu - lambda);
+                const w = (1 / (mu - lambda)) * 60; // in minutes
+
+                document.getElementById('out-l').innerText = l.toFixed(2);
+                document.getElementById('out-w').innerText = w.toFixed(1) + " min";
+            } else {
+                statusBox.innerText = "UNSTABLE";
+                statusBox.className = "font-bold text-red-500 text-lg blink-pulse";
+                document.getElementById('out-l').innerText = "∞";
+                document.getElementById('out-w').innerText = "∞";
+            }
+        }
+
+        // Run calculations at start
+        calculateUnit1();
+    </script>
+</body>
+</html>

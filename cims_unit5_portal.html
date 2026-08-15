@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CIMS Student Learning Portal - Unit V: Process Control &amp; AIDC</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- MathJax CDN for dynamic LaTeX math rendering -->
+<script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-btn.active {
+            border-color: #2563eb;
+            color: #2563eb;
+            background-color: #eff6ff;
+        }
+        .math-scroll {
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
+            padding-bottom: 0.5rem;
+        }
+        /* Custom scrollbar for tabs */
+        .tabs-container::-webkit-scrollbar {
+            height: 4px;
+        }
+        .tabs-container::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+<link href="assets/css/cims-theme.css" rel="stylesheet"/></head>
+<body class="bg-slate-50 font-sans text-slate-800 leading-relaxed">
+<!-- Header Navigation -->
+
+<!-- Top Global Navigation Header -->
+<header class="cims-global-header">
+<div class="cims-header-container">
+<a class="cims-brand" href="index.html">
+<span class="cims-brand-badge">U21MIP12</span>
+<div class="cims-brand-title">
+<span class="cims-brand-main">Computer Integrated Systems</span>
+<span class="cims-brand-sub">B.E. Mechatronics Engineering • R2021 CBCS</span>
+</div>
+</a>
+<nav aria-label="Main Navigation">
+<ul class="cims-nav-links">
+<li class="cims-nav-item"><a href="index.html">🏠 Home</a></li>
+<li class="cims-nav-item"><a href="cims_unit1_portal.html">Unit I</a></li>
+<li class="cims-nav-item"><a href="cims_unit2_portal.html">Unit II</a></li>
+<li class="cims-nav-item"><a href="cims_unit3_portal.html">Unit III</a></li>
+<li class="cims-nav-item"><a href="cims_unit4_portal.html">Unit IV</a></li>
+<li class="cims-nav-item active"><a href="cims_unit5_portal.html">Unit V</a></li>
+<li class="cims-nav-item"><a href="index.html#simulators">⚙️ All Simulators</a></li>
+<li class="cims-nav-item"><a href="index.html#syllabus">📋 Syllabus</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<!-- Sub-Navigation & Breadcrumbs -->
+<div class="cims-unit-subnav">
+<div class="cims-subnav-container">
+<div class="cims-breadcrumbs">
+<a href="index.html">Course Portal</a>
+<span>/</span>
+<span class="text-white font-semibold">Unit V: Process Control, Supervision &amp; Quality</span>
+</div>
+<div class="cims-unit-switcher-pills">
+<span class="text-xs text-slate-400 mr-1 hidden sm:inline">Jump to Unit:</span>
+<a class="cims-unit-pill" href="cims_unit1_portal.html">U1</a>
+<a class="cims-unit-pill" href="cims_unit2_portal.html">U2</a>
+<a class="cims-unit-pill" href="cims_unit3_portal.html">U3</a>
+<a class="cims-unit-pill" href="cims_unit4_portal.html">U4</a>
+<a class="cims-unit-pill active" href="cims_unit5_portal.html">U5</a>
+</div>
+</div>
+</div>
+
+<!-- Hero Section -->
+<section class="relative bg-slate-900 text-white overflow-hidden shadow-lg">
+<div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&amp;w=1920&amp;auto=format&amp;fit=crop');"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-blue-900/95 via-slate-900/90 to-slate-900/80"></div>
+<div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-5">
+<span class="inline-flex items-center px-3 py-1 rounded-md text-xs font-bold bg-blue-500/20 text-blue-200 border border-blue-400/30 uppercase tracking-widest backdrop-blur-sm">Digital Manufacturing Control</span>
+<h2 class="text-3xl md:text-5xl font-extrabold tracking-tight drop-shadow-md">Process Control, Supervisor Systems &amp; AIDC</h2>
+<p class="max-w-2xl text-sm md:text-lg text-slate-300 leading-relaxed font-light">
+                Master the cyber-physical interfaces of modern mechatronics manufacturing. Explore real-time digital control loop dynamics, PLC sequencing algorithms, computer-process data acquisition, and automated quality control frameworks.
+            </p>
+</div>
+</section>
+<!-- Navigation Tabs -->
+<div class="bg-white border-b border-slate-200 sticky top-16 z-40 shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<nav aria-label="Tabs" class="flex space-x-2 py-3 overflow-x-auto tabs-container whitespace-nowrap">
+<button class="tab-btn active px-4 py-2 border border-transparent font-semibold text-sm rounded-lg transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-50" onclick="switchTab(event, 'u5-tab1')">1. Control Architectures</button>
+<button class="tab-btn px-4 py-2 border border-transparent font-semibold text-sm rounded-lg transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-50" onclick="switchTab(event, 'u5-tab2')">2. PLCs &amp; SCADA</button>
+<button class="tab-btn px-4 py-2 border border-transparent font-semibold text-sm rounded-lg transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-50" onclick="switchTab(event, 'u5-tab3')">3. DAQ Interface</button>
+<button class="tab-btn px-4 py-2 border border-transparent font-semibold text-sm rounded-lg transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-50" onclick="switchTab(event, 'u5-tab4')">4. SAR ADCs</button>
+<button class="tab-btn px-4 py-2 border border-transparent font-semibold text-sm rounded-lg transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-50" onclick="switchTab(event, 'u5-tab5')">5. AIDC &amp; Inspection</button>
+<button class="tab-btn px-4 py-2 border border-transparent font-semibold text-sm rounded-lg transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-50" onclick="switchTab(event, 'u5-tab6')">6. SPC Quality</button>
+<button class="tab-btn px-4 py-2 border border-transparent font-semibold text-sm rounded-lg transition-colors text-blue-600 hover:text-blue-800 hover:bg-blue-50" onclick="switchTab(event, 'u5-tab7')">🛠️ Simulators</button>
+<button class="tab-btn px-4 py-2 border border-transparent font-semibold text-sm rounded-lg transition-colors text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50" onclick="switchTab(event, 'u5-tab8')">📝 Assessments</button>
+</nav>
+</div>
+</div>
+<!-- Main Content Area -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-hidden">
+<!-- TAB 1: Control Architectures -->
+<section class="tab-content active space-y-8" id="u5-tab1">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+<div class="space-y-6">
+<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+<h3 class="text-2xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-3 flex items-center space-x-3">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full"></span>
+<span>Industrial Control Systems</span>
+</h3>
+<p class="text-base leading-relaxed text-slate-600 mb-6">
+                            Modern industrial process control deals with the physical and digital regulation of production variables (temperature, flow, force, position, and velocity) to meet demanding productivity, safety, and quality constraints.
+                        </p>
+<!-- Image Block -->
+<div class="relative w-full h-56 rounded-xl overflow-hidden shadow-md border border-slate-200">
+<img alt="Control Board" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&amp;w=800&amp;auto=format&amp;fit=crop"/>
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+<p class="text-white text-sm font-semibold">Real-Time Microcontroller Environment</p>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+<h4 class="text-xl font-bold text-slate-900 border-b border-slate-100 pb-3">Control Paradigms Taxonomy</h4>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-700">
+<div class="p-5 bg-slate-50 border border-slate-200 rounded-xl shadow-sm hover:shadow-md transition">
+<h5 class="font-bold text-blue-800 mb-2">1. Closed-Loop (Feedback)</h5>
+<p class="leading-relaxed text-slate-600">Continuous measurement of process variables compared with a setpoint. The error signal drives output via PID algorithms.</p>
+</div>
+<div class="p-5 bg-slate-50 border border-slate-200 rounded-xl shadow-sm hover:shadow-md transition">
+<h5 class="font-bold text-indigo-800 mb-2">2. Feedforward Control</h5>
+<p class="leading-relaxed text-slate-600">Anticipates disturbances by measuring load variations and adjusting outputs before errors manifest.</p>
+</div>
+<div class="p-5 bg-slate-50 border border-slate-200 rounded-xl shadow-sm hover:shadow-md transition">
+<h5 class="font-bold text-emerald-800 mb-2">3. Adaptive Control</h5>
+<p class="leading-relaxed text-slate-600">Self-correcting scheme that dynamically shifts parameters and adjusts controller gains to maintain stability.</p>
+</div>
+<div class="p-5 bg-slate-50 border border-slate-200 rounded-xl shadow-sm hover:shadow-md transition">
+<h5 class="font-bold text-amber-800 mb-2">4. Optimal Control</h5>
+<p class="leading-relaxed text-slate-600">Calculates inputs to minimize/maximize a cost function (e.g., max throughput vs. min tool wear).</p>
+</div>
+</div>
+</div>
+<!-- Mathematical Modeling -->
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-inner">
+<h4 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 mb-4">PID Controller Mathematics</h4>
+<div class="space-y-4 text-sm text-slate-700">
+<div>
+<p class="font-semibold mb-2">Feedback Error Equation:</p>
+<div class="math-scroll bg-white p-3 rounded-lg border border-slate-200">
+                                    $$e(t) = y_{sp}(t) - y(t)$$
+                                </div>
+</div>
+<div>
+<p class="font-semibold mb-2">Continuous-Time PID Output:</p>
+<div class="math-scroll bg-white p-3 rounded-lg border border-slate-200">
+                                    $$u(t) = K_p \left( e(t) + \frac{1}{T_i} \int_{0}^{t} e(\tau) d\tau + T_d \frac{de(t)}{dt} \right)$$
+                                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TAB 2: PLCs & SCADA -->
+<section class="tab-content space-y-8" id="u5-tab2">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+<div class="space-y-6">
+<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+<h3 class="text-2xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-3 flex items-center space-x-3">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full"></span>
+<span>Programmable Logic Controllers (PLCs)</span>
+</h3>
+<p class="text-base leading-relaxed text-slate-600 mb-6">
+                            A <strong>PLC</strong> is a ruggedized, microprocessor-based controller designed for harsh shop-floor conditions. PLCs replace hardwired relay panels with highly flexible, software-driven sequence control programs.
+                        </p>
+<div class="bg-blue-50 border border-blue-100 rounded-xl p-6">
+<h4 class="text-lg font-bold text-blue-900 mb-3">The Cyclic Scan Routine</h4>
+<p class="text-sm text-blue-800 mb-4">A PLC executes its memory sequentially in an infinite loop (1-50 ms/cycle):</p>
+<div class="space-y-3">
+<div class="bg-white p-4 rounded-lg shadow-sm border border-blue-50 flex items-start">
+<div class="bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs mr-3 shrink-0">1</div>
+<div>
+<span class="font-bold text-slate-800 text-sm">Input Scan</span>
+<p class="text-xs text-slate-600 mt-1">Reads physical sensor statuses and updates the Input Image Table memory.</p>
+</div>
+</div>
+<div class="bg-white p-4 rounded-lg shadow-sm border border-blue-50 flex items-start">
+<div class="bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs mr-3 shrink-0">2</div>
+<div>
+<span class="font-bold text-slate-800 text-sm">Program Execution</span>
+<p class="text-xs text-slate-600 mt-1">Evaluates user ladder logic sequentially to compute output control variables.</p>
+</div>
+</div>
+<div class="bg-white p-4 rounded-lg shadow-sm border border-blue-50 flex items-start">
+<div class="bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs mr-3 shrink-0">3</div>
+<div>
+<span class="font-bold text-slate-800 text-sm">Output Scan</span>
+<p class="text-xs text-slate-600 mt-1">Writes updated registers to physical output terminals, energizing actuators.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+<h4 class="text-xl font-bold text-slate-900 border-b border-slate-100 pb-3 mb-4">Supervisory Control (SCADA)</h4>
+<div class="relative w-full h-48 rounded-xl overflow-hidden shadow-md border border-slate-200 mb-6">
+<img alt="SCADA Screens" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1610491462702-42e6ecd4f8fb?q=80&amp;w=800&amp;auto=format&amp;fit=crop"/>
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+<p class="text-white text-sm font-semibold">SCADA HMI Dashboard</p>
+</div>
+</div>
+<p class="text-sm leading-relaxed text-slate-600 mb-6">
+<strong>SCADA</strong> (Supervisory Control and Data Acquisition) operates above direct machine control. It communicates with multiple networked PLCs over industrial Ethernet to supervise production cells.
+                        </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+<div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+<span class="font-bold text-slate-800">Centralized HMI</span>
+<p class="text-xs text-slate-600 mt-2">Graphical screens visualizing shop floor state, flows, and metrics in real-time.</p>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+<span class="font-bold text-slate-800">Historical Archiving</span>
+<p class="text-xs text-slate-600 mt-2">Saves sensor streams to relational databases for diagnostics and compliance.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TAB 3: Interface & DAQ -->
+<section class="tab-content space-y-8" id="u5-tab3">
+<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+<h3 class="text-2xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-3 flex items-center space-x-3">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full"></span>
+<span>Computer-Process Interfacing &amp; Data Acquisition (DAQ)</span>
+</h3>
+<p class="text-base leading-relaxed text-slate-600 mb-8 max-w-4xl">
+                    Real-world variables are continuous (analog), whereas digital control computers process discrete data. Bridging this gap requires a structured DAQ system.
+                </p>
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-inner mb-8 overflow-x-auto">
+<h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-5">Structured Signal Path</h4>
+<div class="flex items-center min-w-max space-x-4">
+<div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm text-center w-40 shrink-0">
+<span class="block text-2xl mb-2">🌡️</span>
+<span class="font-bold text-slate-700 text-sm">1. Sensor</span>
+<p class="text-[10px] text-slate-500 mt-2">Converts physical state to raw mV analog signal.</p>
+</div>
+<div class="text-slate-400 font-bold text-xl">→</div>
+<div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm text-center w-40 shrink-0">
+<span class="block text-2xl mb-2">⚡</span>
+<span class="font-bold text-slate-700 text-sm">2. Conditioner</span>
+<p class="text-[10px] text-slate-500 mt-2">Amplifies to 0-10V and filters electronic noise.</p>
+</div>
+<div class="text-slate-400 font-bold text-xl">→</div>
+<div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm text-center w-40 shrink-0">
+<span class="block text-2xl mb-2">🔀</span>
+<span class="font-bold text-slate-700 text-sm">3. MUX</span>
+<p class="text-[10px] text-slate-500 mt-2">High-speed switch routing many signals to one ADC.</p>
+</div>
+<div class="text-slate-400 font-bold text-xl">→</div>
+<div class="p-4 bg-blue-50 border border-blue-200 rounded-xl shadow-sm text-center w-40 shrink-0">
+<span class="block text-2xl mb-2">💾</span>
+<span class="font-bold text-blue-800 text-sm">4. ADC</span>
+<p class="text-[10px] text-blue-600 mt-2">Converts analog voltage to discrete binary words.</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="relative w-full h-full min-h-[250px] rounded-xl overflow-hidden shadow-md border border-slate-200">
+<img alt="DAQ Electronics" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&amp;w=800&amp;auto=format&amp;fit=crop"/>
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+<p class="text-white text-sm font-semibold">Data Acquisition Hardware Modules</p>
+</div>
+</div>
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-inner">
+<h4 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2 mb-4">Quantization Mathematics</h4>
+<div class="space-y-5 text-sm text-slate-700">
+<div>
+<p class="font-semibold mb-2">Quantization Levels ($N_q$):</p>
+<div class="math-scroll bg-white p-3 rounded-lg border border-slate-200">
+                                    $$N_q = 2^B$$
+                                </div>
+<p class="text-xs text-slate-500 mt-1">Where $B$ is the bit depth (resolution).</p>
+</div>
+<div>
+<p class="font-semibold mb-2">Quantization Resolution Step ($V_q$):</p>
+<div class="math-scroll bg-white p-3 rounded-lg border border-slate-200">
+                                    $$V_q = \frac{V_{max} - V_{min}}{2^B - 1}$$
+                                </div>
+</div>
+<div>
+<p class="font-semibold mb-2">Maximum Quantization Error ($e_q$):</p>
+<div class="math-scroll bg-white p-3 rounded-lg border border-slate-200">
+                                    $$e_q = \pm \frac{V_q}{2}$$
+                                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TAB 4: Successive Appx (SAR) -->
+<section class="tab-content space-y-8" id="u5-tab4">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+<div class="space-y-6">
+<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+<h3 class="text-2xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-3 flex items-center space-x-3">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full"></span>
+<span>SAR ADC: Binary Search Algorithm</span>
+</h3>
+<p class="text-base leading-relaxed text-slate-600 mb-6">
+                            The <strong>Successive Approximation Register (SAR)</strong> ADC is the most common hardware conversion method in industry. It resolves analog voltage into a digital word in exactly $B$ clock cycles using a highly efficient binary search.
+                        </p>
+<div class="bg-blue-50 border border-blue-200 rounded-xl p-6 shadow-sm">
+<h4 class="font-bold text-blue-900 mb-3 text-sm uppercase tracking-wider">Bit-by-Bit Logic (For Bit i = 1 to B)</h4>
+<ol class="list-decimal pl-5 space-y-3 text-sm text-slate-700">
+<li>Set Bit $i$ of the Register to 1 (subsequent bits are 0).</li>
+<li>Internal DAC converts register to trial voltage $V_{trial}$.</li>
+<li>Analog comparator evaluates input $V_{in}$:
+                                    <ul class="list-disc pl-5 mt-2 space-y-1 text-slate-600">
+<li>If $V_{in} \ge V_{trial}$: <strong>Keep Bit $i$ at 1</strong>. Add weight to $V_{current}$.</li>
+<li>If $V_{in} &lt; V_{trial}$: <strong class="text-red-600">Reset Bit $i$ to 0</strong>. $V_{current}$ stays same.</li>
+</ul>
+</li>
+<li>Advance to bit $i+1$ and repeat.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm h-full">
+<h4 class="text-xl font-bold text-slate-900 border-b border-slate-100 pb-3 mb-6">SAR Operational Mathematics</h4>
+<div class="space-y-6 text-slate-700">
+<div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+<p class="font-bold mb-3">Trial Voltage Equation:</p>
+<div class="math-scroll bg-white p-3 rounded-lg border border-slate-100">
+                                    $$V_{trial}(i) = V_{current} + \frac{V_{ref}}{2^i}$$
+                                </div>
+<p class="text-xs text-slate-500 mt-2">Where $V_{current}$ is sum of locked bits, $V_{ref}$ is full-scale voltage.</p>
+</div>
+<div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+<p class="font-bold mb-3">Conversion Time ($T_c$):</p>
+<div class="math-scroll bg-white p-3 rounded-lg border border-slate-100">
+                                    $$T_c = B \times T_{clk}$$
+                                </div>
+<p class="text-xs text-slate-500 mt-2">Constant time! Doesn't depend on input magnitude.</p>
+</div>
+<div class="bg-emerald-50 p-5 rounded-xl border border-emerald-200 flex items-center justify-between">
+<div>
+<p class="font-bold text-emerald-900 text-sm">Interactive Sandbox</p>
+<p class="text-xs text-emerald-700 mt-1">Try Simulator A to see this step-by-step!</p>
+</div>
+<button class="px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs font-bold shadow-sm hover:bg-emerald-700 transition" onclick="switchTab(event, 'u5-tab7'); setTimeout(() =&gt; switchActiveSim('sar'), 50);">Go to Sim</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TAB 5: AIDC & Inspection -->
+<section class="tab-content space-y-8" id="u5-tab5">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+<div class="space-y-6">
+<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+<h3 class="text-2xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-3 flex items-center space-x-3">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full"></span>
+<span>AIDC &amp; Quality Inspection</span>
+</h3>
+<p class="text-base leading-relaxed text-slate-600 mb-6">
+<strong>AIDC (Automatic Identification and Data Capture)</strong> automates the tracking of materials, eliminating manual entry errors. Paired with <strong>Automated Inspection</strong>, it enables 100% real-time quality verification.
+                        </p>
+<div class="grid grid-cols-1 gap-4">
+<div class="p-5 bg-slate-50 border border-slate-200 rounded-xl flex items-start">
+<div class="text-3xl mr-4">🔲</div>
+<div>
+<h5 class="font-bold text-slate-900">1. Barcodes (1D &amp; 2D)</h5>
+<p class="text-sm text-slate-600 mt-1 leading-relaxed">Optical scans of high-contrast bars/matrices. Low cost but requires direct line-of-sight and is sensitive to physical damage.</p>
+</div>
+</div>
+<div class="p-5 bg-slate-50 border border-slate-200 rounded-xl flex items-start">
+<div class="text-3xl mr-4">📡</div>
+<div>
+<h5 class="font-bold text-slate-900">2. RFID (Radio Frequency ID)</h5>
+<p class="text-sm text-slate-600 mt-1 leading-relaxed">Microchip tags transmitting wirelessly. No line-of-sight needed, can read hundreds simultaneously, supports data rewriting.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<!-- Image -->
+<div class="relative w-full h-48 rounded-xl overflow-hidden shadow-md border border-slate-200">
+<img alt="Warehouse Scanner" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?q=80&amp;w=800&amp;auto=format&amp;fit=crop"/>
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+<p class="text-white text-sm font-semibold">AIDC Inventory Management</p>
+</div>
+</div>
+<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+<h4 class="text-xl font-bold text-slate-900 border-b border-slate-100 pb-3 mb-4">Economics of Quality Control</h4>
+<p class="text-sm text-slate-600 mb-4">To justify 100% automated inspection, compare inspection cost vs. cost of failures escaping:</p>
+<div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+<div class="math-scroll bg-white p-3 rounded-lg border border-slate-100">
+                                $$C_{inspected} = C_i \quad \text{vs} \quad C_{escaped} = q \times C_f$$
+                            </div>
+<p class="font-bold text-sm text-slate-800">Break-Even Defect Rate ($q_{BE}$):</p>
+<div class="math-scroll bg-white p-3 rounded-lg border border-slate-100">
+                                $$q_{BE} = \frac{C_i}{C_f}$$
+                            </div>
+<ul class="list-disc pl-5 text-sm text-slate-600 space-y-1 mt-2">
+<li>If $q &gt; q_{BE}$: <strong>Inspect 100%</strong></li>
+<li>If $q \le q_{BE}$: <strong>No inspection needed</strong></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TAB 6: Statistical Quality (SPC) -->
+<section class="tab-content space-y-8" id="u5-tab6">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+<div class="space-y-6">
+<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+<h3 class="text-2xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-3 flex items-center space-x-3">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full"></span>
+<span>Statistical Process Control (SPC)</span>
+</h3>
+<p class="text-base leading-relaxed text-slate-600 mb-4">
+                            SPC is a mathematical methodology used to monitor and stabilize manufacturing operations by analyzing variable measurements over time.
+                        </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+<div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+<h5 class="font-bold text-slate-800 text-sm">Common Cause</h5>
+<p class="text-xs text-slate-600 mt-1">Inherent random fluctuations. Process is "in control".</p>
+</div>
+<div class="p-4 bg-red-50 border border-red-200 rounded-xl">
+<h5 class="font-bold text-red-800 text-sm">Assignable Cause</h5>
+<p class="text-xs text-red-700 mt-1">Systemic drifts, tool wear. Process is "out of control".</p>
+</div>
+</div>
+<h4 class="font-bold text-slate-900 mb-3">Control Chart Math ($3\sigma$)</h4>
+<div class="space-y-4">
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+<p class="font-bold text-sm mb-2 text-blue-800">Mean Chart ($\bar{X}$ Chart):</p>
+<div class="math-scroll bg-white p-2 rounded border border-slate-100">
+                                    $$UCL_{\bar{x}} = \bar{\bar{X}} + A_2 \bar{R}, \quad LCL_{\bar{x}} = \bar{\bar{X}} - A_2 \bar{R}$$
+                                </div>
+</div>
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+<p class="font-bold text-sm mb-2 text-indigo-800">Range Chart ($R$ Chart):</p>
+<div class="math-scroll bg-white p-2 rounded border border-slate-100">
+                                    $$UCL_{R} = D_4 \bar{R}, \quad LCL_{R} = D_3 \bar{R}$$
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<!-- Image -->
+<div class="relative w-full h-48 rounded-xl overflow-hidden shadow-md border border-slate-200">
+<img alt="Control Charts Data" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&amp;w=800&amp;auto=format&amp;fit=crop"/>
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+<p class="text-white text-sm font-semibold">Process Variation Analysis</p>
+</div>
+</div>
+<div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+<h4 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 mb-4">SPC Sizing Factors (3σ limits)</h4>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+<table class="w-full text-center text-sm">
+<thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+<tr>
+<th class="p-3">Sample Size ($n$)</th>
+<th class="p-3 text-blue-700">$A_2$</th>
+<th class="p-3 text-indigo-700">$D_3$</th>
+<th class="p-3 text-indigo-700">$D_4$</th>
+</tr>
+</thead>
+<tbody class="bg-white divide-y divide-slate-100">
+<tr class="hover:bg-slate-50">
+<td class="p-3 font-semibold">2</td>
+<td class="p-3 font-bold">1.880</td>
+<td class="p-3 text-slate-400">0</td>
+<td class="p-3 font-bold">3.267</td>
+</tr>
+<tr class="hover:bg-slate-50">
+<td class="p-3 font-semibold">3</td>
+<td class="p-3 font-bold">1.023</td>
+<td class="p-3 text-slate-400">0</td>
+<td class="p-3 font-bold">2.574</td>
+</tr>
+<tr class="hover:bg-slate-50">
+<td class="p-3 font-semibold">4</td>
+<td class="p-3 font-bold">0.729</td>
+<td class="p-3 text-slate-400">0</td>
+<td class="p-3 font-bold">2.282</td>
+</tr>
+<tr class="hover:bg-slate-50">
+<td class="p-3 font-semibold">5</td>
+<td class="p-3 font-bold">0.577</td>
+<td class="p-3 text-slate-400">0</td>
+<td class="p-3 font-bold">2.114</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TAB 7: Interactive Simulators -->
+<section class="tab-content space-y-8" id="u5-tab7">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Control Panel -->
+<div class="space-y-6">
+<!-- Simulator Select -->
+<div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+<h4 class="text-sm font-bold text-slate-900 border-b pb-3 uppercase tracking-wider">Choose Simulator Workspace</h4>
+<div class="space-y-2">
+<button class="w-full text-left p-3.5 rounded-xl text-sm font-bold transition-all border border-blue-200 bg-blue-50 text-blue-700 shadow-sm hover:shadow" id="btn-sim-sar" onclick="switchActiveSim('sar')">A: SAR ADC Encoder</button>
+<button class="w-full text-left p-3.5 rounded-xl text-sm font-bold transition-all border border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900" id="btn-sim-spc" onclick="switchActiveSim('spc')">B: SPC Control Chart</button>
+<button class="w-full text-left p-3.5 rounded-xl text-sm font-bold transition-all border border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900" id="btn-sim-eco" onclick="switchActiveSim('eco')">C: Inspection Economics</button>
+</div>
+</div>
+<!-- Simulator A Controls -->
+<div class="sim-ctrl bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5 animate-fade-in" id="ctrl-sim-sar">
+<div class="border-b border-slate-100 pb-3">
+<h4 class="text-base font-bold text-slate-900">SAR ADC Inputs</h4>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase mb-2">Input Voltage (V_in): <span class="text-blue-600 ml-2" id="sar-lbl-vin">6.25 V</span></label>
+<input class="w-full accent-blue-600" id="sar-sld-vin" max="10.0" min="0.0" oninput="runSARSim()" step="0.05" type="range" value="6.25"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase mb-2">Resolution (B): <span class="text-blue-600 ml-2" id="sar-lbl-bits">8 Bits</span></label>
+<input class="w-full accent-blue-600" id="sar-sld-bits" max="12" min="4" oninput="runSARSim()" step="1" type="range" value="8"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase mb-2">Reference Voltage (V_ref):</label>
+<input class="w-full p-2.5 border border-slate-300 rounded-lg text-sm font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none" id="sar-in-vref" onchange="runSARSim()" type="text" value="10.0"/>
+</div>
+</div>
+</div>
+<!-- Simulator B Controls -->
+<div class="sim-ctrl hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5 animate-fade-in" id="ctrl-sim-spc">
+<div class="border-b border-slate-100 pb-3">
+<h4 class="text-base font-bold text-slate-900">Process Parameters</h4>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase mb-2">Mean Shift (μ): <span class="text-blue-600 ml-2" id="spc-lbl-mean">0.0</span></label>
+<input class="w-full accent-blue-600" id="spc-sld-mean" max="3.0" min="-3.0" oninput="runSPCSim()" step="0.1" type="range" value="0.0"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase mb-2">Variance Factor (σ): <span class="text-blue-600 ml-2" id="spc-lbl-std">1.00x</span></label>
+<input class="w-full accent-blue-600" id="spc-sld-std" max="2.5" min="0.5" oninput="runSPCSim()" step="0.1" type="range" value="1.0"/>
+</div>
+</div>
+</div>
+<!-- Simulator C Controls -->
+<div class="sim-ctrl hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5 animate-fade-in" id="ctrl-sim-eco">
+<div class="border-b border-slate-100 pb-3">
+<h4 class="text-base font-bold text-slate-900">Cost Variables</h4>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase mb-2">Defect Rate (q): <span class="text-blue-600 ml-2" id="eco-lbl-q">2.5%</span></label>
+<input class="w-full accent-blue-600" id="eco-sld-q" max="0.10" min="0.001" oninput="runEcoSim()" step="0.001" type="range" value="0.025"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase mb-2">Inspection Cost (Ci): <span class="text-blue-600 ml-2" id="eco-lbl-ci">$1.20</span></label>
+<input class="w-full accent-blue-600" id="eco-sld-ci" max="5.00" min="0.10" oninput="runEcoSim()" step="0.05" type="range" value="1.20"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase mb-2">Escape Failure (Cf): <span class="text-blue-600 ml-2" id="eco-lbl-cf">$80.00</span></label>
+<input class="w-full accent-blue-600" id="eco-sld-cf" max="200" min="10" oninput="runEcoSim()" step="5" type="range" value="80"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Simulator Display Area -->
+<div class="lg:col-span-2">
+<!-- Simulator A Display -->
+<div class="sim-disp bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-8 animate-fade-in" id="display-sim-sar">
+<div class="border-b border-slate-100 pb-4 flex justify-between items-center">
+<h3 class="text-xl font-bold text-slate-900">Quantization Conversion Results</h3>
+<span class="text-xs bg-slate-100 text-slate-600 font-bold px-3 py-1 rounded-full border border-slate-200">SAR Logic</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-5 bg-blue-50 border border-blue-100 rounded-xl text-center shadow-sm">
+<span class="text-xs font-bold text-blue-800 uppercase tracking-wide">Digital Output</span>
+<div class="text-3xl font-extrabold text-blue-600 mt-2 tracking-widest break-words" id="sar-out-binary">--</div>
+</div>
+<div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-center shadow-sm">
+<span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Analog Lock</span>
+<div class="text-3xl font-extrabold text-slate-800 mt-2" id="sar-out-voltage">--</div>
+</div>
+<div class="p-5 bg-emerald-50 border border-emerald-100 rounded-xl text-center shadow-sm">
+<span class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Q-Error</span>
+<div class="text-3xl font-extrabold text-emerald-600 mt-2" id="sar-out-error">--</div>
+</div>
+</div>
+<!-- Step Log Terminal -->
+<div class="space-y-3">
+<h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Bit Search Execution trace</h4>
+<div class="bg-slate-900 text-emerald-400 p-5 rounded-xl font-mono text-xs leading-relaxed overflow-y-auto h-64 shadow-inner border border-slate-700" id="sar-log-box">
+<!-- Dynamic lines injected here -->
+</div>
+</div>
+</div>
+<!-- Simulator B Display -->
+<div class="sim-disp hidden bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-8 animate-fade-in" id="display-sim-spc">
+<div class="border-b border-slate-100 pb-4 flex justify-between items-center">
+<h3 class="text-xl font-bold text-slate-900">Dynamic Mean Control Chart (X-bar)</h3>
+<span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-full border border-emerald-200" id="spc-status-tag">Normal</span>
+</div>
+<!-- Control Chart Plots -->
+<div class="border border-slate-200 p-4 bg-slate-50 rounded-xl flex flex-col items-center shadow-inner overflow-x-auto w-full">
+<svg class="w-full min-w-[500px] h-64" id="spc-chart-svg" viewbox="0 0 500 200">
+<!-- Chart grid and bounds updated dynamically -->
+</svg>
+</div>
+<div class="grid grid-cols-3 gap-4 text-center">
+<div class="p-4 bg-red-50 border border-red-100 rounded-xl shadow-sm">
+<span class="block text-xs font-bold text-red-800 mb-1">UCL</span>
+<span class="text-xl font-extrabold text-red-600" id="spc-out-ucl">--</span>
+</div>
+<div class="p-4 bg-slate-100 border border-slate-200 rounded-xl shadow-sm">
+<span class="block text-xs font-bold text-slate-600 mb-1">CL (Mean)</span>
+<span class="text-xl font-extrabold text-slate-800" id="spc-out-cl">--</span>
+</div>
+<div class="p-4 bg-red-50 border border-red-100 rounded-xl shadow-sm">
+<span class="block text-xs font-bold text-red-800 mb-1">LCL</span>
+<span class="text-xl font-extrabold text-red-600" id="spc-out-lcl">--</span>
+</div>
+</div>
+</div>
+<!-- Simulator C Display -->
+<div class="sim-disp hidden bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-8 animate-fade-in" id="display-sim-eco">
+<div class="border-b border-slate-100 pb-4 flex justify-between items-center">
+<h3 class="text-xl font-bold text-slate-900">Inspection Economics Analytics</h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+<div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-center shadow-sm">
+<span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Inspection Cost</span>
+<div class="text-3xl font-extrabold text-slate-800 mt-2" id="eco-out-ins">--</div>
+</div>
+<div class="p-5 bg-slate-50 border border-slate-200 rounded-xl text-center shadow-sm">
+<span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Escape Cost</span>
+<div class="text-3xl font-extrabold text-slate-800 mt-2" id="eco-out-esc">--</div>
+</div>
+<div class="p-5 bg-blue-50 border border-blue-200 rounded-xl text-center shadow-sm">
+<span class="text-xs font-bold text-blue-800 uppercase tracking-wide">Break-Even (q_BE)</span>
+<div class="text-3xl font-extrabold text-blue-600 mt-2" id="eco-out-qbe">--</div>
+</div>
+</div>
+<!-- Recommendations Card -->
+<div class="p-6 rounded-xl font-semibold text-sm leading-relaxed shadow-sm border" id="eco-out-rec">
+<!-- Generated Dynamically -->
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TAB 8: Assessment Database -->
+<section class="tab-content space-y-8" id="u5-tab8">
+<div class="grid grid-cols-1 gap-10">
+<!-- Solved Quantitative Problems -->
+<div class="bg-white p-6 md:p-10 rounded-2xl border border-slate-200 shadow-sm space-y-8">
+<h3 class="text-2xl font-bold text-slate-900 border-b border-slate-100 pb-4">
+                        Step-by-Step Solved Quantitative Problems
+                    </h3>
+<!-- Solved Problem 1 -->
+<div class="p-6 bg-slate-50 border border-slate-200 rounded-xl shadow-sm space-y-6 transition hover:shadow-md">
+<div class="flex items-start">
+<span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mr-3 mt-1 shrink-0">Problem 1</span>
+<p class="text-sm text-slate-700 leading-relaxed font-medium">
+                                A 6-bit successive approximation register ADC has an input voltage range of 0 to 10.0 V ($V_{ref} = 10.0$ V). Trace the exact bit-by-bit binary search logic trial sequence and compute the final quantization error when an analog input voltage of $V_{in} = 6.45$ V is applied.
+                            </p>
+</div>
+<div class="border-t border-slate-200 pt-5 text-sm text-slate-700 space-y-4 pl-4 md:pl-16">
+<h5 class="font-bold text-slate-900 mb-3 text-lg">Step-by-Step Analytical Solution:</h5>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-4 bg-white rounded-lg border border-slate-200 shadow-sm">
+<p class="font-bold text-blue-800 mb-2">Step 1: Bit 1 (MSB)</p>
+<div class="math-scroll mb-2">$$V_{trial}(1) = \frac{10.0}{2} = 5.00 \text{ V}$$</div>
+<p class="text-xs">$6.45 \ge 5.00 \rightarrow$ <span class="font-bold text-emerald-600">Keep Bit 1 at 1</span>.</p>
+<p class="text-xs font-mono bg-slate-100 px-2 py-1 mt-1 rounded inline-block">Word: 100000 | V=5.00</p>
+</div>
+<div class="p-4 bg-white rounded-lg border border-slate-200 shadow-sm">
+<p class="font-bold text-blue-800 mb-2">Step 2: Bit 2</p>
+<div class="math-scroll mb-2">$$V_{trial}(2) = 5.00 + 2.50 = 7.50 \text{ V}$$</div>
+<p class="text-xs">$6.45 &lt; 7.50 \rightarrow$ <span class="font-bold text-red-500">Reset Bit 2 to 0</span>.</p>
+<p class="text-xs font-mono bg-slate-100 px-2 py-1 mt-1 rounded inline-block">Word: 100000 | V=5.00</p>
+</div>
+<div class="p-4 bg-white rounded-lg border border-slate-200 shadow-sm">
+<p class="font-bold text-blue-800 mb-2">Step 3: Bit 3</p>
+<div class="math-scroll mb-2">$$V_{trial}(3) = 5.00 + 1.25 = 6.25 \text{ V}$$</div>
+<p class="text-xs">$6.45 \ge 6.25 \rightarrow$ <span class="font-bold text-emerald-600">Keep Bit 3 at 1</span>.</p>
+<p class="text-xs font-mono bg-slate-100 px-2 py-1 mt-1 rounded inline-block">Word: 101000 | V=6.25</p>
+</div>
+<div class="p-4 bg-white rounded-lg border border-slate-200 shadow-sm">
+<p class="font-bold text-blue-800 mb-2">Step 4: Bit 4</p>
+<div class="math-scroll mb-2">$$V_{trial}(4) = 6.25 + 0.625 = 6.875 \text{ V}$$</div>
+<p class="text-xs">$6.45 &lt; 6.875 \rightarrow$ <span class="font-bold text-red-500">Reset Bit 4 to 0</span>.</p>
+<p class="text-xs font-mono bg-slate-100 px-2 py-1 mt-1 rounded inline-block">Word: 101000 | V=6.25</p>
+</div>
+<div class="p-4 bg-white rounded-lg border border-slate-200 shadow-sm">
+<p class="font-bold text-blue-800 mb-2">Step 5: Bit 5</p>
+<div class="math-scroll mb-2">$$V_{trial}(5) = 6.25 + 0.3125 = 6.5625 \text{ V}$$</div>
+<p class="text-xs">$6.45 &lt; 6.5625 \rightarrow$ <span class="font-bold text-red-500">Reset Bit 5 to 0</span>.</p>
+<p class="text-xs font-mono bg-slate-100 px-2 py-1 mt-1 rounded inline-block">Word: 101000 | V=6.25</p>
+</div>
+<div class="p-4 bg-white rounded-lg border border-slate-200 shadow-sm">
+<p class="font-bold text-blue-800 mb-2">Step 6: Bit 6 (LSB)</p>
+<div class="math-scroll mb-2">$$V_{trial}(6) = 6.25 + 0.15625 = 6.40625 \text{ V}$$</div>
+<p class="text-xs">$6.45 \ge 6.40625 \rightarrow$ <span class="font-bold text-emerald-600">Keep Bit 6 at 1</span>.</p>
+<p class="text-xs font-mono bg-slate-100 px-2 py-1 mt-1 rounded inline-block">Word: 101001 | V=6.40625</p>
+</div>
+</div>
+<div class="p-5 bg-blue-50 rounded-xl border border-blue-100 shadow-sm mt-4">
+<p class="font-bold text-blue-900 mb-2 text-base">Final Conclusion &amp; Error Evaluation:</p>
+<ul class="list-disc pl-5 space-y-2 text-blue-800">
+<li>Final Digital Word output: <strong class="font-mono bg-white px-2 py-0.5 rounded shadow-sm">101001</strong>.</li>
+<li>Final Analog output representation: <strong>6.40625 V</strong>.</li>
+<li>Quantization Error: $$e_q = 6.45 - 6.40625 = 0.04375 \text{ V}$$</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive MCQ Sandbox -->
+<div class="bg-white p-6 md:p-10 rounded-2xl border border-slate-200 shadow-sm space-y-8">
+<h4 class="text-xl font-bold text-slate-900 border-b border-slate-100 pb-3">Unit V Concepts Self-Assessment</h4>
+<!-- MCQ 1 -->
+<div class="space-y-4">
+<p class="text-sm font-bold text-slate-800 leading-relaxed">Q1: Which component in a Computer Process Interface DAQ sequentially connects multiple analog sensor terminals to a single ADC converter?</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm font-medium">
+<button class="p-4 text-left border border-slate-300 rounded-xl hover:bg-slate-50 hover:border-blue-300 transition-colors" onclick="checkQuiz(1, 'A', 'incorrect', 'Incorrect. Transducers convert physical parameters into electrical variables but do not handle routing.')">A) Signal Conditioner</button>
+<button class="p-4 text-left border border-slate-300 rounded-xl hover:bg-slate-50 hover:border-blue-300 transition-colors" onclick="checkQuiz(1, 'B', 'incorrect', 'Incorrect. Amplifiers scale low voltages up but do not switch between multiple sensor channels.')">B) Operational Amplifier (Op-Amp)</button>
+<button class="p-4 text-left border border-slate-300 rounded-xl hover:bg-slate-50 hover:border-blue-300 transition-colors" onclick="checkQuiz(1, 'C', 'correct', 'Correct! A multiplexer (MUX) is a high-speed electronic selector switch that routes multiple analog signals sequentially to one shared ADC.')">C) Multiplexer (MUX)</button>
+<button class="p-4 text-left border border-slate-300 rounded-xl hover:bg-slate-50 hover:border-blue-300 transition-colors" onclick="checkQuiz(1, 'D', 'incorrect', 'Incorrect. DAC units execute digital-to-analog reconstructions, which is the opposite signal path.')">D) Digital-to-Analog Converter (DAC)</button>
+</div>
+<div class="hidden" id="quiz-feedback-1"></div>
+</div>
+<div class="w-full h-px bg-slate-200"></div>
+<!-- MCQ 2 -->
+<div class="space-y-4">
+<p class="text-sm font-bold text-slate-800 leading-relaxed">Q2: Why remains the conversion time (Tc) of a Successive Approximation (SAR) ADC strictly constant regardless of input signal magnitude?</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm font-medium">
+<button class="p-4 text-left border border-slate-300 rounded-xl hover:bg-slate-50 hover:border-blue-300 transition-colors" onclick="checkQuiz(2, 'A', 'incorrect', 'Incorrect. Analog systems use variable settling configurations, whereas the digital clock dictates SAR.')">A) It scales exponentially with the input signal slope.</button>
+<button class="p-4 text-left border border-slate-300 rounded-xl hover:bg-slate-50 hover:border-blue-300 transition-colors" onclick="checkQuiz(2, 'B', 'correct', 'Correct! The SAR ADC uses a binary search sequence which checks exactly one register bit per clock cycle, concluding conversion in precisely B clock cycles.')">B) It evaluates exactly one bit per clock cycle, concluding in exactly B cycles.</button>
+<button class="p-4 text-left border border-slate-300 rounded-xl hover:bg-slate-50 hover:border-blue-300 transition-colors" onclick="checkQuiz(2, 'C', 'incorrect', 'Incorrect. Variable-count converters exist (such as dual-slope integration ADCs), but they are not SAR.')">C) It adjusts the clock frequency based on quantization comparator errors.</button>
+<button class="p-4 text-left border border-slate-300 rounded-xl hover:bg-slate-50 hover:border-blue-300 transition-colors" onclick="checkQuiz(2, 'D', 'incorrect', 'Incorrect. Conversion speed depends on the register design constraints, not input ranges.')">D) It depends on the input reference range set by operators.</button>
+</div>
+<div class="hidden" id="quiz-feedback-2"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Curated YouTube Learning Resources Section (Dual-Mode Resilient) -->
+<section class="cims-video-section mt-10">
+<div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+<div>
+<h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+<span>📺</span> Curated Video Lectures &amp; Visual Case Studies
+                    </h3>
+<p class="text-xs text-slate-600">Verified lecture modules aligned with Unit V syllabus topics (NPTEL / IITs / Industrial Engineering).</p>
+</div>
+<span class="text-xs font-semibold px-2.5 py-1 bg-red-100 text-red-700 rounded-full">Unit V Resources</span>
+</div>
+<div class="cims-video-grid">
+<div class="cims-video-card" data-channel="Instrumentation Tools / Siemens PLC" data-title="Introduction to PLC Hardware, Scan Cycles &amp; Ladder Logic" data-video-id="jzy0so3h_kc">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=jzy0so3h_kc" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="Introduction to PLC Hardware, Scan Cycles &amp; Ladder Logic" loading="lazy" onerror="this.src='https://img.youtube.com/vi/jzy0so3h_kc/mqdefault.jpg'" src="https://img.youtube.com/vi/jzy0so3h_kc/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">Introduction to PLC Hardware, Scan Cycles &amp; Ladder Logic</h4>
+<span class="cims-video-channel">Instrumentation Tools / Siemens PLC</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=jzy0so3h_kc" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+<div class="cims-video-card" data-channel="Prof. S. N. Joshi • IIT Guwahati (NPTEL)" data-title="Digital Data Acquisition (DAQ) Systems (Lec 53)" data-video-id="j83Iy1f8ECI">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=j83Iy1f8ECI" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="Digital Data Acquisition (DAQ) Systems (Lec 53)" loading="lazy" onerror="this.src='https://img.youtube.com/vi/j83Iy1f8ECI/mqdefault.jpg'" src="https://img.youtube.com/vi/j83Iy1f8ECI/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">Digital Data Acquisition (DAQ) Systems (Lec 53)</h4>
+<span class="cims-video-channel">Prof. S. N. Joshi • IIT Guwahati (NPTEL)</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=j83Iy1f8ECI" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+<div class="cims-video-card" data-channel="NPTEL IIT Bombay" data-title="Statistical Process Control: X-bar and R Control Charts (Lecture 9)" data-video-id="NsgiCkRmAAc">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=NsgiCkRmAAc" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="Statistical Process Control: X-bar and R Control Charts (Lecture 9)" loading="lazy" onerror="this.src='https://img.youtube.com/vi/NsgiCkRmAAc/mqdefault.jpg'" src="https://img.youtube.com/vi/NsgiCkRmAAc/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">Statistical Process Control: X-bar and R Control Charts (Lecture 9)</h4>
+<span class="cims-video-channel">NPTEL IIT Bombay</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=NsgiCkRmAAc" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+<div class="cims-video-card" data-channel="Industrial Automation Logistics" data-title="AIDC &amp; RFID Tracking in Modern Manufacturing Inventory" data-video-id="qE28opXzqB0">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=qE28opXzqB0" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="AIDC &amp; RFID Tracking in Modern Manufacturing Inventory" loading="lazy" onerror="this.src='https://img.youtube.com/vi/qE28opXzqB0/mqdefault.jpg'" src="https://img.youtube.com/vi/qE28opXzqB0/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">AIDC &amp; RFID Tracking in Modern Manufacturing Inventory</h4>
+<span class="cims-video-channel">Industrial Automation Logistics</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=qE28opXzqB0" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Previous / Next Unit Pagination -->
+<nav aria-label="Unit Pagination" class="cims-prev-next-nav">
+<a class="cims-pagination-link prev" href="cims_unit4_portal.html">
+<span class="cims-pagination-label">← Previous</span>
+<span class="cims-pagination-target">Unit IV: Process Planning &amp; CNC Precision</span>
+</a>
+<a class="cims-pagination-link next" href="index.html">
+<span class="cims-pagination-label">Next →</span>
+<span class="cims-pagination-target">Master Course Dashboard</span>
+</a>
+</nav>
+</main>
+<!-- Footer -->
+
+<!-- Global Footer -->
+<footer class="cims-footer">
+<div class="cims-footer-container">
+<div class="cims-footer-col">
+<h4>U21MIP12 Course Portal</h4>
+<p class="text-xs text-slate-400 mb-2">Unit V: Process Control, Supervision &amp; Quality</p>
+<p class="text-xs text-slate-500">Autonomous Regulations R2021 CBCS • Vertical 2</p>
+</div>
+<div class="cims-footer-col">
+<h4>Unit Navigation</h4>
+<ul class="cims-footer-links text-xs space-y-1">
+<li><a href="index.html">Course Home</a></li>
+<li><a href="cims_unit1_portal.html">Unit I: Foundations &amp; CIM Architecture</a></li>
+<li><a href="cims_unit2_portal.html">Unit II: Automated Manufacturing Systems</a></li>
+<li><a href="cims_unit3_portal.html">Unit III: Group Technology &amp; FMS</a></li>
+<li><a href="cims_unit4_portal.html">Unit IV: Process Planning &amp; CNC Precision</a></li>
+<li><a href="cims_unit5_portal.html">Unit V: Process Control &amp; AIDC</a></li>
+</ul>
+</div>
+<div class="cims-footer-col">
+<h4>Department of Mechatronics Engineering</h4>
+<p class="text-xs text-slate-400">KPR Institute of Engineering and Technology<br/>Arasur, Coimbatore – 641407</p>
+<p class="text-xs text-slate-500 mt-2">Faculty: Joel E, AP (Sl. Gr.) / Mechatronics</p>
+</div>
+</div>
+<div class="cims-footer-bottom">
+<p>© 2026–2027 KPR Institute of Engineering and Technology • U21MIP12 Computer Integrated Systems</p>
+</div>
+</footer>
+<script src="assets/js/cims-common.js"></script>
+
+<!-- Interactive JavaScript Controllers -->
+<script>
+        // Tab switching logic
+        function switchTab(evt, tabId) {
+            let tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+            let tabBtns = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove("active", "bg-blue-50", "bg-indigo-50");
+            }
+            
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+            
+            // Re-apply special colors if needed
+            if(tabId === 'u5-tab7') evt.currentTarget.classList.add("bg-blue-50");
+            if(tabId === 'u5-tab8') evt.currentTarget.classList.add("bg-indigo-50");
+
+            // Re-render math if switching tabs
+            if(window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Active Simulator Toggle
+        function switchActiveSim(simId) {
+            document.querySelectorAll(".sim-disp").forEach(el => el.classList.add("hidden"));
+            document.querySelectorAll(".sim-ctrl").forEach(el => el.classList.add("hidden"));
+            
+            document.getElementById("display-sim-" + simId).classList.remove("hidden");
+            document.getElementById("ctrl-sim-" + simId).classList.remove("hidden");
+
+            // Reset active button styling
+            ["sar", "spc", "eco"].forEach(id => {
+                let btn = document.getElementById("btn-sim-" + id);
+                if (id === simId) {
+                    btn.className = "w-full text-left p-3.5 rounded-xl text-sm font-bold transition-all border border-blue-200 bg-blue-50 text-blue-700 shadow-sm";
+                } else {
+                    btn.className = "w-full text-left p-3.5 rounded-xl text-sm font-bold transition-all border border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900";
+                }
+            });
+
+            if (simId === 'sar') runSARSim();
+            if (simId === 'spc') runSPCSim();
+            if (simId === 'eco') runEcoSim();
+        }
+
+        // --- SIMULATOR A: SAR EMULATOR LOGIC ---
+        function runSARSim() {
+            let vInput = parseFloat(document.getElementById("sar-sld-vin").value) || 0;
+            let bits = parseInt(document.getElementById("sar-sld-bits").value) || 8;
+            let vRef = parseFloat(document.getElementById("sar-in-vref").value) || 10.0;
+
+            document.getElementById("sar-lbl-vin").innerText = vInput.toFixed(2) + " V";
+            document.getElementById("sar-lbl-bits").innerText = bits + " Bits";
+
+            // Enforce bounds
+            if (vInput > vRef) vInput = vRef;
+
+            let binaryStr = "";
+            let currentV = 0.0;
+            let logHTML = `Bit Trial Logs (Vin = ${vInput.toFixed(3)}V, Ref = ${vRef.toFixed(2)}V, B = ${bits} bits):<br>`;
+            logHTML += `--------------------------------------------------------<br>`;
+
+            for (let i = 1; i <= bits; i++) {
+                let weight = vRef / Math.pow(2, i);
+                let testV = currentV + weight;
+                let keep = false;
+
+                if (vInput >= testV) {
+                    currentV = testV;
+                    binaryStr += "1";
+                    keep = true;
+                    logHTML += `Cycle ${i}: Try bit = 1. V_trial = ${testV.toFixed(4)}V &le; V_in &rarr; <span class='text-emerald-400 font-bold'>Lock Bit at 1</span>.<br>`;
+                } else {
+                    binaryStr += "0";
+                    logHTML += `Cycle ${i}: Try bit = 1. V_trial = ${testV.toFixed(4)}V &gt; V_in &rarr; <span class='text-red-400 font-bold'>Reset Bit to 0</span>.<br>`;
+                }
+            }
+
+            let error = vInput - currentV;
+
+            document.getElementById("sar-out-binary").innerText = binaryStr;
+            document.getElementById("sar-out-voltage").innerText = currentV.toFixed(4) + " V";
+            document.getElementById("sar-out-error").innerText = error.toFixed(4) + " V";
+            document.getElementById("sar-log-box").innerHTML = logHTML;
+        }
+
+        // --- SIMULATOR B: SPC CHART GENERATOR LOGIC ---
+        function runSPCSim() {
+            let meanShift = parseFloat(document.getElementById("spc-sld-mean").value) || 0;
+            let stdFactor = parseFloat(document.getElementById("spc-sld-std").value) || 1.0;
+
+            document.getElementById("spc-lbl-mean").innerHTML = meanShift === 0 ? "0.0 (No Shift)" : (meanShift > 0 ? "+" : "") + meanShift.toFixed(1) + " &sigma;";
+            document.getElementById("spc-lbl-std").innerText = stdFactor.toFixed(2) + "x Variance";
+
+            // Baseline calculations
+            let baselineMean = 5.00;
+            let baselineStd = 0.40;
+            let A2 = 0.729; // assume subgroups of n=4
+
+            // Calculate UCL / CL / LCL based on baseline range (R_bar = 0.957)
+            let R_bar = baselineStd * 2.059; // subgroup n=4 relationship
+            let ucl = baselineMean + A2 * R_bar;
+            let cl = baselineMean;
+            let lcl = baselineMean - A2 * R_bar;
+
+            // Generate subgroup data
+            let dataset = [4.8, 5.1, 4.9, 5.2, 5.0, 4.8, 5.1, 4.9]; // 8 baseline points
+            let pointsCount = 14;
+            let sampleMeans = [...dataset];
+
+            // Seeded random with process parameters
+            let seed = 42;
+            function random() {
+                let x = Math.sin(seed++) * 10000;
+                return x - Math.floor(x);
+            }
+
+            for (let i = 8; i < pointsCount; i++) {
+                let noise = (random() - 0.5) * 2 * (baselineStd * stdFactor);
+                let shiftedMean = baselineMean + (meanShift * baselineStd) + noise;
+                sampleMeans.push(shiftedMean);
+            }
+
+            // Render SVG chart
+            let svg = document.getElementById("spc-chart-svg");
+            let svgHTML = "";
+
+            // Bounds inside SVG (0 to 200 y, 0 to 500 x)
+            function mapY(val) {
+                let minVal = 3.2;
+                let maxVal = 6.8;
+                return 180 - ((val - minVal) / (maxVal - minVal)) * 160;
+            }
+
+            // Draw limits lines
+            svgHTML += `<line x1="40" y1="${mapY(ucl)}" x2="480" y2="${mapY(ucl)}" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" />`;
+            svgHTML += `<text x="440" y="${mapY(ucl) - 8}" fill="#dc2626" font-size="10" font-weight="bold">UCL = ${ucl.toFixed(2)}</text>`;
+
+            svgHTML += `<line x1="40" y1="${mapY(cl)}" x2="480" y2="${mapY(cl)}" stroke="#475569" stroke-width="1.5" />`;
+            svgHTML += `<text x="440" y="${mapY(cl) - 8}" fill="#475569" font-size="10" font-weight="bold">CL = ${cl.toFixed(2)}</text>`;
+
+            svgHTML += `<line x1="40" y1="${mapY(lcl)}" x2="480" y2="${mapY(lcl)}" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" />`;
+            svgHTML += `<text x="440" y="${mapY(lcl) - 8}" fill="#dc2626" font-size="10" font-weight="bold">LCL = ${lcl.toFixed(2)}</text>`;
+
+            // Draw axis line
+            svgHTML += `<line x1="40" y1="10" x2="40" y2="180" stroke="#94a3b8" stroke-width="2" />`;
+            svgHTML += `<line x1="40" y1="180" x2="480" y2="180" stroke="#94a3b8" stroke-width="2" />`;
+
+            // Plot sample mean points and lines
+            let prevX = 0, prevY = 0;
+            let outOfControlDetected = false;
+
+            for (let i = 0; i < pointsCount; i++) {
+                let x = 65 + i * 30;
+                let y = mapY(sampleMeans[i]);
+
+                // Check out of limits
+                let outOfLimits = sampleMeans[i] > ucl || sampleMeans[i] < lcl;
+                let dotColor = outOfLimits ? "#ef4444" : "#2563eb";
+                if (outOfLimits) outOfControlDetected = true;
+
+                // Line connection
+                if (i > 0) {
+                    svgHTML += `<line x1="${prevX}" y1="${prevY}" x2="${x}" y2="${y}" stroke="#94a3b8" stroke-width="1.5" />`;
+                }
+
+                svgHTML += `<circle cx="${x}" cy="${y}" r="4" fill="${dotColor}" />`;
+                svgHTML += `<text x="${x - 5}" y="195" fill="#64748b" font-size="10" font-weight="bold">${i + 1}</text>`;
+
+                prevX = x;
+                prevY = y;
+            }
+
+            svg.innerHTML = svgHTML;
+
+            // UI Text outputs
+            document.getElementById("spc-out-ucl").innerText = ucl.toFixed(3) + " V";
+            document.getElementById("spc-out-cl").innerText = cl.toFixed(3) + " V";
+            document.getElementById("spc-out-lcl").innerText = lcl.toFixed(3) + " V";
+
+            let tag = document.getElementById("spc-status-tag");
+            if (outOfControlDetected) {
+                tag.innerText = "OUT OF CONTROL SIGNAL";
+                tag.className = "text-xs bg-red-100 text-red-800 font-bold px-3 py-1 rounded-full border border-red-200 animate-pulse";
+            } else {
+                tag.innerText = "Normal Process Stable";
+                tag.className = "text-xs bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-full border border-emerald-200";
+            }
+        }
+
+        // --- SIMULATOR C: INSPECTION ECONOMICS LOGIC ---
+        function runEcoSim() {
+            let q = parseFloat(document.getElementById("eco-sld-q").value) || 0.01;
+            let ci = parseFloat(document.getElementById("eco-sld-ci").value) || 1.0;
+            let cf = parseFloat(document.getElementById("eco-sld-cf").value) || 10.0;
+
+            document.getElementById("eco-lbl-q").innerText = (q * 100).toFixed(1) + "%";
+            document.getElementById("eco-lbl-ci").innerText = "$" + ci.toFixed(2);
+            document.getElementById("eco-lbl-cf").innerText = "$" + cf.toFixed(2);
+
+            // Calculations
+            let breakEvenQ = ci / cf;
+            let inspectedCost = ci;
+            let escapeCost = q * cf;
+
+            // UI updates
+            document.getElementById("eco-out-ins").innerText = "$" + inspectedCost.toFixed(2);
+            document.getElementById("eco-out-esc").innerText = "$" + escapeCost.toFixed(2);
+            document.getElementById("eco-out-qbe").innerText = (breakEvenQ * 100).toFixed(2) + "%";
+
+            let recBox = document.getElementById("eco-out-rec");
+            if (q > breakEvenQ) {
+                recBox.innerHTML = `⚠️ <span class="uppercase tracking-wider">Recommended Action:</span> <strong>Deploy 100% Automated Quality Inspection</strong>.<br><br>The active defect rate (${(q*100).toFixed(1)}%) exceeds the break-even threshold (${(breakEvenQ*100).toFixed(2)}%), resulting in an average escape failure cost ($${escapeCost.toFixed(2)}) that is significantly greater than the cost of inspection ($${inspectedCost.toFixed(2)}).`;
+                recBox.className = "p-5 rounded-xl bg-red-50 text-red-900 border border-red-200 font-semibold text-sm leading-relaxed shadow-sm";
+            } else {
+                recBox.innerHTML = `✅ <span class="uppercase tracking-wider">Recommended Action:</span> <strong>No 100% Inspection Necessary</strong>.<br><br>The process defect rate (${(q*100).toFixed(1)}%) is within stable limits and sits below the break-even threshold (${(breakEvenQ*100).toFixed(2)}%). Escaped failure costs ($${escapeCost.toFixed(2)}) are lower than deploying full automated inspection hardware ($${inspectedCost.toFixed(2)}).`;
+                recBox.className = "p-5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 font-semibold text-sm leading-relaxed shadow-sm";
+            }
+        }
+
+        // Quiz Correction engine
+        function checkQuiz(qNum, selectedOpt, type, explanation) {
+            let feedback = document.getElementById('quiz-feedback-' + qNum);
+            feedback.classList.remove('hidden');
+            
+            if (type === 'correct') {
+                feedback.innerHTML = `<span class="font-bold text-emerald-800 text-base">✅ Correct!</span><p class="text-sm font-semibold mt-1 text-emerald-700">${explanation}</p>`;
+                feedback.className = "mt-4 p-5 rounded-xl bg-emerald-50 border border-emerald-200 shadow-sm";
+            } else {
+                feedback.innerHTML = `<span class="font-bold text-red-800 text-base">❌ Incorrect.</span><p class="text-sm font-semibold mt-1 text-red-700">${explanation}</p>`;
+                feedback.className = "mt-4 p-5 rounded-xl bg-red-50 border border-red-200 shadow-sm";
+            }
+        }
+
+        // Initializer
+        window.onload = function() {
+            runSARSim();
+            runSPCSim();
+            runEcoSim();
+        };
+    </script>
+</body>
+</html>

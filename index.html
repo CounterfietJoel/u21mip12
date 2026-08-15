@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>U21MIP12 - Computer Integrated Systems | Master Course Portal</title>
+  <meta name="description" content="Official course learning portal and simulator hub for U21MIP12 - Computer Integrated Systems, Department of Mechatronics Engineering, KPR Institute of Engineering and Technology.">
+  
+  <!-- Preconnect and Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Shared Theme CSS -->
+  <link rel="stylesheet" href="assets/css/cims-theme.css">
+  
+  <!-- Tailwind CSS (CDN with local fallback styling) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Top Global Navigation Header -->
+  <header class="cims-global-header">
+    <div class="cims-header-container">
+      <a href="index.html" class="cims-brand">
+        <span class="cims-brand-badge">U21MIP12</span>
+        <div class="cims-brand-title">
+          <span class="cims-brand-main">Computer Integrated Systems</span>
+          <span class="cims-brand-sub">B.E. Mechatronics Engineering • R2021 CBCS</span>
+        </div>
+      </a>
+      
+      <nav aria-label="Main Navigation">
+        <ul class="cims-nav-links">
+          <li class="cims-nav-item active"><a href="index.html" class="home-icon-btn">🏠 Home</a></li>
+          <li class="cims-nav-item"><a href="cims_unit1_portal.html">Unit I</a></li>
+          <li class="cims-nav-item"><a href="cims_unit2_portal.html">Unit II</a></li>
+          <li class="cims-nav-item"><a href="cims_unit3_portal.html">Unit III</a></li>
+          <li class="cims-nav-item"><a href="cims_unit4_portal.html">Unit IV</a></li>
+          <li class="cims-nav-item"><a href="cims_unit5_portal.html">Unit V</a></li>
+          <li class="cims-nav-item"><a href="#simulators">⚙️ Lab Simulators</a></li>
+          <li class="cims-nav-item"><a href="#syllabus">📋 Syllabus</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Course Container -->
+  <main class="cims-main-container">
+    
+    <!-- Hero Banner -->
+    <section class="cims-hero-banner" aria-labelledby="hero-title">
+      <div class="cims-hero-tag">Vertical 2: Design and Manufacturing • Professional Elective (PEC)</div>
+      <h1 id="hero-title" class="cims-hero-title">Computer Integrated Systems</h1>
+      <p class="cims-hero-subtitle">
+        An engineering study of manufacturing integration—connecting CAD/CAM geometry, automated production lines, material transport, group technology, computer-aided process planning, and real-time process control.
+      </p>
+      
+      <div class="cims-hero-meta-grid">
+        <div class="cims-hero-meta-item">
+          <span class="cims-hero-meta-label">Course Code</span>
+          <span class="cims-hero-meta-val">U21MIP12</span>
+        </div>
+        <div class="cims-hero-meta-item">
+          <span class="cims-hero-meta-label">Credit Distribution (L-T-P-J-C)</span>
+          <span class="cims-hero-meta-val">3 - 0 - 0 - 0 - 3 (45 Periods)</span>
+        </div>
+        <div class="cims-hero-meta-item">
+          <span class="cims-hero-meta-label">Academic Year / Semester</span>
+          <span class="cims-hero-meta-val">2026–2027 • VII Semester</span>
+        </div>
+        <div class="cims-hero-meta-item">
+          <span class="cims-hero-meta-label">Faculty & Coordinator</span>
+          <span class="cims-hero-meta-val">Joel E, AP (Sl. Gr.) / Mechatronics</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Navigation Gateways to 5 Units -->
+    <section class="mb-12" aria-labelledby="units-overview-heading">
+      <div class="flex items-center justify-between mb-6 pb-2 border-b border-slate-200">
+        <div>
+          <h2 id="units-overview-heading" class="text-2xl font-bold text-slate-900">Curriculum Units & Learning Portals</h2>
+          <p class="text-sm text-slate-600">Select any unit to access detailed theoretical modules, step-by-step solved problems, interactive simulators, and assessment sandboxes.</p>
+        </div>
+        <span class="hidden md:inline-flex text-xs font-semibold uppercase tracking-wider px-3 py-1 bg-blue-50 text-blue-700 rounded-full border border-blue-200">5 Units • 45 Lecture Hours</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Unit 1 Card -->
+        <div class="cims-card cims-unit-card unit-1">
+          <div class="cims-unit-number">Unit I • 9 Periods</div>
+          <h3 class="cims-unit-heading">Introduction & CIM Architecture</h3>
+          <span class="cims-co-badge">CO1: Comprehend Integration (Understand - K2)</span>
+          <p class="text-xs text-slate-600 mb-3">CAD/CAM boundaries, CIM evolution, CIM Wheel & Cycle, mathematical models of production, MAP/TOP industrial networking, and the USA principle.</p>
+          <ul class="cims-topic-list">
+            <li>Scope of CAD, CAM, and CIM</li>
+            <li>CIM Wheel (SME Architecture) & Product Cycle</li>
+            <li>Production Models ($T_c, R_p, U, W_q$) & $M/M/1$ Queues</li>
+            <li>MAP (IEEE 802.4) & TOP (IEEE 802.3) Protocols</li>
+            <li>USA Principle (Simplify • Automate • Integrate)</li>
+          </ul>
+          <div class="mt-auto pt-3 flex flex-col gap-2">
+            <a href="cims_unit1_portal.html" class="cims-btn cims-btn-primary w-full">Launch Unit I Portal →</a>
+            <a href="Storylines/U21MIP12_CIM_Wheel/story.html" target="_blank" class="cims-btn cims-btn-secondary cims-btn-sm w-full">🎮 Interactive CIM Wheel Storyline</a>
+          </div>
+        </div>
+
+        <!-- Unit 2 Card -->
+        <div class="cims-card cims-unit-card unit-2">
+          <div class="cims-unit-number">Unit II • 9 Periods</div>
+          <h3 class="cims-unit-heading">Automated Manufacturing Systems</h3>
+          <span class="cims-co-badge">CO2: Design & Manage Automation (Apply - K3)</span>
+          <p class="text-xs text-slate-600 mb-3">Automated transfer lines, Geneva indexing, buffer reliability (Buzacott model), assembly economics, AGV fleet sizing, AS/RS storage, and Petri net deadlock control.</p>
+          <ul class="cims-topic-list">
+            <li>Transfer Lines & Geneva Rotary Mechanisms</li>
+            <li>Interstation Storage Buffers & Line Efficiency</li>
+            <li>Automated Assembly & DFAA Yield Models</li>
+            <li>10 Material Handling Principles & AGV Fleet Sizing</li>
+            <li>AS/RS Throughput & Petri Net Deadlock Avoidance</li>
+          </ul>
+          <div class="mt-auto pt-3">
+            <a href="cims_unit2_portal.html" class="cims-btn cims-btn-teal w-full">Launch Unit II Portal →</a>
+          </div>
+        </div>
+
+        <!-- Unit 3 Card -->
+        <div class="cims-card cims-unit-card unit-3">
+          <div class="cims-unit-number">Unit III • 9 Periods</div>
+          <h3 class="cims-unit-heading">Group Technology & FMS</h3>
+          <span class="cims-co-badge">CO3: Plan Flexible Manufacturing (Apply - K3)</span>
+          <p class="text-xs text-slate-600 mb-3">Part families, Opitz classification & coding, Production Flow Analysis (PFA), Rank Order Clustering (ROC), FMS architecture, Hollier sequencing, and Solberg bottleneck analysis.</p>
+          <ul class="cims-topic-list">
+            <li>Part Family Formation & Opitz 9-Digit Code</li>
+            <li>Rank Order Clustering (King's Algorithm)</li>
+            <li>Flexible Manufacturing Systems 4-Test Framework</li>
+            <li>Hollier Machine Sequencing (From-To Charts)</li>
+            <li>Solberg Bottleneck Model & System Sizing</li>
+          </ul>
+          <div class="mt-auto pt-3">
+            <a href="cims_unit3_portal.html" class="cims-btn cims-btn-primary w-full" style="background-color:#7c3aed;">Launch Unit III Portal →</a>
+          </div>
+        </div>
+
+        <!-- Unit 4 Card -->
+        <div class="cims-card cims-unit-card unit-4">
+          <div class="cims-unit-number">Unit IV • 9 Periods</div>
+          <h3 class="cims-unit-heading">Process Planning & CNC Precision</h3>
+          <span class="cims-co-badge">CO4: Process Sequencing & CAPP (Apply - K3)</span>
+          <p class="text-xs text-slate-600 mb-3">Operation sequencing with anteriority constraints, 3-2-1 locating principle, Variant/Generative CAPP, CNC lead screw resolution, and cutting parameter economics.</p>
+          <ul class="cims-topic-list">
+            <li>Operation Sequencing & Anteriority Graphs</li>
+            <li>Datum Selection & 3-2-1 Locating Principle (6 DOFs)</li>
+            <li>Variant (Retrieval) vs. Generative CAPP Logic</li>
+            <li>CNC Axis Positioning Resolution, Accuracy & Repeatability</li>
+            <li>Rotational Machining ($V_c, N, f, T_m$) Calculations</li>
+          </ul>
+          <div class="mt-auto pt-3">
+            <a href="cims_unit4_portal.html" class="cims-btn cims-btn-primary w-full" style="background-color:#d97706;">Launch Unit IV Portal →</a>
+          </div>
+        </div>
+
+        <!-- Unit 5 Card -->
+        <div class="cims-card cims-unit-card unit-5">
+          <div class="cims-unit-number">Unit V • 9 Periods</div>
+          <h3 class="cims-unit-heading">Process Control, DAQ & Quality</h3>
+          <span class="cims-co-badge">CO5: Interface Hardware & Software (Apply - K3)</span>
+          <p class="text-xs text-slate-600 mb-3">Feedback control paradigms, PLC cyclic scans, SCADA architecture, DAQ signal conditioning, SAR ADC binary search, AIDC/barcodes/RFID, and SPC ($\bar{X}$ and $R$ charts).</p>
+          <ul class="cims-topic-list">
+            <li>Feedback Control, PID Loops & Direct Digital Control (DDC)</li>
+            <li>PLC Hardware Scan Cycle & Relay Ladder Logic</li>
+            <li>Data Acquisition & SAR ADC Binary Search Algorithm</li>
+            <li>AIDC Technologies: 1D/2D Barcodes, RFID & Machine Vision</li>
+            <li>Statistical Process Control ($\bar{X}, R$ Charts) & CMMs</li>
+          </ul>
+          <div class="mt-auto pt-3">
+            <a href="cims_unit5_portal.html" class="cims-btn cims-btn-primary w-full" style="background-color:#059669;">Launch Unit V Portal →</a>
+          </div>
+        </div>
+
+        <!-- Master Interactive Suite Card -->
+        <div class="cims-card border-2 border-dashed border-blue-300 bg-blue-50/50 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Hands-on Engineering</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">Interactive Laboratory & Simulators</h3>
+            <p class="text-xs text-slate-600 mb-4">Access 12 purpose-built computational engines and visualizers directly to explore line balancing, AGV sizing, ROC matrix reordering, CNC axis resolution, SAR ADC conversion, and SPC control charts.</p>
+            <div class="space-y-1.5 text-xs text-slate-700">
+              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-600"></span> Buzacott 2-Stage Buffer Reliability Engine</div>
+              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-teal-600"></span> King's ROC Machine-Part Matrix Visualizer</div>
+              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-600"></span> CNC Axis Lead Screw Precision Calibrator</div>
+              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> Dynamic SPC $\bar{X}$ & $R$ Control Chart Generator</div>
+            </div>
+          </div>
+          <a href="#simulators" class="cims-btn cims-btn-outline w-full mt-4">Browse All Simulators ↓</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Course Objectives & Outcomes Section -->
+    <section id="syllabus" class="mb-12" aria-labelledby="obj-heading">
+      <div class="cims-grid-2">
+        
+        <!-- Course Objectives -->
+        <div class="cims-card">
+          <div class="cims-card-header">
+            <h2 id="obj-heading" class="cims-card-title">🎯 Course Objectives</h2>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">Official objectives defined by the Board of Studies (B.E. Mechatronics Engineering - R2021 CBCS):</p>
+          <ol class="space-y-2.5 text-sm text-slate-700 list-decimal list-inside">
+            <li class="pl-1"><strong>Evolution & Principles:</strong> To provide an overview of the evolution of automation, CIM, and its fundamental principles.</li>
+            <li class="pl-1"><strong>Automation & Handling:</strong> To learn the various automation tools, including various material handling and automated storage systems.</li>
+            <li class="pl-1"><strong>Cellular Systems:</strong> To train students to apply group technology and Flexible Manufacturing Systems (FMS).</li>
+            <li class="pl-1"><strong>Process Planning:</strong> To familiarize students with Computer-Aided Process Planning (CAPP) in manufacturing.</li>
+            <li class="pl-1"><strong>Integration & Control:</strong> To introduce the basics of data transaction, information integration, and real-time control in CIM.</li>
+          </ol>
+        </div>
+
+        <!-- Course Outcomes -->
+        <div class="cims-card">
+          <div class="cims-card-header">
+            <h2 class="cims-card-title">🎓 Course Outcomes (COs)</h2>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">Upon successful completion of the course, students will be able to:</p>
+          <div class="space-y-3 text-sm text-slate-700">
+            <div class="p-2.5 rounded-lg bg-blue-50/60 border border-blue-100 flex items-start gap-2">
+              <span class="font-bold text-blue-700 text-xs px-2 py-0.5 bg-blue-200 rounded">CO1</span>
+              <div><strong>Comprehend</strong> the integration of computer-based technologies in manufacturing. <span class="text-xs font-semibold text-slate-500">(Understand / K2)</span></div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-teal-50/60 border border-teal-100 flex items-start gap-2">
+              <span class="font-bold text-teal-700 text-xs px-2 py-0.5 bg-teal-200 rounded">CO2</span>
+              <div><strong>Design and manage</strong> automated manufacturing and material handling processes. <span class="text-xs font-semibold text-slate-500">(Apply / K3)</span></div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-purple-50/60 border border-purple-100 flex items-start gap-2">
+              <span class="font-bold text-purple-700 text-xs px-2 py-0.5 bg-purple-200 rounded">CO3</span>
+              <div><strong>Plan and implement</strong> flexible manufacturing systems effectively. <span class="text-xs font-semibold text-slate-500">(Apply / K3)</span></div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-amber-50/60 border border-amber-100 flex items-start gap-2">
+              <span class="font-bold text-amber-700 text-xs px-2 py-0.5 bg-amber-200 rounded">CO4</span>
+              <div><strong>Select</strong> the automation process and sequence of operations for real-world applications. <span class="text-xs font-semibold text-slate-500">(Apply / K3)</span></div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-emerald-50/60 border border-emerald-100 flex items-start gap-2">
+              <span class="font-bold text-emerald-700 text-xs px-2 py-0.5 bg-emerald-200 rounded">CO5</span>
+              <div><strong>Interface</strong> automation hardware and software for process control and data acquisition. <span class="text-xs font-semibold text-slate-500">(Apply / K3)</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CO-PO & PSO Correlation Matrix -->
+      <div class="cims-card">
+        <div class="cims-card-header">
+          <h3 class="cims-card-title">📊 CO–PO & PSO Correlation Matrix (R2021 CBCS)</h3>
+          <span class="text-xs font-semibold text-slate-500">1: Slight (Low) • 2: Moderate (Medium) • 3: Substantial (High)</span>
+        </div>
+        <div class="cims-table-wrapper">
+          <table class="cims-table cims-table-center">
+            <thead>
+              <tr>
+                <th>Course Outcome</th>
+                <th>PO1</th>
+                <th>PO2</th>
+                <th>PO3</th>
+                <th>PO4</th>
+                <th>PO5</th>
+                <th>PO6</th>
+                <th>PO7</th>
+                <th>PO8</th>
+                <th>PO9</th>
+                <th>PO10</th>
+                <th>PO11</th>
+                <th>PO12</th>
+                <th>PSO1</th>
+                <th>PSO2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold text-blue-900 text-left">CO1: Comprehend CIM Technologies</td>
+                <td>3</td><td>2</td><td>2</td><td>1</td><td>2</td><td>—</td><td>—</td><td>—</td><td>1</td><td>—</td><td>—</td><td>1</td><td>2</td><td>2</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-teal-900 text-left">CO2: Design Automated Systems</td>
+                <td>3</td><td>2</td><td>2</td><td>1</td><td>2</td><td>—</td><td>—</td><td>—</td><td>1</td><td>—</td><td>—</td><td>1</td><td>2</td><td>2</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-purple-900 text-left">CO3: Plan & Implement FMS</td>
+                <td>3</td><td>2</td><td>2</td><td>1</td><td>2</td><td>—</td><td>—</td><td>—</td><td>1</td><td>—</td><td>—</td><td>1</td><td>2</td><td>2</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-amber-900 text-left">CO4: Process Planning & CAPP</td>
+                <td>3</td><td>2</td><td>2</td><td>1</td><td>2</td><td>—</td><td>—</td><td>—</td><td>1</td><td>—</td><td>—</td><td>1</td><td>2</td><td>2</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-emerald-900 text-left">CO5: Interface Control Hardware</td>
+                <td>3</td><td>2</td><td>2</td><td>1</td><td>2</td><td>—</td><td>—</td><td>—</td><td>1</td><td>—</td><td>—</td><td>1</td><td>2</td><td>2</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Master Simulators Directory -->
+    <section id="simulators" class="mb-12" aria-labelledby="simulators-heading">
+      <div class="flex items-center justify-between mb-6 pb-2 border-b border-slate-200">
+        <div>
+          <h2 id="simulators-heading" class="text-2xl font-bold text-slate-900">⚙️ Interactive Simulators & Computational Lab Tools</h2>
+          <p class="text-sm text-slate-600">Explore interactive numerical models across all 5 units. Run parameter sweeps, verify stability conditions, and optimize manufacturing cell metrics in real time.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <!-- Sim 1 -->
+        <div class="p-4 rounded-xl border border-blue-200 bg-white shadow-sm flex flex-col justify-between hover:border-blue-400 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">Unit I Tool</span>
+              <span class="text-xs text-slate-500">Queuing Math</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base mb-1">M/M/1 Queue Stability Simulator</h4>
+            <p class="text-xs text-slate-600 mb-3">Analyzes station utilization ($\rho = \lambda / \mu$), idle probability ($P_0$), average WIP ($L$), and mean queue waiting time ($W_q$) under variable arrival rates.</p>
+          </div>
+          <a href="cims_unit1_portal.html" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1">Open Simulator in Unit I →</a>
+        </div>
+
+        <!-- Sim 2 -->
+        <div class="p-4 rounded-xl border border-teal-200 bg-white shadow-sm flex flex-col justify-between hover:border-teal-400 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">Unit II Tool</span>
+              <span class="text-xs text-slate-500">Reliability</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base mb-1">Buzacott 2-Stage Buffer Engine</h4>
+            <p class="text-xs text-slate-600 mb-3">Evaluates line efficiency ($E_b$), unbuffered efficiency ($E_0$), infinite buffer baseline ($E_\infty$), and balance delay under interstation storage buffers.</p>
+          </div>
+          <a href="cims_unit2_portal.html" class="text-xs font-semibold text-teal-600 hover:text-teal-800 flex items-center gap-1">Open Simulator in Unit II →</a>
+        </div>
+
+        <!-- Sim 3 -->
+        <div class="p-4 rounded-xl border border-teal-200 bg-white shadow-sm flex flex-col justify-between hover:border-teal-400 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">Unit II Tool</span>
+              <span class="text-xs text-slate-500">Fleet Sizing</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base mb-1">AGV Fleet Sizing & Traffic Solver</h4>
+            <p class="text-xs text-slate-600 mb-3">Calculates total delivery cycle time ($T_c$), handling rates, traffic blocking factors ($F_t$), and minimum fleet vehicles required ($n_c$).</p>
+          </div>
+          <a href="cims_unit2_portal.html" class="text-xs font-semibold text-teal-600 hover:text-teal-800 flex items-center gap-1">Open Simulator in Unit II →</a>
+        </div>
+
+        <!-- Sim 4 -->
+        <div class="p-4 rounded-xl border border-purple-200 bg-white shadow-sm flex flex-col justify-between hover:border-purple-400 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">Unit III Tool</span>
+              <span class="text-xs text-slate-500">Group Tech</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base mb-1">King's ROC Matrix Clustering Visualizer</h4>
+            <p class="text-xs text-slate-600 mb-3">Interactive machine-part incidence matrix reordering using rank-order clustering binary weights to identify part families and bottleneck machines.</p>
+          </div>
+          <a href="cims_unit3_portal.html" class="text-xs font-semibold text-purple-600 hover:text-purple-800 flex items-center gap-1">Open Simulator in Unit III →</a>
+        </div>
+
+        <!-- Sim 5 -->
+        <div class="p-4 rounded-xl border border-purple-200 bg-white shadow-sm flex flex-col justify-between hover:border-purple-400 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">Unit III Tool</span>
+              <span class="text-xs text-slate-500">Layout Optimization</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base mb-1">Hollier Heuristic Machine Cell Sequencer</h4>
+            <p class="text-xs text-slate-600 mb-3">Constructs from-to flow matrices, calculates $To/From$ ratios, and computes the optimal single-row machine placement to minimize backtracking.</p>
+          </div>
+          <a href="cims_unit3_portal.html" class="text-xs font-semibold text-purple-600 hover:text-purple-800 flex items-center gap-1">Open Simulator in Unit III →</a>
+        </div>
+
+        <!-- Sim 6 -->
+        <div class="p-4 rounded-xl border border-purple-200 bg-white shadow-sm flex flex-col justify-between hover:border-purple-400 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">Unit III Tool</span>
+              <span class="text-xs text-slate-500">FMS Capacity</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base mb-1">Solberg FMS Bottleneck Sizing Engine</h4>
+            <p class="text-xs text-slate-600 mb-3">Computes station workloads ($WL_i$), determines the critical bottleneck station ($WL^*$), and calculates maximum production rate ($R_{max}$).</p>
+          </div>
+          <a href="cims_unit3_portal.html" class="text-xs font-semibold text-purple-600 hover:text-purple-800 flex items-center gap-1">Open Simulator in Unit III →</a>
+        </div>
+
+        <!-- Sim 7 -->
+        <div class="p-4 rounded-xl border border-amber-200 bg-white shadow-sm flex flex-col justify-between hover:border-amber-400 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Unit IV Tool</span>
+              <span class="text-xs text-slate-500">CNC Precision</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base mb-1">CNC Axis Precision & Resolution Solver</h4>
+            <p class="text-xs text-slate-600 mb-3">Simulates lead screw pitch ($p$), gear ratio ($r_g$), optical encoder pulse frequency, mechanical resolution ($CR_1$), and system accuracy ($Ac$).</p>
+          </div>
+          <a href="cims_unit4_portal.html" class="text-xs font-semibold text-amber-600 hover:text-amber-800 flex items-center gap-1">Open Simulator in Unit IV →</a>
+        </div>
+
+        <!-- Sim 8 -->
+        <div class="p-4 rounded-xl border border-amber-200 bg-white shadow-sm flex flex-col justify-between hover:border-amber-400 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Unit IV Tool</span>
+              <span class="text-xs text-slate-500">Machining Math</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base mb-1">Rotational Turning & Cutting Time Solver</h4>
+            <p class="text-xs text-slate-600 mb-3">Calculates spindle rotational speed ($N$), table feed velocity ($f_r$), material removal rate ($MRR$), and machining time ($T_m$).</p>
+          </div>
+          <a href="cims_unit4_portal.html" class="text-xs font-semibold text-amber-600 hover:text-amber-800 flex items-center gap-1">Open Simulator in Unit IV →</a>
+        </div>
+
+        <!-- Sim 9 -->
+        <div class="p-4 rounded-xl border border-emerald-200 bg-white shadow-sm flex flex-col justify-between hover:border-emerald-400 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Unit V Tool</span>
+              <span class="text-xs text-slate-500">DAQ / ADC</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base mb-1">SAR ADC Binary Search Bit-by-Bit Tracer</h4>
+            <p class="text-xs text-slate-600 mb-3">Interactive successive approximation register converter tracing DAC trial voltages, comparator decisions, binary word generation, and quantization errors.</p>
+          </div>
+          <a href="cims_unit5_portal.html" class="text-xs font-semibold text-emerald-600 hover:text-emerald-800 flex items-center gap-1">Open Simulator in Unit V →</a>
+        </div>
+
+        <!-- Sim 10 -->
+        <div class="p-4 rounded-xl border border-emerald-200 bg-white shadow-sm flex flex-col justify-between hover:border-emerald-400 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Unit V Tool</span>
+              <span class="text-xs text-slate-500">SPC Quality</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base mb-1">Dynamic SPC $\bar{X}$ & $R$ Control Chart Tool</h4>
+            <p class="text-xs text-slate-600 mb-3">Generates subgroup sample averages, calculates upper/lower control limits ($UCL_{\bar{X}}, LCL_{\bar{X}}$), and detects Western Electric special-cause violations.</p>
+          </div>
+          <a href="cims_unit5_portal.html" class="text-xs font-semibold text-emerald-600 hover:text-emerald-800 flex items-center gap-1">Open Simulator in Unit V →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Authoritative Academic References Section -->
+    <section class="mb-12" aria-labelledby="references-heading">
+      <div class="cims-card">
+        <div class="cims-card-header">
+          <h2 id="references-heading" class="cims-card-title">📚 Prescribed Textbooks & Authoritative References</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700">
+          <div>
+            <h4 class="font-bold text-slate-900 mb-2 text-base">Prescribed Textbooks (Syllabus)</h4>
+            <ul class="space-y-3">
+              <li class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <span class="font-semibold text-blue-900">1. Shivanand H. K., Benal M. M., and Koti V.</span> (2006/2016)<br>
+                <em>Flexible Manufacturing System</em>, New Age International Publishers, New Delhi.
+              </li>
+              <li class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <span class="font-semibold text-blue-900">2. August-Wilhelm Scheer</span> (2012 / orig. 1988)<br>
+                <em>CIM: Computer Integrated Manufacturing — Computer Steered Industry</em>, Springer-Verlag.
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 mb-2 text-base">Authoritative Technical References</h4>
+            <ul class="space-y-3">
+              <li class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <span class="font-semibold text-blue-900">1. Mikell P. Groover</span> (4th Edition, 2014/2015)<br>
+                <em>Automation, Production Systems, and Computer-Integrated Manufacturing</em>, Prentice Hall / Pearson.
+              </li>
+              <li class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <span class="font-semibold text-blue-900">2. Venkateshwaran</span> (2013)<br>
+                <em>Computer Integrated Manufacturing</em>, PHI Learning Pvt. Ltd., New Delhi.
+              </li>
+              <li class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <span class="font-semibold text-blue-900">3. Joel E.</span> (2026–27 Revised Edition)<br>
+                <em>Computer Integrated Systems: Principles, Automation, Planning and Control</em>, KPR Institute of Engineering and Technology.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Continuous Assessment & Evaluation Structure -->
+    <section class="mb-12" aria-labelledby="eval-heading">
+      <div class="cims-card">
+        <div class="cims-card-header">
+          <h2 id="eval-heading" class="cims-card-title">📝 Evaluation Scheme & Examination Pattern</h2>
+          <span class="text-xs font-semibold text-slate-500">Total Marks: 100 • Regulation R2021 (Pattern A)</span>
+        </div>
+        <div class="cims-table-wrapper">
+          <table class="cims-table cims-table-center">
+            <thead>
+              <tr>
+                <th class="text-left">Assessment Component</th>
+                <th>Part A (MCQs)</th>
+                <th>Part B (Short Answer)</th>
+                <th>Part C (Application)</th>
+                <th>Total Scaled Marks</th>
+                <th>Target COs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold text-left">CIAT - 1 (Continuous Internal Assessment Test 1)</td>
+                <td>10</td>
+                <td>20</td>
+                <td>30</td>
+                <td><strong>60 Marks</strong></td>
+                <td>CO1 (40%), CO2 (40%), CO3 (20%)</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-left">CIAT - 2 (Continuous Internal Assessment Test 2)</td>
+                <td>10</td>
+                <td>20</td>
+                <td>30</td>
+                <td><strong>60 Marks</strong></td>
+                <td>CO3 (20%), CO4 (40%), CO5 (40%)</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-left">Assignment 1 &amp; Unit I-II Technical Reviews</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td><strong>40 Marks</strong></td>
+                <td>CO1 (50%), CO2 (50%)</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-left">Assignment 2 &amp; FMS / CAPP Case Studies</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td><strong>40 Marks</strong></td>
+                <td>CO3 (50%), CO4 (50%)</td>
+              </tr>
+              <tr class="bg-blue-50/50">
+                <td class="font-bold text-blue-900 text-left">Total CIA (Continuous Internal Assessments)</td>
+                <td colspan="3" class="text-center italic">Continuous Internal Total = 200 Marks</td>
+                <td colspan="2"><strong class="text-blue-900 font-bold">40% Final Weightage</strong></td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="font-bold text-slate-900 text-left">End Semester Examination (ESE)</td>
+                <td>20</td>
+                <td>30</td>
+                <td>50</td>
+                <td><strong>100 Marks</strong></td>
+                <td><strong class="text-slate-900 font-bold">60% Final Weightage (CO1–CO5)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="cims-footer">
+    <div class="cims-footer-container">
+      <div class="cims-footer-col">
+        <h4>U21MIP12 Portal</h4>
+        <p class="text-xs text-slate-400 mb-3">Computer Integrated Systems academic course portal, study notes, and laboratory simulation environment for B.E. Mechatronics Engineering.</p>
+        <p class="text-xs text-slate-500">Autonomous Regulations R2021 CBCS • Vertical 2</p>
+      </div>
+      <div class="cims-footer-col">
+        <h4>Unit Portals</h4>
+        <ul class="cims-footer-links text-xs space-y-1">
+          <li><a href="cims_unit1_portal.html">Unit I: Foundations &amp; CIM Architecture</a></li>
+          <li><a href="cims_unit2_portal.html">Unit II: Automated Manufacturing Systems</a></li>
+          <li><a href="cims_unit3_portal.html">Unit III: Group Technology &amp; FMS</a></li>
+          <li><a href="cims_unit4_portal.html">Unit IV: Process Planning &amp; CNC Precision</a></li>
+          <li><a href="cims_unit5_portal.html">Unit V: Process Control, DAQ &amp; Quality</a></li>
+        </ul>
+      </div>
+      <div class="cims-footer-col">
+        <h4>Interactive Media</h4>
+        <ul class="cims-footer-links text-xs space-y-1">
+          <li><a href="Storylines/U21MIP12_CIM_Wheel/story.html" target="_blank">CIM Wheel Articulate Storyline Module</a></li>
+          <li><a href="#simulators">Engineering Simulators Hub</a></li>
+          <li><a href="#syllabus">Course Outcomes &amp; Syllabus</a></li>
+        </ul>
+      </div>
+      <div class="cims-footer-col">
+        <h4>Academic Department</h4>
+        <p class="text-xs text-slate-400">Department of Mechatronics Engineering<br>KPR Institute of Engineering and Technology<br>Arasur, Coimbatore – 641407, Tamil Nadu, India</p>
+        <p class="text-xs text-slate-500 mt-2">Course Faculty: Joel E, AP (Sl. Gr.) / Mechatronics</p>
+      </div>
+    </div>
+    <div class="cims-footer-bottom">
+      <p>© 2026–2027 KPR Institute of Engineering and Technology • Department of Mechatronics Engineering. All course materials aligned with Autonomous Curriculum R2021.</p>
+    </div>
+  </footer>
+
+  <!-- Common Shared Script -->
+  <script src="assets/js/cims-common.js"></script>
+</body>
+</html>

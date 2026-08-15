@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CIMS Unit II Master Portal - Automated Production &amp; Assembly Systems</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- MathJax for LaTeX Rendering -->
+<script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-btn.active {
+            border-color: #2563eb;
+            color: #2563eb;
+            background-color: #eff6ff;
+        }
+    </style>
+<link href="assets/css/cims-theme.css" rel="stylesheet"/></head>
+<body class="bg-slate-50 font-sans text-gray-800 leading-relaxed">
+<!-- Global Header -->
+
+<!-- Top Global Navigation Header -->
+<header class="cims-global-header">
+<div class="cims-header-container">
+<a class="cims-brand" href="index.html">
+<span class="cims-brand-badge">U21MIP12</span>
+<div class="cims-brand-title">
+<span class="cims-brand-main">Computer Integrated Systems</span>
+<span class="cims-brand-sub">B.E. Mechatronics Engineering • R2021 CBCS</span>
+</div>
+</a>
+<nav aria-label="Main Navigation">
+<ul class="cims-nav-links">
+<li class="cims-nav-item"><a href="index.html">🏠 Home</a></li>
+<li class="cims-nav-item"><a href="cims_unit1_portal.html">Unit I</a></li>
+<li class="cims-nav-item active"><a href="cims_unit2_portal.html">Unit II</a></li>
+<li class="cims-nav-item"><a href="cims_unit3_portal.html">Unit III</a></li>
+<li class="cims-nav-item"><a href="cims_unit4_portal.html">Unit IV</a></li>
+<li class="cims-nav-item"><a href="cims_unit5_portal.html">Unit V</a></li>
+<li class="cims-nav-item"><a href="index.html#simulators">⚙️ All Simulators</a></li>
+<li class="cims-nav-item"><a href="index.html#syllabus">📋 Syllabus</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<!-- Sub-Navigation & Breadcrumbs -->
+<div class="cims-unit-subnav">
+<div class="cims-subnav-container">
+<div class="cims-breadcrumbs">
+<a href="index.html">Course Portal</a>
+<span>/</span>
+<span class="text-white font-semibold">Unit II: Automated Manufacturing Systems</span>
+</div>
+<div class="cims-unit-switcher-pills">
+<span class="text-xs text-slate-400 mr-1 hidden sm:inline">Jump to Unit:</span>
+<a class="cims-unit-pill" href="cims_unit1_portal.html">U1</a>
+<a class="cims-unit-pill active" href="cims_unit2_portal.html">U2</a>
+<a class="cims-unit-pill" href="cims_unit3_portal.html">U3</a>
+<a class="cims-unit-pill" href="cims_unit4_portal.html">U4</a>
+<a class="cims-unit-pill" href="cims_unit5_portal.html">U5</a>
+</div>
+</div>
+</div>
+
+<!-- Hero Banner -->
+<section class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white py-12 px-4 shadow-inner relative overflow-hidden">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(99,102,241,0.15),transparent_50%)]"></div>
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center relative z-10">
+<div class="mb-6 md:mb-0 max-w-3xl">
+<h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Unit II: Automated Production &amp; Assembly</h2>
+<p class="mt-2 text-slate-300 text-base md:text-lg">
+                    A rigorous study of rigid transfer lines, interstation storage buffers, mathematical reliability modeling, assembly systems, AGV fleet sizing, and discrete-event Petri Nets.
+                </p>
+</div>
+<div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl text-center shadow-lg">
+<div class="text-xs text-indigo-200 font-semibold uppercase tracking-wider">Course Outcome Mapping</div>
+<div class="text-2xl font-bold text-white mt-1">CO2 (Apply)</div>
+<div class="text-xs text-slate-300 mt-1 max-w-[200px]">Design &amp; manage automated transfer, transport, and assembly lines.</div>
+</div>
+</div>
+</section>
+<!-- Main Navigation Interface -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+<div class="border-b border-slate-200 bg-white rounded-lg shadow-sm overflow-x-auto whitespace-nowrap scrollbar-none flex p-1.5 space-x-1">
+<button class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-md border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all active flex items-center space-x-2" id="btn-m1" onclick="switchTab('m1')">
+<span>1. Transfer Lines</span>
+</button>
+<button class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-md border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all flex items-center space-x-2" id="btn-m2" onclick="switchTab('m2')">
+<span>2. Buffer Reliability</span>
+</button>
+<button class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-md border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all flex items-center space-x-2" id="btn-m3" onclick="switchTab('m3')">
+<span>3. Automated Assembly</span>
+</button>
+<button class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-md border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all flex items-center space-x-2" id="btn-m4" onclick="switchTab('m4')">
+<span>4. AGV Fleet Math</span>
+</button>
+<button class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-md border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all flex items-center space-x-2" id="btn-m5" onclick="switchTab('m5')">
+<span>5. AS/RS &amp; Carousels</span>
+</button>
+<button class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-md border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all flex items-center space-x-2" id="btn-m6" onclick="switchTab('m6')">
+<span>6. Petri Nets &amp; Deadlock</span>
+</button>
+<button class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-md border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all flex items-center space-x-2" id="btn-m7" onclick="switchTab('m7')">
+<span>7. Interactive Simulators</span>
+</button>
+<button class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-md border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all flex items-center space-x-2" id="btn-m8" onclick="switchTab('m8')">
+<span>8. Assessment Database</span>
+</button>
+</div>
+</div>
+<!-- Main Content Container -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- ==================== MODULE 1 ==================== -->
+<section class="tab-content active space-y-8" id="content-m1">
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<h3 class="text-2xl font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full mr-3"></span>
+                    Module 1: Production-Line Configurations and Transfer Mechanisms
+                </h3>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
+<div class="lg:col-span-2 space-y-6">
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.1 Line Configurations</h4>
+<p class="mt-2 text-slate-600">
+                                Automated production lines represent <strong>rigid/fixed automation</strong> architectures. Workparts are transferred sequentially through a series of dedicated stations, each executing a specific material-transformation or assembly operation. The primary system layouts are:
+                            </p>
+<ul class="list-disc pl-5 mt-3 text-slate-600 space-y-2">
+<li><strong>In-Line Configuration:</strong> Workstations are arranged linearly in a straight path. It is suitable for larger parts and possesses high accessibility, but requires a significant floor footprint.</li>
+<li><strong>Rotary Dial Indexing Configuration:</strong> Stations are arranged around a circular horizontal indexing table. Parts are loaded onto fixtures on the perimeter of the table and indexed synchronously. This layout is compact and highly accurate but limited in station count (typically $\le 12$ stations) and part envelope size.</li>
+<li><strong>Segmented &amp; Mixed-Model Configurations:</strong> Combine linear and curved sections (U-shaped, L-shaped, or rectangular loops) to optimize floor space, facilitate centralized loading/unloading, or handle a mix of part variants on the same basic line.</li>
+</ul>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.2 Work-Transfer Systems</h4>
+<p class="mt-2 text-slate-600">
+                                The transfer of work parts between stations can be classified by movement mode:
+                            </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3">
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+<h5 class="font-bold text-slate-800 text-sm">Continuous Transfer</h5>
+<p class="text-xs text-slate-500 mt-1">Parts move continuously along the line at a constant speed. Tools must track the part dynamically during processing. Common in paint spraying and bottling.</p>
+</div>
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+<h5 class="font-bold text-slate-800 text-sm">Synchronous Transfer</h5>
+<p class="text-xs text-slate-500 mt-1">All parts are indexed simultaneously to their next station in a highly coordinated step. Controlled mechanically by walking-beams or rotary dial indexing tables.</p>
+</div>
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+<h5 class="font-bold text-slate-800 text-sm">Asynchronous Transfer</h5>
+<p class="text-xs text-slate-500 mt-1">Each part moves independently on power-and-free conveyor pallets. Stations initiate work when a part arrives and release it when done. Uses queue buffers.</p>
+</div>
+</div>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.3 Kinematics of Rotary Indexing: The Geneva Mechanism</h4>
+<p class="mt-2 text-slate-600">
+                                Synchronous rotary transfer frequently relies on the <strong>Geneva Mechanism</strong> to convert continuous rotation from an input motor into intermittent rotational index steps.
+                            </p>
+<p class="mt-3 text-slate-600">
+                                For an $N$-slotted Geneva wheel driven by a pin rotating at a constant speed of $w$ (revolutions per minute, or rpm), the geometry and kinematic relationships are:
+                            </p>
+<ul class="list-disc pl-5 mt-2 text-slate-600 space-y-1">
+<li>The angle of rotation of the indexing table during each step: 
+                                    $$\theta = \frac{360^\circ}{N}$$
+                                </li>
+<li>The angle of the driver pin rotation during active indexing:
+                                    $$\alpha = 180^\circ - \theta = 180^\circ - \frac{360^\circ}{N}$$
+                                </li>
+<li>The fraction of each input cycle spent in active indexing (Index Ratio):
+                                    $$f_{index} = \frac{180^\circ - \theta}{360^\circ} = \frac{N - 2}{2N}$$
+                                </li>
+<li>Index Time ($T_r$) for each cycle (time spent rotating the table):
+                                    $$T_r = \frac{1}{w} \left( \frac{180^\circ - \theta}{360^\circ} \right) = \frac{N - 2}{2N \cdot w} \text{ min}$$
+                                </li>
+<li>Dwell Time ($T_d$) spent in stationary lock (the window available for station tooling):
+                                    $$T_s = \frac{1}{w} - T_r = \frac{1}{w} \left( \frac{180^\circ + \theta}{360^\circ} \right) = \frac{N + 2}{2N \cdot w} \text{ min}$$
+                                </li>
+</ul>
+</div>
+</div>
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 h-fit space-y-6">
+<h4 class="text-md font-bold text-slate-800 uppercase tracking-wider">Kinematic Solved Problem</h4>
+<div class="space-y-4 text-sm text-slate-600">
+<p class="font-semibold text-slate-800">Problem Statement:</p>
+<p class="italic">
+                                A rotary dial-indexing table has 6 slots ($N=6$) and is driven by a Geneva mechanism. The input driver shaft rotates at a constant speed of 15 rpm. 
+                                Calculate: (a) The rotation angle per index, (b) The driver pin rotation angle during index, (c) The active index time, and (d) The station dwell time.
+                            </p>
+<hr class="border-slate-200"/>
+<p class="font-semibold text-slate-800">Step-by-Step Derivation:</p>
+<ol class="list-decimal pl-4 space-y-2">
+<li>
+<strong>Rotation Angle ($\theta$):</strong>
+                                    $$\theta = \frac{360^\circ}{6} = 60^\circ$$
+                                </li>
+<li>
+<strong>Driver angle during index ($\alpha$):</strong>
+                                    $$\alpha = 180^\circ - 60^\circ = 120^\circ$$
+                                </li>
+<li>
+<strong>Total cycle time ($T_c$):</strong>
+                                    $$T_{total} = \frac{1}{15} \text{ min} = 4.0 \text{ seconds}$$
+                                </li>
+<li>
+<strong>Index Time ($T_r$):</strong>
+                                    $$T_r = \frac{6 - 2}{2(6) \cdot 15} = \frac{4}{180} \text{ min} = 0.0222 \text{ min} = 1.33 \text{ seconds}$$
+                                </li>
+<li>
+<strong>Dwell Time ($T_s$):</strong>
+                                    $$T_s = T_{total} - T_r = 4.0 - 1.33 = 2.67 \text{ seconds}$$
+                                    Alternative check:
+                                    $$T_s = \frac{6+2}{2(6)\cdot 15} = \frac{8}{180} \text{ min} = 0.0444 \text{ min} = 2.67 \text{ seconds}$$
+                                </li>
+</ol>
+<div class="p-3 bg-blue-50 text-blue-900 font-semibold rounded-lg text-center text-xs">
+                                Verification: $T_r + T_s = 1.33 + 2.67 = 4.0$ s (Perfect Match!)
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== MODULE 2 ==================== -->
+<section class="tab-content space-y-8" id="content-m2">
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<h3 class="text-2xl font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full mr-3"></span>
+                    Module 2: Interstation Storage Buffers &amp; Reliability Analysis
+                </h3>
+<div class="space-y-6 mt-6">
+<div>
+<h4 class="text-lg font-bold text-slate-800">2.1 The Concept of Starving and Blocking</h4>
+<p class="mt-2 text-slate-600">
+                            On a synchronous automated production line with no buffer storage, all stations are interdependent. If a single workstation (say Station $i$) experiences a mechanical or electrical failure, the entire line stops immediately. The consequences are:
+                        </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+<div class="p-5 bg-rose-50 border border-rose-100 rounded-xl">
+<h5 class="font-bold text-rose-950 flex items-center text-sm">
+<span class="w-2 h-2 rounded-full bg-rose-500 mr-2"></span> Starvation
+                                </h5>
+<p class="text-xs text-rose-900 mt-2">
+                                    Occurs at <strong>downstream stations</strong> ($i+1, i+2, \dots$). Since Station $i$ is down, no workparts are forwarded. Downstream stations complete their current task, release their parts, and then remain idle because no new parts arrive.
+                                </p>
+</div>
+<div class="p-5 bg-amber-50 border border-amber-100 rounded-xl">
+<h5 class="font-bold text-amber-950 flex items-center text-sm">
+<span class="w-2 h-2 rounded-full bg-amber-500 mr-2"></span> Blocking
+                                </h5>
+<p class="text-xs text-amber-900 mt-2">
+                                    Occurs at <strong>upstream stations</strong> ($i-1, i-2, \dots$). Stations upstream continue to process parts. However, because Station $i$ is jammed and cannot accept parts, the adjacent upstream station $i-1$ cannot release its completed part. It must hold the part and halt to prevent collision.
+                                </p>
+</div>
+</div>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">2.2 Mathematical Model of Synchronous Production (No Buffers)</h4>
+<p class="mt-2 text-slate-600">
+                            Let an automated transfer line have $n$ workstations. The ideal cycle time of the line is $T_c$ (determined by the slowest station + transfer interval). Let $p_i$ be the probability of failure at station $i$ per cycle.
+                        </p>
+<ul class="list-disc pl-5 mt-3 text-slate-600 space-y-2">
+<li>The expected number of line stops per cycle is:
+                                $$F = \sum_{i=1}^n p_i$$
+                                If all stations have an identical failure probability $p_i = p$, then:
+                                $$F = n \cdot p$$
+                            </li>
+<li>Let $T_d$ be the average downtime to repair a breakdown and restart the line. The average actual cycle time ($T_p$) per part is:
+                                $$T_p = T_c + F \cdot T_d = T_c + \left( \sum_{i=1}^n p_i \right) T_d$$
+                            </li>
+<li>The resulting line efficiency (uptime proportion $E_0$) of a zero-buffer line is:
+                                $$E_0 = \frac{T_c}{T_p} = \frac{T_c}{T_c + F \cdot T_d}$$
+                            </li>
+<li>The hourly production rate ($R_p$) of the line is:
+                                $$R_p = \frac{60}{T_p} \text{ parts/hour}$$
+                            </li>
+</ul>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">2.3 Analytical Modeling of Two-Stage Lines with Finite Buffers</h4>
+<p class="mt-2 text-slate-600">
+                            Strategic installation of an interstation buffer zone of capacity $b$ divides a line of $n$ stations into two independent stages. Buzacott established the math to evaluate the actual efficiency $E_b$ of a two-stage line:
+                        </p>
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 mt-4 space-y-4">
+<h5 class="font-bold text-slate-800 text-sm">The Buzacott Two-Stage Equation:</h5>
+<p class="text-sm text-slate-600">
+                                $$E_b = E_0 + D'_1 \cdot h(b) \cdot E_2$$
+                            </p>
+<p class="text-xs text-slate-500">Where:</p>
+<ul class="list-disc pl-5 text-xs text-slate-600 space-y-2">
+<li>$E_0 = \frac{T_c}{T_c + (F_1 + F_2)T_d}$ is the efficiency of the line if buffer capacity $b=0$.</li>
+<li>$D'_1 = \frac{F_1 T_d}{T_c + (F_1 + F_2)T_d}$ represents the proportion of total time that Stage 1 is down.</li>
+<li>$E_2 = \frac{T_c}{T_c + F_2 T_d}$ is the correction factor for the realistic probability that Stage 2 breaks down while Stage 1 is already down.</li>
+<li>$h(b)$ is the proportion of Stage 1 downtime that Stage 2 is capable of operating before depleting the buffer. It depends on the repair downtime distribution.</li>
+</ul>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+<h5 class="font-bold text-slate-800 text-sm">Case A: Constant Downtime Distribution</h5>
+<p class="text-xs text-slate-500 mt-1">Repairs always take an exact fixed time $T_d$ (no variability).</p>
+<p class="text-xs text-slate-600 mt-3">Let $r = \frac{F_1}{F_2}$. Compute $B = \text{floor}\left(\frac{b \cdot T_c}{T_d}\right)$ and $L = b - B \frac{T_d}{T_c}$.</p>
+<ul class="list-disc pl-4 mt-2 text-xs text-slate-600 space-y-2">
+<li><strong>If $r = 1.0$:</strong>
+                                        $$h(b) = \frac{B}{B+1} + \left(\frac{L}{T_d/T_c}\right) \frac{1}{(B+1)(B+2)}$$
+                                    </li>
+<li><strong>If $r \neq 1.0$:</strong>
+                                        $$h(b) = r \frac{1 - r^B}{1 - r^{B+1}} + \left(\frac{L}{T_d/T_c}\right) \frac{r^{B+1}(1 - r)^2}{(1 - r^{B+1})(1 - r^{B+2})}$$
+                                    </li>
+</ul>
+</div>
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+<h5 class="font-bold text-slate-800 text-sm">Case B: Geometric Downtime Distribution</h5>
+<p class="text-xs text-slate-500 mt-1">Repairs follow a memoryless geometric probability (high variability).</p>
+<p class="text-xs text-slate-600 mt-3">Let $r = \frac{F_1}{F_2}$.</p>
+<ul class="list-disc pl-4 mt-2 text-xs text-slate-600 space-y-2">
+<li><strong>If $r = 1.0$:</strong>
+                                        $$h(b) = \frac{b \cdot T_c / T_d}{2 + (b - 1) \cdot T_c / T_d}$$
+                                    </li>
+<li><strong>If $r \neq 1.0$:</strong>
+                                        Define helper term $K$:
+                                        $$K = \frac{1 + r - T_c/T_d}{1 + r - r \cdot T_c / T_d}$$
+                                        Then:
+                                        $$h(b) = \frac{r(1 - K^b)}{1 - r \cdot K^b}$$
+                                    </li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== MODULE 3 ==================== -->
+<section class="tab-content space-y-8" id="content-m3">
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<h3 class="text-2xl font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full mr-3"></span>
+                    Module 3: Automated Assembly Systems &amp; Quality Analysis
+                </h3>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
+<div class="lg:col-span-2 space-y-6">
+<div>
+<h4 class="text-lg font-bold text-slate-800">3.1 System Feeding and Part Orientation</h4>
+<p class="mt-2 text-slate-600">
+                                Automated assembly requires precise feeding mechanisms to orient and deliver components to the assembly head.
+                            </p>
+<ul class="list-disc pl-5 mt-3 text-slate-600 space-y-2">
+<li><strong>Vibratory Bowl Feeder:</strong> Utilizes electromagnetic vibrations along an upward spiral track. Active and passive <strong>selectors</strong> reject misaligned parts back to the bowl, allowing only correctly oriented parts to proceed.</li>
+<li><strong>Escapement and Placement Devices:</strong> Mechanical gates that isolate a single aligned part from the feed track and position/press it onto the subassembly.</li>
+<li><strong>DFMA (Design for Manufacturing and Assembly):</strong> Optimizes geometry to ease feeding. Key rules: maximize part symmetry (reduces required orientation steps), use generous chamfers or tapers to guide parts together, and arrange unidirectional, top-down assembly.</li>
+</ul>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">3.2 The Assembly Line as a Game of Chance</h4>
+<p class="mt-2 text-slate-600">
+                                Let an automated assembly line have $n$ stations. Components fed at each station are defective with a fraction defect rate $q_i$. If a defective part is fed at station $i$:
+                            </p>
+<ol class="list-decimal pl-5 mt-2 text-slate-600 space-y-2">
+<li>The part may cause a <strong>jam</strong> at the assembly head with probability $m_i$. The probability of a station jam per cycle is:
+                                    $$p_i = m_i \cdot q_i$$
+                                </li>
+<li>The defective part may bypass without jamming with probability $(1 - m_i) q_i$. It is assembled, resulting in a <strong>defective final product</strong>.</li>
+</ol>
+<p class="mt-3 text-slate-600">
+                                This relationship is expressed in the <strong>Completeness Identity</strong>:
+                                $$m_i q_i + (1 - m_i) q_i + (1 - q_i) = 1$$
+                            </p>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">3.3 System Performance Equations</h4>
+<p class="mt-2 text-slate-600">
+                                The quantitative operational metrics are modeled as follows:
+                            </p>
+<ul class="list-disc pl-5 mt-2 text-slate-600 space-y-2">
+<li><strong>Line Stop Frequency per Cycle ($F$):</strong>
+                                    $$F = \sum_{i=1}^n m_i q_i$$
+                                </li>
+<li><strong>Actual Cycle Time ($T_p$):</strong>
+                                    $$T_p = T_c + F \cdot T_d = T_c + \left( \sum_{i=1}^n m_i q_i \right) T_d$$
+                                </li>
+<li><strong>Yield of Acceptable Assemblies ($P_{ap}$):</strong> The probability that a finished assembly contains zero defects. Defective parts are prevented only if a station jams (and is cleared) or if the part was good:
+                                    $$P_{ap} = \prod_{i=1}^n (1 - q_i + m_i q_i)$$
+                                    For identical stations ($q_i = q$, $m_i = m$):
+                                    $$P_{ap} = (1 - q + m \cdot q)^n$$
+                                </li>
+<li><strong>Rate of Acceptable Output ($R_{ap}$):</strong>
+                                    $$R_{ap} = P_{ap} \cdot R_p = \frac{P_{ap}}{T_p} \text{ assemblies/min}$$
+                                </li>
+<li><strong>Unit Cost per Good Product ($C_{pc}$):</strong> Combines materials cost ($C_m$), line operating cost ($C_o$, $/min$), and tool wear ($C_t$):
+                                    $$C_{pc} = \frac{C_m + C_o T_p + C_t}{P_{ap}}$$
+                                </li>
+</ul>
+</div>
+</div>
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 h-fit space-y-6">
+<h4 class="text-md font-bold text-slate-800 uppercase tracking-wider">Quality Solved Problem</h4>
+<div class="space-y-4 text-sm text-slate-600">
+<p class="font-semibold text-slate-800">Problem Statement:</p>
+<p class="italic">
+                                A 10-station assembly line has an ideal cycle time $T_c = 0.1$ min (6 s). At each station, $q = 0.01$ and $m = 0.5$. The average repair time $T_d = 2.0$ min. Operating cost is $42.00/hr ($0.70/min). Material cost is $1.20/pc. Calculate unit cost and effective production rate of good parts.
+                            </p>
+<hr class="border-slate-200"/>
+<p class="font-semibold text-slate-800">Mathematical Execution:</p>
+<ol class="list-decimal pl-4 space-y-2">
+<li>
+<strong>Line Stop Frequency ($F$):</strong>
+                                    $$F = 10 \cdot (0.5 \cdot 0.01) = 0.05 \text{ stops/cycle}$$
+                                </li>
+<li>
+<strong>Actual cycle time ($T_p$):</strong>
+                                    $$T_p = 0.1 + (0.05 \cdot 2.0) = 0.20 \text{ min}$$
+                                    $$R_p = \frac{60}{0.20} = 300 \text{ assemblies/hour}$$
+                                </li>
+<li>
+<strong>Yield ($P_{ap}$):</strong>
+                                    $$P_{ap} = (1 - 0.01 + 0.5 \cdot 0.01)^{10} = (0.995)^{10} = 0.9511 \text{ (95.11\%)}$$
+                                </li>
+<li>
+<strong>Good production rate ($R_{ap}$):</strong>
+                                    $$R_{ap} = 300 \cdot 0.9511 = 285.3 \text{ good units/hour}$$
+                                </li>
+<li>
+<strong>Cost per Good Assembly ($C_{pc}$):</strong>
+                                    $$C_{pc} = \frac{1.20 + (0.70 \cdot 0.20)}{0.9511} = \frac{1.34}{0.9511} = \$1.41 / \text{good unit}$$
+                                </li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== MODULE 4 ==================== -->
+<section class="tab-content space-y-8" id="content-m4">
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<h3 class="text-2xl font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full mr-3"></span>
+                    Module 4: Material Transport and AGV Fleet Optimization
+                </h3>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
+<div class="lg:col-span-2 space-y-6">
+<div>
+<h4 class="text-lg font-bold text-slate-800">4.1 AGV Guidance and Traffic Management</h4>
+<p class="mt-2 text-slate-600">
+                                Automated Guided Vehicles (AGVs) are driverless wheeled transport systems. Their paths are defined by:
+                            </p>
+<ul class="list-disc pl-5 mt-2 text-slate-600 space-y-2">
+<li><strong>Wire-Guided:</strong> Senses electromagnetic fields generated by low-voltage AC frequency cables embedded in floor trenches. Extremely reliable in industrial environments.</li>
+<li><strong>Laser-Guided:</strong> Emits rotating laser beams that reflect off retroreflective wall stickers. Calculates coordinate positions via triangulation. Highly flexible to path changes.</li>
+<li><strong>Traffic Zone Control:</strong> Solves route intersections by dividing the guidepath into physical blocks. <strong>Zone blocking</strong> restricts a trailing vehicle from entering a block until the leading vehicle exits, preventing collisions but introducing queuing delays.</li>
+</ul>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">4.2 Fleet Sizing Quantitative Model</h4>
+<p class="mt-2 text-slate-600">
+                                Determining the number of vehicles required to satisfy a specific factory throughput demand is modeled through workload analysis:
+                            </p>
+<ul class="list-disc pl-5 mt-2 text-slate-600 space-y-2">
+<li><strong>Delivery Cycle Time ($T_v$):</strong> The total time a vehicle spends executing a single load-deliver-empty cycle:
+                                    $$T_v = T_L + \frac{L_d}{v} + T_U + \frac{L_e}{v}$$
+                                    Where $T_L$ is load time, $T_U$ is unload time, $L_d$ is travel distance loaded, $L_e$ is travel distance empty, and $v$ is vehicle velocity.
+                                </li>
+<li><strong>Available Time per Vehicle Hour ($AT$):</strong> Adjusts the ideal 60 minutes for Availability ($A$), Traffic Factor ($F_t$), and Worker efficiency ($E_w$):
+                                    $$AT = 60 \cdot A \cdot F_t \cdot E_w \text{ min/hour}$$
+                                    The <strong>Traffic Factor ($F_t$)</strong> represents losses from zone-blocking queues and intersection waiting (typically $0.85 \le F_t \le 0.95$).
+                                </li>
+<li><strong>Deliveries per Vehicle per Hour ($R_{dv}$):</strong>
+                                    $$R_{dv} = \frac{AT}{T_v}$$
+                                </li>
+<li><strong>Workload per Hour ($WL$):</strong> The total operational vehicle-minutes required to execute the target total hourly deliveries ($R_f$):
+                                    $$WL = R_f \cdot T_v$$
+                                </li>
+<li><strong>Number of Vehicles Required ($n_c$):</strong>
+                                    $$n_c = \text{ceiling}\left( \frac{WL}{AT} \right) = \text{ceiling}\left( \frac{R_f}{R_{dv}} \right)$$
+                                </li>
+<li><strong>Handling System Efficiency ($E_h$):</strong>
+                                    $$E_h = \frac{(L_d / v) \cdot F_t}{T_v}$$
+                                </li>
+</ul>
+</div>
+</div>
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 h-fit space-y-6">
+<h4 class="text-md font-bold text-slate-800 uppercase tracking-wider">Fleet Solved Problem</h4>
+<div class="space-y-4 text-sm text-slate-600">
+<p class="font-semibold text-slate-800">Problem Statement:</p>
+<p class="italic">
+                                A plant requires $R_f = 40$ deliveries/hour. An AGV runs at $v = 50$ m/min, with $L_d = 110$ m, $L_e = 80$ m. $T_L = 0.75$ min, $T_U = 0.50$ min. Uptime availability $A = 0.95$, traffic factor $F_t = 0.90$. Calculate required fleet size.
+                            </p>
+<hr class="border-slate-200"/>
+<p class="font-semibold text-slate-800">Step-by-Step Resolution:</p>
+<ol class="list-decimal pl-4 space-y-2">
+<li>
+<strong>Ideal cycle time ($T_v$):</strong>
+                                    $$T_v = 0.75 + \frac{110}{50} + 0.50 + \frac{80}{50}$$
+                                    $$T_v = 0.75 + 2.20 + 0.50 + 1.60 = 5.05 \text{ min}$$
+                                </li>
+<li>
+<strong>Workload ($WL$):</strong>
+                                    $$WL = 40 \cdot 5.05 = 202.0 \text{ vehicle-min/hour}$$
+                                </li>
+<li>
+<strong>Available Time ($AT$):</strong>
+                                    $$AT = 60 \cdot 0.95 \cdot 0.90 \cdot 1.0 = 51.3 \text{ min/hour per AGV}$$
+                                </li>
+<li>
+<strong>Number of AGVs ($n_c$):</strong>
+                                    $$n_c = \frac{202.0}{51.3} = 3.94 \text{ vehicles}$$
+                                    Rounding upward yields:
+                                    $$\mathbf{n_c = 4 \text{ vehicles}}$$
+                                </li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== MODULE 5 ==================== -->
+<section class="tab-content space-y-8" id="content-m5">
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<h3 class="text-2xl font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full mr-3"></span>
+                    Module 5: Automated Storage (AS/RS) &amp; Carousel Analysis
+                </h3>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
+<div class="lg:col-span-2 space-y-6">
+<div>
+<h4 class="text-lg font-bold text-slate-800">5.1 AS/RS Structural Sizing</h4>
+<p class="mt-2 text-slate-600">
+                                Automated Storage and Retrieval Systems (AS/RS) utilize automatic stacker cranes moving on rails along high-density rack aisles. The capacity and throughput equations are highly structured.
+                            </p>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">5.2 MHI Cycle Time and Throughput Equations</h4>
+<p class="mt-2 text-slate-600">
+                                Let $L_s$ be the length of the aisle, $H_s$ be the height of the aisle, $V_h$ be the crane's horizontal speed, and $V_v$ be the vertical speed. The travel time to the farthest limits are:
+                                $$t_h = \frac{L_s}{V_h} \quad \text{and} \quad t_v = \frac{H_s}{V_v}$$
+                            </p>
+<p class="mt-3 text-slate-600">
+                                Define the system parameters $T$ and $Q$ as:
+                                $$T = \max(t_h, t_v) \quad \text{and} \quad Q = \min\left(\frac{t_h}{T}, \frac{t_v}{T}\right)$$
+                            </p>
+<p class="mt-3 text-slate-600 font-semibold">Single-Command Cycle ($T_{sc}$):</p>
+<p class="text-slate-600">
+                                Crane performs either a deposit or retrieval per trip:
+                                $$T_{sc} = T \left( \frac{Q^2}{3} + 1 \right) + 2 T_{pd}$$
+                                Where $T_{pd}$ is the pick-and-deposit shuttle time.
+                            </p>
+<p class="mt-3 font-semibold text-slate-600">Dual-Command Cycle ($T_{dc}$):</p>
+<p class="text-slate-600">
+                                Crane deposits a load and retrieves another in a single coordinated loop:
+                                $$T_{dc} = T \left( \frac{4}{3} + 0.5 Q^2 - \frac{Q^3}{30} \right) + 4 T_{pd}$$
+                            </p>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">5.3 Carousel Storage Systems</h4>
+<p class="mt-2 text-slate-600">
+                                Carousels consist of bins suspended on a closed-loop track revolving past a fixed operator station.
+                            </p>
+<ul class="list-disc pl-5 mt-2 text-slate-600 space-y-2">
+<li><strong>Single-Direction Carousel:</strong> Bins rotate in only one direction. The average travel distance to access a random bin is:
+                                    $$S_{single} = \frac{C}{2} \text{ (where } C \text{ is track circumference)}$$
+                                </li>
+<li><strong>Bidirectional Carousel:</strong> Rotates in both directions to choose the shortest path. The average travel distance is:
+                                    $$S_{bi} = \frac{C}{4}$$
+                                </li>
+</ul>
+</div>
+</div>
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 h-fit space-y-6">
+<h4 class="text-md font-bold text-slate-800 uppercase tracking-wider">AS/RS Solved Problem</h4>
+<div class="space-y-4 text-sm text-slate-600">
+<p class="font-semibold text-slate-800">Problem Statement:</p>
+<p class="italic">
+                                An AS/RS aisle is $Ls = 280$ ft long, $Hs = 46$ ft high. Stacker crane horizontal speed $Vh = 200$ ft/min, vertical speed $Vv = 75$ ft/min. Shuttle time $Tpd = 0.333$ min (20 s). Calculate single-command and dual-command cycle times.
+                            </p>
+<hr class="border-slate-200"/>
+<p class="font-semibold text-slate-800">Mathematical Resolutions:</p>
+<ol class="list-decimal pl-4 space-y-2">
+<li>
+<strong>Aisle Travel Limits:</strong>
+                                    $$t_h = \frac{280}{200} = 1.40 \text{ min}$$
+                                    $$t_v = \frac{46}{75} = 0.613 \text{ min}$$
+                                </li>
+<li>
+<strong>Parameters $T$ and $Q$:</strong>
+                                    $$T = \max(1.40, 0.613) = 1.40 \text{ min}$$
+                                    $$Q = \min\left(\frac{1.40}{1.40}, \frac{0.613}{1.40}\right) = 0.438$$
+                                </li>
+<li>
+<strong>Single-Command Time ($T_{sc}$):</strong>
+                                    $$T_{sc} = 1.40 \left( \frac{0.438^2}{3} + 1 \right) + 2(0.333)$$
+                                    $$T_{sc} = 1.40(0.0639 + 1) + 0.666 = 2.155 \text{ min}$$
+                                </li>
+<li>
+<strong>Dual-Command Time ($T_{dc}$):</strong>
+                                    $$T_{dc} = 1.40 \left( \frac{4}{3} + 0.5(0.438^2) - \frac{0.438^3}{30} \right) + 4(0.333)$$
+                                    $$T_{dc} = 1.40 \left( 1.333 + 0.0959 - 0.0028 \right) + 1.332 = 3.329 \text{ min}$$
+                                </li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== MODULE 6 ==================== -->
+<section class="tab-content space-y-8" id="content-m6">
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<h3 class="text-2xl font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full mr-3"></span>
+                    Module 6: Petri Nets &amp; Deadlock Avoidance
+                </h3>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
+<div class="lg:col-span-2 space-y-6">
+<div>
+<h4 class="text-lg font-bold text-slate-800">6.1 Discrete-Event Modeling</h4>
+<p class="mt-2 text-slate-600">
+                                Automated manufacturing operations are characterized by discrete events rather than continuous time. A system changes state only when specific events trigger (e.g., a limit switch is activated, or a machining cycle completes).
+                            </p>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">6.2 Petri Net Formalism</h4>
+<p class="mt-2 text-slate-600">
+                                A Petri net is a formal bipartite mathematical graph defined by a 5-tuple:
+                                $$PN = (P, T, I, O, M_0)$$
+                            </p>
+<ul class="list-disc pl-5 mt-2 text-slate-600 space-y-2">
+<li><strong>Places ($P$):</strong> Represented as circles. Denotes states, storage registers, or resource availabilities (e.g., "Machine Idle", "Part in Buffer").</li>
+<li><strong>Transitions ($T$):</strong> Represented as rectangles or bars. Denotes active events (e.g., "Start Milling", "Pallet Arrival").</li>
+<li><strong>Input Arcs ($I$) and Output Arcs ($O$):</strong> Directed arrows linking Places to Transitions and Transitions to Places.</li>
+<li><strong>Tokens ($M$):</strong> Represented as black dots inside Places. Defines the current state distribution or resource inventory.</li>
+<li><strong>Firing Rule:</strong> A transition is <strong>enabled</strong> if every input place contains at least one token. Firing consumes one token from each input place and deposits one token into each output place.</li>
+</ul>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">6.3 Deadlock (Circular Wait) Criteria</h4>
+<p class="mt-2 text-slate-600">
+                                In multi-robot or shared-resource cells, improper synchronization leads to <strong>Deadlock</strong>—a permanent freeze where processes are locked waiting for each other.
+                            </p>
+<p class="mt-2 text-slate-600">
+                                Deadlock requires the simultaneous presence of the four <strong>Coffman Conditions</strong>:
+                            </p>
+<ol class="list-decimal pl-5 mt-2 text-slate-600 space-y-2">
+<li><strong>Mutual Exclusion:</strong> Resources are unshareable (e.g., only one part can be clamped in a fixture).</li>
+<li><strong>Hold and Wait:</strong> A process holds an allocated resource while requesting another.</li>
+<li><strong>No Preemption:</strong> Resources cannot be forcibly seized from a process.</li>
+<li><strong>Circular Wait:</strong> A closed chain of processes exists, where each process waits for a resource held by the next.</li>
+</ol>
+<p class="mt-3 text-slate-600">
+                                Deadlock control strategies include <strong>Prevention</strong> (structural design that breaks a Coffman condition), <strong>Avoidance</strong> (dynamic path reservation systems like zone control), and <strong>Detection &amp; Recovery</strong> (monitoring and manual override).
+                            </p>
+</div>
+</div>
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 h-fit space-y-4">
+<h4 class="text-md font-bold text-slate-800 uppercase tracking-wider">Visualizing a Petri Net</h4>
+<div class="border border-slate-300 p-4 bg-white rounded-xl flex flex-col items-center">
+<!-- SVG Petri Net -->
+<svg class="w-full h-48" viewbox="0 0 300 150">
+<!-- Place 1 (Part Ready) -->
+<circle cx="50" cy="75" fill="#f8fafc" r="18" stroke="#1e293b" stroke-width="2.5"></circle>
+<circle cx="50" cy="75" fill="#1e293b" id="svg-token" r="4"></circle>
+<text fill="#1e293b" font-size="10" font-weight="bold" text-anchor="middle" x="50" y="45">P1: Pallet Ready</text>
+<!-- Arc 1 -->
+<path d="M68 75 L105 75" fill="none" marker-end="url(#arrow)" stroke="#1e293b" stroke-width="2"></path>
+<!-- Transition 1 -->
+<rect fill="#1e293b" height="50" rx="2" stroke="#1e293b" stroke-width="2" width="12" x="110" y="50"></rect>
+<text fill="#1e293b" font-size="10" font-weight="bold" text-anchor="middle" x="116" y="40">T1: Load</text>
+<!-- Arc 2 -->
+<path d="M122 75 L158 75" fill="none" marker-end="url(#arrow)" stroke="#1e293b" stroke-width="2"></path>
+<!-- Place 2 (Machining) -->
+<circle cx="180" cy="75" fill="#f8fafc" r="18" stroke="#1e293b" stroke-width="2.5"></circle>
+<text fill="#1e293b" font-size="10" font-weight="bold" text-anchor="middle" x="180" y="45">P2: Machining</text>
+<!-- SVG Arrow Marker Definition -->
+<defs>
+<marker id="arrow" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="6" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 z" fill="#1e293b"></path>
+</marker>
+</defs>
+</svg>
+<button class="mt-4 px-4 py-2 bg-slate-800 text-white font-semibold text-xs rounded-lg hover:bg-slate-700 transition" onclick="fireSvgTransition()">
+                                Fire Load Transition (T1)
+                            </button>
+</div>
+<p class="text-xs text-slate-500 text-center">
+                            Firing consumes the token from P1 (Pallet Ready) and deposits it into P2 (Machining).
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== MODULE 7 ==================== -->
+<section class="tab-content space-y-8" id="content-m7">
+<!-- SIMULATOR A -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<h3 class="text-2xl font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full mr-3"></span>
+                    Interactive Simulator A: Two-Stage Buffer Performance (Buzacott Engine)
+                </h3>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+<h4 class="font-bold text-slate-800">Operational Inputs</h4>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Cycle Time (Tc, min):</label>
+<input class="w-full mt-1" id="sim1-tc" max="5.0" min="0.1" oninput="runSim1()" step="0.1" type="range" value="1.0"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim1-tc">1.0 min</span>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Average Repair Time (Td, min):</label>
+<input class="w-full mt-1" id="sim1-td" max="20.0" min="1.0" oninput="runSim1()" step="0.5" type="range" value="8.0"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim1-td">8.0 min</span>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Stage 1 Failure Rate (F1, per cycle):</label>
+<input class="w-full mt-1" id="sim1-f1" max="0.10" min="0.001" oninput="runSim1()" step="0.005" type="range" value="0.05"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim1-f1">0.050</span>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Stage 2 Failure Rate (F2, per cycle):</label>
+<input class="w-full mt-1" id="sim1-f2" max="0.10" min="0.001" oninput="runSim1()" step="0.005" type="range" value="0.05"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim1-f2">0.050</span>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Buffer Storage Capacity (b, parts):</label>
+<input class="w-full mt-1" id="sim1-b" max="100" min="0" oninput="runSim1()" step="1" type="range" value="10"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim1-b">10 parts</span>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Repair Distribution:</label>
+<select class="mt-1 w-full bg-white border border-slate-300 rounded-lg p-2 text-sm" id="sim1-dist" onchange="runSim1()">
+<option value="constant">Constant Downtime</option>
+<option value="geometric">Geometric Downtime (Memoryless)</option>
+</select>
+</div>
+</div>
+<div class="lg:col-span-2 space-y-6">
+<h4 class="font-bold text-slate-800">Output Analysis &amp; Comparative Metrics</h4>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-slate-100 p-4 rounded-xl text-center">
+<div class="text-xs font-bold text-slate-500 uppercase">E0 (Zero Buffer)</div>
+<div class="text-2xl font-extrabold text-slate-800 mt-1" id="sim1-out-e0">0.00%</div>
+</div>
+<div class="bg-slate-100 p-4 rounded-xl text-center">
+<div class="text-xs font-bold text-slate-500 uppercase">Eb (Finite Buffer)</div>
+<div class="text-2xl font-extrabold text-blue-600 mt-1" id="sim1-out-eb">0.00%</div>
+</div>
+<div class="bg-slate-100 p-4 rounded-xl text-center">
+<div class="text-xs font-bold text-slate-500 uppercase">E_inf (Infinite Buffer)</div>
+<div class="text-2xl font-extrabold text-slate-800 mt-1" id="sim1-out-einf">0.00%</div>
+</div>
+<div class="bg-slate-100 p-4 rounded-xl text-center">
+<div class="text-xs font-bold text-slate-500 uppercase">h(b) Proportion</div>
+<div class="text-2xl font-extrabold text-emerald-600 mt-1" id="sim1-out-hb">0.000</div>
+</div>
+</div>
+<!-- Bar chart visualization -->
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+<h5 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Uptime Efficiency Comparison Visualizer</h5>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-xs font-semibold mb-1">
+<span>Zero Buffer Efficiency (E0)</span>
+<span id="bar-lbl-e0">0%</span>
+</div>
+<div class="w-full bg-slate-200 h-4 rounded-full overflow-hidden">
+<div class="bg-slate-500 h-full" id="bar-fill-e0" style="width: 0%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-semibold mb-1">
+<span>Actual Configured Buffer Efficiency (Eb)</span>
+<span class="text-blue-600 font-bold" id="bar-lbl-eb">0%</span>
+</div>
+<div class="w-full bg-slate-200 h-4 rounded-full overflow-hidden">
+<div class="bg-blue-600 h-full" id="bar-fill-eb" style="width: 0%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-semibold mb-1">
+<span>Maximum Bound (E_inf)</span>
+<span id="bar-lbl-einf">0%</span>
+</div>
+<div class="w-full bg-slate-200 h-4 rounded-full overflow-hidden">
+<div class="bg-emerald-600 h-full" id="bar-fill-einf" style="width: 0%"></div>
+</div>
+</div>
+</div>
+<div class="mt-4 p-3 bg-blue-50 text-blue-950 text-xs rounded-lg font-semibold" id="sim1-summary">
+                                Loading simulation data...
+                            </div>
+</div>
+</div>
+</div>
+</div>
+<!-- SIMULATOR B -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<h3 class="text-2xl font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full mr-3"></span>
+                    Interactive Simulator B: Assembly Yield &amp; Economics (Game of Chance Model)
+                </h3>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+<h4 class="font-bold text-slate-800">Operational &amp; Cost Parameters</h4>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Ideal cycle time (Tc, sec):</label>
+<input class="w-full mt-1" id="sim2-tc" max="30" min="1" oninput="runSim2()" step="1" type="range" value="6"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim2-tc">6 sec</span>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Average Repair Time (Td, min):</label>
+<input class="w-full mt-1" id="sim2-td" max="10.0" min="0.5" oninput="runSim2()" step="0.5" type="range" value="2.0"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim2-td">2.0 min</span>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Hourly Operating Cost (Co, $/hour):</label>
+<input class="w-full mt-1" id="sim2-co" max="150" min="10" oninput="runSim2()" step="5" type="range" value="42"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim2-co">$42.00/hour</span>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Part Material Cost (Cm, $/unit):</label>
+<input class="w-full mt-1" id="sim2-cm" max="5.00" min="0.10" oninput="runSim2()" step="0.10" type="range" value="1.20"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim2-cm">$1.20</span>
+</div>
+</div>
+<div class="lg:col-span-2 space-y-4">
+<h4 class="font-bold text-slate-800">Editable Station-by-Station Defect Matrix</h4>
+<div class="overflow-x-auto">
+<table class="min-w-full bg-white border border-slate-200 text-xs rounded-xl overflow-hidden">
+<thead class="bg-slate-100 text-slate-700 font-bold">
+<tr>
+<th class="p-3 text-left">Station</th>
+<th class="p-3 text-left">Component Description</th>
+<th class="p-3 text-left">Defect Rate (q)</th>
+<th class="p-3 text-left">Jam Probability (m)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr>
+<td class="p-3 font-semibold">Station 1</td>
+<td class="p-3">Base Chassis Load</td>
+<td class="p-3"><input class="w-16 border p-1 rounded" id="s1-q" max="0.1" min="0" onchange="runSim2()" step="0.001" type="number" value="0.01"/></td>
+<td class="p-3"><input class="w-16 border p-1 rounded" id="s1-m" max="1.0" min="0" onchange="runSim2()" step="0.1" type="number" value="0.5"/></td>
+</tr>
+<tr>
+<td class="p-3 font-semibold">Station 2</td>
+<td class="p-3">Sub-Assembly A</td>
+<td class="p-3"><input class="w-16 border p-1 rounded" id="s2-q" max="0.1" min="0" onchange="runSim2()" step="0.001" type="number" value="0.015"/></td>
+<td class="p-3"><input class="w-16 border p-1 rounded" id="s2-m" max="1.0" min="0" onchange="runSim2()" step="0.1" type="number" value="0.6"/></td>
+</tr>
+<tr>
+<td class="p-3 font-semibold">Station 3</td>
+<td class="p-3">Sub-Assembly B</td>
+<td class="p-3"><input class="w-16 border p-1 rounded" id="s3-q" max="0.1" min="0" onchange="runSim2()" step="0.001" type="number" value="0.008"/></td>
+<td class="p-3"><input class="w-16 border p-1 rounded" id="s3-m" max="1.0" min="0" onchange="runSim2()" step="0.1" type="number" value="0.8"/></td>
+</tr>
+<tr>
+<td class="p-3 font-semibold">Station 4</td>
+<td class="p-3">Interlocking Pin</td>
+<td class="p-3"><input class="w-16 border p-1 rounded" id="s4-q" max="0.1" min="0" onchange="runSim2()" step="0.001" type="number" value="0.02"/></td>
+<td class="p-3"><input class="w-16 border p-1 rounded" id="s4-m" max="1.0" min="0" onchange="runSim2()" step="0.1" type="number" value="1.0"/></td>
+</tr>
+<tr>
+<td class="p-3 font-semibold">Station 5</td>
+<td class="p-3">Threaded Cap &amp; Secure</td>
+<td class="p-3"><input class="w-16 border p-1 rounded" id="s5-q" max="0.1" min="0" onchange="runSim2()" step="0.001" type="number" value="0.012"/></td>
+<td class="p-3"><input class="w-16 border p-1 rounded" id="s5-m" max="1.0" min="0" onchange="runSim2()" step="0.1" type="number" value="0.4"/></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+<div class="text-center">
+<div class="text-[10px] font-bold text-slate-500">LINE STOP FREQ (F)</div>
+<div class="text-lg font-bold text-slate-800" id="sim2-out-f">0.000</div>
+</div>
+<div class="text-center">
+<div class="text-[10px] font-bold text-slate-500">ASSEMBLY YIELD (Pap)</div>
+<div class="text-lg font-bold text-blue-600" id="sim2-out-pap">0.00%</div>
+</div>
+<div class="text-center">
+<div class="text-[10px] font-bold text-slate-500">GOOD RATE (Rap)</div>
+<div class="text-lg font-bold text-emerald-600" id="sim2-out-rap">0.0/hr</div>
+</div>
+<div class="text-center">
+<div class="text-[10px] font-bold text-slate-500">UNIT COST (Cpc)</div>
+<div class="text-lg font-bold text-indigo-600" id="sim2-out-cpc">$0.00</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SIMULATOR C -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<h3 class="text-2xl font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full mr-3"></span>
+                    Interactive Simulator C: AGV Fleet Sizing &amp; Traffic Optimization Solver
+                </h3>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+<h4 class="font-bold text-slate-800">Layout distances &amp; parameters</h4>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Loaded distance (Ld, m):</label>
+<input class="w-full mt-1" id="sim3-ld" max="1000" min="50" oninput="runSim3()" step="10" type="range" value="110"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim3-ld">110 m</span>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Empty distance (Le, m):</label>
+<input class="w-full mt-1" id="sim3-le" max="1000" min="10" oninput="runSim3()" step="10" type="range" value="80"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim3-le">80 m</span>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Vehicle Speed (v, m/min):</label>
+<input class="w-full mt-1" id="sim3-v" max="150" min="10" oninput="runSim3()" step="5" type="range" value="50"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim3-v">50 m/min</span>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Load + Unload time (Th, min):</label>
+<input class="w-full mt-1" id="sim3-th" max="5.0" min="0.2" oninput="runSim3()" step="0.1" type="range" value="1.25"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim3-th">1.25 min</span>
+</div>
+</div>
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+<h4 class="font-bold text-slate-800">System Coefficients</h4>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Target Deliveries (Rf, per hour):</label>
+<input class="w-full mt-1" id="sim3-rf" max="200" min="5" oninput="runSim3()" step="5" type="range" value="40"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim3-rf">40 del/hour</span>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Traffic factor (Ft):</label>
+<input class="w-full mt-1" id="sim3-ft" max="1.0" min="0.5" oninput="runSim3()" step="0.05" type="range" value="0.90"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim3-ft">0.90</span>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-600 uppercase">Uptime Availability (A):</label>
+<input class="w-full mt-1" id="sim3-a" max="1.0" min="0.5" oninput="runSim3()" step="0.05" type="range" value="0.95"/>
+<span class="text-sm font-semibold text-slate-800" id="lbl-sim3-a">0.95</span>
+</div>
+</div>
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+<h4 class="font-bold text-slate-800">Calculated Output Summary</h4>
+<div class="space-y-3 text-xs text-slate-600">
+<div class="flex justify-between border-b pb-2">
+<span class="font-bold">Cycle Time per Trip (Tv):</span>
+<span class="font-extrabold text-slate-800" id="sim3-out-tv">0.00 min</span>
+</div>
+<div class="flex justify-between border-b pb-2">
+<span class="font-bold">Workload (WL):</span>
+<span class="font-extrabold text-slate-800" id="sim3-out-wl">0.00 min/hr</span>
+</div>
+<div class="flex justify-between border-b pb-2">
+<span class="font-bold">Available Time (AT):</span>
+<span class="font-extrabold text-slate-800" id="sim3-out-at">0.00 min/hr</span>
+</div>
+<div class="flex justify-between border-b pb-2 text-sm text-blue-600">
+<span class="font-bold">Required Fleet Size (nc):</span>
+<span class="font-extrabold" id="sim3-out-nc">0 vehicles</span>
+</div>
+<div class="flex justify-between text-xs text-emerald-600">
+<span class="font-bold">Handling Efficiency (Eh):</span>
+<span class="font-extrabold" id="sim3-out-eh">0.00%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== MODULE 8 ==================== -->
+<section class="tab-content space-y-8" id="content-m8">
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<h3 class="text-2xl font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full mr-3"></span>
+                    Module 8: Assessment Database &amp; Exam Sandbox
+                </h3>
+<div class="space-y-8 mt-6">
+<!-- Part A: Multiple Choice Questions -->
+<div>
+<h4 class="text-lg font-bold text-slate-800">8.1 Part-A: Multiple Choice Questions (Bloom's Taxonomy)</h4>
+<div class="space-y-6 mt-4">
+<!-- Q1 -->
+<div class="p-5 bg-slate-50 rounded-xl border border-slate-100">
+<span class="px-2 py-0.5 bg-blue-100 text-blue-800 text-[10px] font-bold rounded-full uppercase">K2 - Understand</span>
+<p class="font-bold text-slate-800 text-sm mt-2">1. A walking-beam work-transfer mechanism moves workparts through synchronous lines by which sequence?</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 text-xs">
+<button class="p-3 bg-white hover:bg-slate-100 rounded-lg text-left border border-slate-200" onclick="checkQuiz(1, 'a', 'incorrect', 'Dragging parts causes frictional heat and is not a walking-beam mechanism.')">a) Dragging parts continuously along a magnetic conveyor path.</button>
+<button class="p-3 bg-white hover:bg-slate-100 rounded-lg text-left border border-slate-200" onclick="checkQuiz(1, 'b', 'correct', 'Correct! The beam lifts, advances, lowers parts onto fixtures, and returns to starting position.')">b) Lifting, advancing, lowering, and returning the transfer beam.</button>
+<button class="p-3 bg-white hover:bg-slate-100 rounded-lg text-left border border-slate-200" onclick="checkQuiz(1, 'c', 'incorrect', 'A rotary indexing table rotates around a central axis, distinct from a walking-beam.')">c) Rotating a central vertical index table through a set angular step.</button>
+<button class="p-3 bg-white hover:bg-slate-100 rounded-lg text-left border border-slate-200" onclick="checkQuiz(1, 'd', 'incorrect', 'Unguided transport is typical of manual forklift setups, not synchronized beams.')">d) Allowing parts to slide freely down unguided gravity rollers.</button>
+</div>
+<div class="hidden mt-3 p-3 text-xs rounded-lg" id="quiz-feedback-1"></div>
+</div>
+<!-- Q2 -->
+<div class="p-5 bg-slate-50 rounded-xl border border-slate-100">
+<span class="px-2 py-0.5 bg-blue-100 text-blue-800 text-[10px] font-bold rounded-full uppercase">K2 - Understand</span>
+<p class="font-bold text-slate-800 text-sm mt-2">2. What is the fundamental operational difference between starvation and blocking on an automated line?</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 text-xs">
+<button class="p-3 bg-white hover:bg-slate-100 rounded-lg text-left border border-slate-200" onclick="checkQuiz(2, 'a', 'incorrect', 'Starvation occurs downstream of a bottleneck, not upstream.')">a) Starvation occurs upstream of a failure, while blocking is strictly downstream.</button>
+<button class="p-3 bg-white hover:bg-slate-100 rounded-lg text-left border border-slate-200" onclick="checkQuiz(2, 'b', 'correct', 'Correct! Starvation is the lack of incoming parts (downstream), while blocking is the inability to release parts (upstream).')">b) Starvation is the lack of parts downstream; blocking is holding parts upstream.</button>
+<button class="p-3 bg-white hover:bg-slate-100 rounded-lg text-left border border-slate-200" onclick="checkQuiz(2, 'c', 'incorrect', 'Both conditions cause station stoppage, but they affect different zones relative to the bottleneck.')">c) Starvation stops the entire transfer motor; blocking only isolates the sensors.</button>
+<button class="p-3 bg-white hover:bg-slate-100 rounded-lg text-left border border-slate-200" onclick="checkQuiz(2, 'd', 'incorrect', 'Blocking is caused by full downstream buffers or jammed stations, not empty inputs.')">d) Starvation is due to mechanical jams; blocking is exclusively an electrical fault.</button>
+</div>
+<div class="hidden mt-3 p-3 text-xs rounded-lg" id="quiz-feedback-2"></div>
+</div>
+<!-- Q3 -->
+<div class="p-5 bg-slate-50 rounded-xl border border-slate-100">
+<span class="px-2 py-0.5 bg-blue-100 text-blue-800 text-[10px] font-bold rounded-full uppercase">K3 - Apply</span>
+<p class="font-bold text-slate-800 text-sm mt-2">3. Why is rotational symmetry preferred in parts handled by vibratory bowl feeders?</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 text-xs">
+<button class="p-3 bg-white hover:bg-slate-100 rounded-lg text-left border border-slate-200" onclick="checkQuiz(3, 'a', 'incorrect', 'Symmetry does not eliminate the physical escapement gate.')">a) It bypasses the requirement for mechanical escapements at assembly heads.</button>
+<button class="p-3 bg-white hover:bg-slate-100 rounded-lg text-left border border-slate-200" onclick="checkQuiz(3, 'b', 'incorrect', 'Mechanical wear depends on materials, not spatial symmetry.')">b) It decreases physical wear on the bowl tracker spiral lanes.</button>
+<button class="p-3 bg-white hover:bg-slate-100 rounded-lg text-left border border-slate-200" onclick="checkQuiz(3, 'c', 'correct', 'Correct! Symmetry reduces the number of distinct orientations that must be corrected by track selectors.')">c) It minimizes the number of distinct orientations that must be re-aligned.</button>
+<button class="p-3 bg-white hover:bg-slate-100 rounded-lg text-left border border-slate-200" onclick="checkQuiz(3, 'd', 'incorrect', 'Sensing presence remains critical to verify proper part seating.')">d) It permits the total removal of proximity presence sensors on tools.</button>
+</div>
+<div class="hidden mt-3 p-3 text-xs rounded-lg" id="quiz-feedback-3"></div>
+</div>
+</div>
+</div>
+<!-- Part B: Expandable Theory Review -->
+<div>
+<h4 class="text-lg font-bold text-slate-800">8.2 Part-B: Short-Answer Theory Review</h4>
+<div class="space-y-4 mt-4 text-sm">
+<details class="group bg-slate-50 p-4 rounded-xl border border-slate-100">
+<summary class="font-bold text-slate-800 cursor-pointer list-none flex justify-between items-center">
+<span>Q1: How does the "Law of Diminishing Returns" affect interstation buffer installations?</span>
+<span class="transition group-open:rotate-180">▾</span>
+</summary>
+<p class="text-slate-600 mt-3 pl-2 border-l-2 border-blue-600">
+                                    In multi-stage transfer lines, increasing the number of buffer zones or expanding the storage capacity $b$ increases the line efficiency $E_b$. However, the rate of efficiency improvement decreases sharply as capacity increases. The primary cost factors (WIP inventory cost, floor footprint, mechanical transfer complexity) grow linearly with $b$, whereas the efficiency gain asymptotically approaches the theoretical limit $E_\infty$. Therefore, small buffers (e.g., $b = 10 \dots 20$) are economically optimal.
+                                </p>
+</details>
+<details class="group bg-slate-50 p-4 rounded-xl border border-slate-100">
+<summary class="font-bold text-slate-800 cursor-pointer list-none flex justify-between items-center">
+<span>Q2: Explain the four Coffman conditions required for an AGV intersection deadlock to manifest.</span>
+<span class="transition group-open:rotate-180">▾</span>
+</summary>
+<p class="text-slate-600 mt-3 pl-2 border-l-2 border-blue-600">
+                                    A routing deadlock occurs at an AGV intersection only if these conditions are met simultaneously: (1) <strong>Mutual Exclusion:</strong> Each physical coordinate zone can only be occupied by one vehicle. (2) <strong>Hold and Wait:</strong> Vehicle A holds Zone 1 while requesting Zone 2. (3) <strong>No Preemption:</strong> A vehicle cannot be forcibly removed from its occupied zone. (4) <strong>Circular Wait:</strong> Vehicle A waits for Zone 2 (held by B), which waits for Zone 1 (held by A). Breaking any of these (usually Circular Wait via zone-blocking) prevents deadlock.
+                                </p>
+</details>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Curated YouTube Learning Resources Section (Dual-Mode Resilient) -->
+<section class="cims-video-section mt-10">
+<div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+<div>
+<h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+<span>📺</span> Curated Video Lectures &amp; Visual Case Studies
+                    </h3>
+<p class="text-xs text-slate-600">Verified lecture modules aligned with Unit II syllabus topics (NPTEL / IITs / Industrial Engineering).</p>
+</div>
+<span class="text-xs font-semibold px-2.5 py-1 bg-red-100 text-red-700 rounded-full">Unit II Resources</span>
+</div>
+<div class="cims-video-grid">
+<div class="cims-video-card" data-channel="Prof. Shrikrishna N. Joshi • IIT Guwahati (NPTEL)" data-title="Automation in Manufacturing: Production Lines &amp; Transfer Mechanisms" data-video-id="v-3TmN4HhLc">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=v-3TmN4HhLc" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="Automation in Manufacturing: Production Lines &amp; Transfer Mechanisms" loading="lazy" onerror="this.src='https://img.youtube.com/vi/v-3TmN4HhLc/mqdefault.jpg'" src="https://img.youtube.com/vi/v-3TmN4HhLc/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">Automation in Manufacturing: Production Lines &amp; Transfer Mechanisms</h4>
+<span class="cims-video-channel">Prof. Shrikrishna N. Joshi • IIT Guwahati (NPTEL)</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=v-3TmN4HhLc" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+<div class="cims-video-card" data-channel="Hyundai Motor Group Automation" data-title="AGV (Autonomous Guided Vehicle) Systems &amp; Mixed-Model Logistics" data-video-id="mVRdqKVJgg8">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=mVRdqKVJgg8" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="AGV (Autonomous Guided Vehicle) Systems &amp; Mixed-Model Logistics" loading="lazy" onerror="this.src='https://img.youtube.com/vi/mVRdqKVJgg8/mqdefault.jpg'" src="https://img.youtube.com/vi/mVRdqKVJgg8/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">AGV (Autonomous Guided Vehicle) Systems &amp; Mixed-Model Logistics</h4>
+<span class="cims-video-channel">Hyundai Motor Group Automation</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=mVRdqKVJgg8" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+<div class="cims-video-card" data-channel="BITO Storage Systems Engineering" data-title="Automated Storage and Retrieval Systems (AS/RS) Architecture" data-video-id="n-zgrt87ktc">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=n-zgrt87ktc" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="Automated Storage and Retrieval Systems (AS/RS) Architecture" loading="lazy" onerror="this.src='https://img.youtube.com/vi/n-zgrt87ktc/mqdefault.jpg'" src="https://img.youtube.com/vi/n-zgrt87ktc/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">Automated Storage and Retrieval Systems (AS/RS) Architecture</h4>
+<span class="cims-video-channel">BITO Storage Systems Engineering</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=n-zgrt87ktc" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Previous / Next Unit Pagination -->
+<nav aria-label="Unit Pagination" class="cims-prev-next-nav">
+<a class="cims-pagination-link prev" href="cims_unit1_portal.html">
+<span class="cims-pagination-label">← Previous</span>
+<span class="cims-pagination-target">Unit I: Foundations &amp; CIM Architecture</span>
+</a>
+<a class="cims-pagination-link next" href="cims_unit3_portal.html">
+<span class="cims-pagination-label">Next →</span>
+<span class="cims-pagination-target">Unit III: Group Technology &amp; FMS</span>
+</a>
+</nav>
+</main>
+<!-- Global Javascript Engines -->
+<script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById('content-' + tabId).classList.add('active');
+            document.getElementById('btn-' + tabId).classList.add('active');
+
+            if (tabId === 'm7') {
+                runSim1();
+                runSim2();
+                runSim3();
+            }
+        }
+
+        // SVG Token Firing Animation
+        let tokenAtP1 = true;
+        function fireSvgTransition() {
+            const token = document.getElementById('svg-token');
+            if (tokenAtP1) {
+                // Animate token to Place 2 (x: 180)
+                token.style.transition = "cx 1.0s ease-in-out";
+                token.setAttribute('cx', '180');
+                tokenAtP1 = false;
+            } else {
+                // Reset token to Place 1 (x: 50)
+                token.style.transition = "cx 0.1s ease";
+                token.setAttribute('cx', '50');
+                tokenAtP1 = true;
+            }
+        }
+
+        // SIMULATOR A: Two-Stage Buffer Performance (Buzacott Engine)
+        function runSim1() {
+            const tc = parseFloat(document.getElementById('sim1-tc').value);
+            const td = parseFloat(document.getElementById('sim1-td').value);
+            const f1 = parseFloat(document.getElementById('sim1-f1').value);
+            const f2 = parseFloat(document.getElementById('sim1-f2').value);
+            const b = parseInt(document.getElementById('sim1-b').value);
+            const dist = document.getElementById('sim1-dist').value;
+
+            // Labels update
+            document.getElementById('lbl-sim1-tc').innerText = tc.toFixed(1) + " min";
+            document.getElementById('lbl-sim1-td').innerText = td.toFixed(1) + " min";
+            document.getElementById('lbl-sim1-f1').innerText = f1.toFixed(3);
+            document.getElementById('lbl-sim1-f2').innerText = f2.toFixed(3);
+            document.getElementById('lbl-sim1-b').innerText = b + " parts";
+
+            // Calculations
+            // E0
+            const e0 = tc / (tc + (f1 + f2) * td);
+            // Einf
+            const einf1 = tc / (tc + f1 * td);
+            const einf2 = tc / (tc + f2 * td);
+            const einf = Math.min(einf1, einf2);
+
+            // D1'
+            const d1_prime = (f1 * td) / (tc + (f1 + f2) * td);
+            // E2
+            const e2 = tc / (tc + f2 * td);
+
+            let hb = 0.0;
+            const r = f1 / f2;
+
+            if (b === 0) {
+                hb = 0.0;
+            } else {
+                if (dist === "constant") {
+                    const B = Math.floor((b * tc) / td);
+                    const L = b - B * (td / tc);
+                    
+                    if (Math.abs(r - 1.0) < 1e-5) {
+                        hb = B / (B + 1) + (L / (td / tc)) * (1.0 / ((B + 1) * (B + 2)));
+                    } else {
+                        const num = r * (1.0 - Math.pow(r, B));
+                        const den = 1.0 - Math.pow(r, B + 1);
+                        const term1 = num / den;
+                        const term2 = (L / (td / tc)) * (Math.pow(r, B + 1) * Math.pow(1.0 - r, 2)) / ((1.0 - Math.pow(r, B + 1)) * (1.0 - Math.pow(r, B + 2)));
+                        hb = term1 + term2;
+                    }
+                } else { // geometric
+                    if (Math.abs(r - 1.0) < 1e-5) {
+                        const ratio = tc / td;
+                        hb = (b * ratio) / (2.0 + (b - 1) * ratio);
+                    } else {
+                        const ratio = tc / td;
+                        const K = (1.0 + r - ratio) / (1.0 + r - r * ratio);
+                        hb = (r * (1.0 - Math.pow(K, b))) / (1.0 - r * Math.pow(K, b));
+                    }
+                }
+            }
+
+            // Ensure h(b) bounded between 0 and 1
+            hb = Math.max(0.0, Math.min(1.0, hb));
+
+            // Eb
+            const eb = e0 + d1_prime * hb * e2;
+
+            // Update UI elements
+            document.getElementById('sim1-out-e0').innerText = (e0 * 100).toFixed(2) + "%";
+            document.getElementById('sim1-out-eb').innerText = (eb * 100).toFixed(2) + "%";
+            document.getElementById('sim1-out-einf').innerText = (einf * 100).toFixed(2) + "%";
+            document.getElementById('sim1-out-hb').innerText = hb.toFixed(4);
+
+            // Bar fill widths
+            document.getElementById('bar-fill-e0').style.width = (e0 * 100) + "%";
+            document.getElementById('bar-fill-eb').style.width = (eb * 100) + "%";
+            document.getElementById('bar-fill-einf').style.width = (einf * 100) + "%";
+
+            // Bar labels text
+            document.getElementById('bar-lbl-e0').innerText = (e0 * 100).toFixed(2) + "%";
+            document.getElementById('bar-lbl-eb').innerText = (eb * 100).toFixed(2) + "%";
+            document.getElementById('bar-lbl-einf').innerText = (einf * 100).toFixed(2) + "%";
+
+            // Production rate calculation
+            const prod_rate = (eb * 60) / tc;
+
+            // Summary text builder
+            document.getElementById('sim1-summary').innerHTML = 
+                `<strong>Summary Report:</strong> With the configured buffer of ${b} units, the line achieves a balanced uptime efficiency of <strong>${(eb*100).toFixed(2)}%</strong> (an increase of <strong>${((eb - e0)*100).toFixed(2)}%</strong> over the zero-buffer baseline). The average hourly production rate is <strong>${prod_rate.toFixed(1)} units/hour</strong>.`;
+        }
+
+        // SIMULATOR B: Assembly Yield & Economics (Game of Chance Model)
+        function runSim2() {
+            const tc_sec = parseFloat(document.getElementById('sim2-tc').value);
+            const tc = tc_sec / 60.0; // convert to min
+            const td = parseFloat(document.getElementById('sim2-td').value);
+            const co = parseFloat(document.getElementById('sim2-co').value);
+            const co_min = co / 60.0; // $/min
+            const cm = parseFloat(document.getElementById('sim2-cm').value);
+
+            // Fetch matrix inputs
+            const q = [
+                parseFloat(document.getElementById('s1-q').value),
+                parseFloat(document.getElementById('s2-q').value),
+                parseFloat(document.getElementById('s3-q').value),
+                parseFloat(document.getElementById('s4-q').value),
+                parseFloat(document.getElementById('s5-q').value)
+            ];
+            const m = [
+                parseFloat(document.getElementById('s1-m').value),
+                parseFloat(document.getElementById('s2-m').value),
+                parseFloat(document.getElementById('s3-m').value),
+                parseFloat(document.getElementById('s4-m').value),
+                parseFloat(document.getElementById('s5-m').value)
+            ];
+
+            // Labels update
+            document.getElementById('lbl-sim2-tc').innerText = tc_sec + " sec";
+            document.getElementById('lbl-sim2-td').innerText = td.toFixed(1) + " min";
+            document.getElementById('lbl-sim2-co').innerText = "$" + co.toFixed(2) + "/hour";
+            document.getElementById('lbl-sim2-cm').innerText = "$" + cm.toFixed(2);
+
+            // Calculations
+            let F = 0.0;
+            let yield_product = 1.0;
+
+            for (let i = 0; i < 5; i++) {
+                F += m[i] * q[i];
+                yield_product *= (1.0 - q[i] + m[i] * q[i]);
+            }
+
+            const tp = tc + F * td;
+            const rp = 1.0 / tp; // units per min
+            const rp_hr = rp * 60.0;
+            const rap_hr = yield_product * rp_hr;
+
+            // Unit Cost
+            const cpc = (cm + co_min * tp) / yield_product;
+
+            // Output updates
+            document.getElementById('sim2-out-f').innerText = F.toFixed(4);
+            document.getElementById('sim2-out-pap').innerText = (yield_product * 100).toFixed(2) + "%";
+            document.getElementById('sim2-out-rap').innerText = rap_hr.toFixed(1) + " /hr";
+            document.getElementById('sim2-out-cpc').innerText = "$" + cpc.toFixed(3);
+        }
+
+        // SIMULATOR C: AGV Fleet Sizing
+        function runSim3() {
+            const ld = parseFloat(document.getElementById('sim3-ld').value);
+            const le = parseFloat(document.getElementById('sim3-le').value);
+            const v = parseFloat(document.getElementById('sim3-v').value);
+            const th = parseFloat(document.getElementById('sim3-th').value);
+            const rf = parseFloat(document.getElementById('sim3-rf').value);
+            const ft = parseFloat(document.getElementById('sim3-ft').value);
+            const a = parseFloat(document.getElementById('sim3-a').value);
+
+            // Labels update
+            document.getElementById('lbl-sim3-ld').innerText = ld + " m";
+            document.getElementById('lbl-sim3-le').innerText = le + " m";
+            document.getElementById('lbl-sim3-v').innerText = v + " m/min";
+            document.getElementById('lbl-sim3-th').innerText = th.toFixed(2) + " min";
+            document.getElementById('lbl-sim3-rf').innerText = rf + " del/hour";
+            document.getElementById('lbl-sim3-ft').innerText = ft.toFixed(2);
+            document.getElementById('lbl-sim3-a').innerText = a.toFixed(2);
+
+            // Calculations
+            const travel_loaded = ld / v;
+            const travel_empty = le / v;
+            const tv = travel_loaded + travel_empty + th;
+
+            const wl = rf * tv;
+            const at = 60.0 * a * ft * 1.0; // Ew assumed 1.0
+            const nc = Math.ceil(wl / at);
+
+            const eh = (travel_loaded * ft) / tv;
+
+            // Output updates
+            document.getElementById('sim3-out-tv').innerText = tv.toFixed(2) + " min";
+            document.getElementById('sim3-out-wl').innerText = wl.toFixed(1) + " vehicle-min";
+            document.getElementById('sim3-out-at').innerText = at.toFixed(1) + " min/vehicle";
+            document.getElementById('sim3-out-nc').innerText = nc + " vehicles";
+            document.getElementById('sim3-out-eh').innerText = (eh * 100).toFixed(2) + "%";
+        }
+
+        // Quiz Correction Engine
+        function checkQuiz(qNum, selectedOpt, type, explanation) {
+            const feedback = document.getElementById('quiz-feedback-' + qNum);
+            feedback.classList.remove('hidden');
+            
+            if (type === 'correct') {
+                feedback.innerText = explanation;
+                feedback.className = "mt-3 p-3 text-xs rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-100 font-semibold";
+            } else {
+                feedback.innerText = "❌ Incorrect. " + explanation;
+                feedback.className = "mt-3 p-3 text-xs rounded-lg bg-rose-50 text-rose-900 border border-rose-100 font-semibold";
+            }
+        }
+    </script>
+
+<!-- Global Footer -->
+<footer class="cims-footer">
+<div class="cims-footer-container">
+<div class="cims-footer-col">
+<h4>U21MIP12 Course Portal</h4>
+<p class="text-xs text-slate-400 mb-2">Unit II: Automated Manufacturing Systems</p>
+<p class="text-xs text-slate-500">Autonomous Regulations R2021 CBCS • Vertical 2</p>
+</div>
+<div class="cims-footer-col">
+<h4>Unit Navigation</h4>
+<ul class="cims-footer-links text-xs space-y-1">
+<li><a href="index.html">Course Home</a></li>
+<li><a href="cims_unit1_portal.html">Unit I: Foundations &amp; CIM Architecture</a></li>
+<li><a href="cims_unit2_portal.html">Unit II: Automated Manufacturing Systems</a></li>
+<li><a href="cims_unit3_portal.html">Unit III: Group Technology &amp; FMS</a></li>
+<li><a href="cims_unit4_portal.html">Unit IV: Process Planning &amp; CNC Precision</a></li>
+<li><a href="cims_unit5_portal.html">Unit V: Process Control &amp; AIDC</a></li>
+</ul>
+</div>
+<div class="cims-footer-col">
+<h4>Department of Mechatronics Engineering</h4>
+<p class="text-xs text-slate-400">KPR Institute of Engineering and Technology<br/>Arasur, Coimbatore – 641407</p>
+<p class="text-xs text-slate-500 mt-2">Faculty: Joel E, AP (Sl. Gr.) / Mechatronics</p>
+</div>
+</div>
+<div class="cims-footer-bottom">
+<p>© 2026–2027 KPR Institute of Engineering and Technology • U21MIP12 Computer Integrated Systems</p>
+</div>
+</footer>
+<script src="assets/js/cims-common.js"></script>
+</body>
+</html>

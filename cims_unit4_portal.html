@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CIMS Student Learning Portal - Unit IV: Process Planning &amp; CNC Systems</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- MathJax CDN for dynamic LaTeX math rendering -->
+<script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-btn.active {
+            border-color: #2563eb;
+            color: #2563eb;
+            background-color: #f0f6ff;
+        }
+        .math-scroll {
+            overflow-x: auto;
+            max-width: 100%;
+            padding: 0.5rem 0;
+            margin-bottom: 1rem;
+        }
+    </style>
+<link href="assets/css/cims-theme.css" rel="stylesheet"/></head>
+<body class="bg-slate-50 font-sans text-slate-800 leading-relaxed">
+<!-- Header Navigation -->
+
+<!-- Top Global Navigation Header -->
+<header class="cims-global-header">
+<div class="cims-header-container">
+<a class="cims-brand" href="index.html">
+<span class="cims-brand-badge">U21MIP12</span>
+<div class="cims-brand-title">
+<span class="cims-brand-main">Computer Integrated Systems</span>
+<span class="cims-brand-sub">B.E. Mechatronics Engineering • R2021 CBCS</span>
+</div>
+</a>
+<nav aria-label="Main Navigation">
+<ul class="cims-nav-links">
+<li class="cims-nav-item"><a href="index.html">🏠 Home</a></li>
+<li class="cims-nav-item"><a href="cims_unit1_portal.html">Unit I</a></li>
+<li class="cims-nav-item"><a href="cims_unit2_portal.html">Unit II</a></li>
+<li class="cims-nav-item"><a href="cims_unit3_portal.html">Unit III</a></li>
+<li class="cims-nav-item active"><a href="cims_unit4_portal.html">Unit IV</a></li>
+<li class="cims-nav-item"><a href="cims_unit5_portal.html">Unit V</a></li>
+<li class="cims-nav-item"><a href="index.html#simulators">⚙️ All Simulators</a></li>
+<li class="cims-nav-item"><a href="index.html#syllabus">📋 Syllabus</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<!-- Sub-Navigation & Breadcrumbs -->
+<div class="cims-unit-subnav">
+<div class="cims-subnav-container">
+<div class="cims-breadcrumbs">
+<a href="index.html">Course Portal</a>
+<span>/</span>
+<span class="text-white font-semibold">Unit IV: Process Planning &amp; CNC Precision</span>
+</div>
+<div class="cims-unit-switcher-pills">
+<span class="text-xs text-slate-400 mr-1 hidden sm:inline">Jump to Unit:</span>
+<a class="cims-unit-pill" href="cims_unit1_portal.html">U1</a>
+<a class="cims-unit-pill" href="cims_unit2_portal.html">U2</a>
+<a class="cims-unit-pill" href="cims_unit3_portal.html">U3</a>
+<a class="cims-unit-pill active" href="cims_unit4_portal.html">U4</a>
+<a class="cims-unit-pill" href="cims_unit5_portal.html">U5</a>
+</div>
+</div>
+</div>
+
+<!-- Sub-navigation Tabs -->
+<div class="bg-white border-b border-slate-200 sticky top-16 z-40 shadow-xs">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto">
+<nav class="flex space-x-2 py-3 min-w-[700px]">
+<button class="tab-btn active px-4 py-2 border-b-2 border-transparent text-xs font-bold text-slate-500 hover:text-slate-700 hover:border-slate-300 rounded-t-lg transition" id="btn-m1" onclick="switchTab('m1')">
+                    1. Process Planning
+                </button>
+<button class="tab-btn px-4 py-2 border-b-2 border-transparent text-xs font-bold text-slate-500 hover:text-slate-700 hover:border-slate-300 rounded-t-lg transition" id="btn-m2" onclick="switchTab('m2')">
+                    2. Datum &amp; 3-2-1 Locating
+                </button>
+<button class="tab-btn px-4 py-2 border-b-2 border-transparent text-xs font-bold text-slate-500 hover:text-slate-700 hover:border-slate-300 rounded-t-lg transition" id="btn-m3" onclick="switchTab('m3')">
+                    3. CAPP Systems
+                </button>
+<button class="tab-btn px-4 py-2 border-b-2 border-transparent text-xs font-bold text-slate-500 hover:text-slate-700 hover:border-slate-300 rounded-t-lg transition" id="btn-m4" onclick="switchTab('m4')">
+                    4. CNC Systems &amp; Resolving
+                </button>
+<button class="tab-btn px-4 py-2 border-b-2 border-transparent text-xs font-bold text-slate-500 hover:text-slate-700 hover:border-slate-300 rounded-t-lg transition" id="btn-m5" onclick="switchTab('m5')">
+                    5. Turning &amp; Feed Math
+                </button>
+<button class="tab-btn px-4 py-2 border-b-2 border-transparent text-xs font-bold text-slate-500 hover:text-slate-700 hover:border-slate-300 rounded-t-lg transition" id="btn-m6" onclick="switchTab('m6')">
+                    6. Interactive Simulators
+                </button>
+<button class="tab-btn px-4 py-2 border-b-2 border-transparent text-xs font-bold text-slate-500 hover:text-slate-700 hover:border-slate-300 rounded-t-lg transition" id="btn-m7" onclick="switchTab('m7')">
+                    7. Assessment &amp; Solved Problems
+                </button>
+</nav>
+</div>
+</div>
+<!-- Main Content Grid -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- ==================== MODULE 1: PROCESS PLANNING ==================== -->
+<section class="tab-content active space-y-8" id="content-m1">
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between border-b border-slate-100 pb-4 mb-6">
+<div>
+<span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Module 1.1</span>
+<h2 class="text-2xl font-extrabold text-slate-900 mt-1">Fundamentals of Industrial Process Planning</h2>
+</div>
+<span class="mt-2 lg:mt-0 px-3 py-1 bg-blue-100 text-blue-800 text-[10px] font-bold rounded-full uppercase tracking-wider">K2 - Understand</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-6">
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.1.1 Engineering Definitions</h4>
+<p class="mt-2 text-slate-600 text-sm leading-relaxed">
+<strong>Process Planning</strong> is the engineering function that determines the exact manufacturing processes, sequences, tooling, and operating parameters required to transform a raw material or rough casting into a finished part defined by a 3D CAD model or engineering drawing. It acts as the key interface linking product design (CAD) to physical shop floor manufacturing (CAM).
+                            </p>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.1.2 Route Sheets vs. Operation Sheets</h4>
+<p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                                Process planners document the decisions they make in two primary industrial documents:
+                            </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-xl space-y-1">
+<h5 class="font-bold text-xs uppercase text-blue-800 tracking-wider">The Route Sheet (Routing Card)</h5>
+<p class="text-xs text-slate-600 leading-relaxed">
+                                        Lists the high-level sequence of machines, departments, or workstations a part must visit. It tracks material movement across the factory floor and contains details such as department names, machine IDs, setup times, and standard cycle times.
+                                    </p>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-xl space-y-1">
+<h5 class="font-bold text-xs uppercase text-blue-800 tracking-wider">The Operation Sheet</h5>
+<p class="text-xs text-slate-600 leading-relaxed">
+                                        A detailed instruction document for a single setup on a specific machine tool. It outlines individual processing steps (e.g., face, turn, drill), cutting tools, feed rates ($f$), cutting speeds ($v$), depth of cut ($d$), and fixture clamping requirements.
+                                    </p>
+</div>
+</div>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.1.3 Operation Sequencing and Anteriority Constraints</h4>
+<p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                                Operations cannot be scheduled in arbitrary order. They are constrained by geometrical and physical boundaries known as **Anteriority Constraints** (or Precedence Constraints). 
+                            </p>
+<ul class="list-disc pl-5 mt-2 text-sm text-slate-600 space-y-2">
+<li><strong>Geometrical Constraints:</strong> For example, a larger coaxial hole must be drilled before a smaller nested bore is completed, or a datum face must be flat before machining perpendicular holes.</li>
+<li><strong>Technological Constraints:</strong> Center drilling must precede deep hole drilling, and tapping (threading) must always occur after a hole is drilled to the correct core diameter.</li>
+<li><strong>Surface Integrity:</strong> Rough machining operations (heavy cuts with high vibrations) must be completed across the entire workpiece before fine finishing cuts (such as grinding or reaming) are performed, to prevent deforming finished surfaces.</li>
+</ul>
+</div>
+</div>
+<!-- Side Note / Card -->
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 h-fit space-y-4">
+<h4 class="text-md font-bold text-slate-800 uppercase tracking-wider">Process Design Horizons</h4>
+<div class="space-y-3 text-xs text-slate-600">
+<p>
+                                A typical industrial process planning routine involves:
+                            </p>
+<ol class="list-decimal pl-4 space-y-2">
+<li><strong>Analyzing Drawings:</strong> Assessing tolerances, materials, and dimensional specifications.</li>
+<li><strong>Selecting Processes:</strong> Deciding on casting, forging, milling, turning, grinding, etc.</li>
+<li><strong>Selecting Equipment:</strong> Choosing CNC vs. manual machines based on lot sizes.</li>
+<li><strong>Determining Sequence:</strong> Generating routing paths that satisfy precedence rules.</li>
+<li><strong>Selecting Tooling:</strong> Defining cutters, jigs, fixtures, and locating schemes.</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== MODULE 2: DATUM & 3-2-1 LOCATING ==================== -->
+<section class="tab-content space-y-8" id="content-m2">
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between border-b border-slate-100 pb-4 mb-6">
+<div>
+<span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Module 1.2</span>
+<h2 class="text-2xl font-extrabold text-slate-900 mt-1">Datum Selection and the 3-2-1 Locating Principle</h2>
+</div>
+<span class="mt-2 lg:mt-0 px-3 py-1 bg-blue-100 text-blue-800 text-[10px] font-bold rounded-full uppercase tracking-wider">K3 - Apply</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-6">
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.2.1 The Concept of Locating</h4>
+<p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                                In machining, a workpiece must be held securely in a deterministic position in 3D space. Any unconstrained solid body has exactly **six degrees of freedom** in space:
+                            </p>
+<ul class="list-disc pl-5 mt-2 text-sm text-slate-600 space-y-1">
+<li>Three translational movements along the X, Y, and Z axes ($T_x, T_y, T_z$).</li>
+<li>Three rotational movements around those same axes ($R_x, R_y, R_z$).</li>
+</ul>
+<p class="mt-2 text-slate-600 text-sm">
+                                **Locating** is the process of restricting these degrees of freedom using solid pins. **Clamping** is the process of applying force to hold the workpiece firmly against these locating pins during machining forces.
+                            </p>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.2.2 The 3-2-1 Locating Rule</h4>
+<p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                                To accurately locate a rectangular prismatic workpiece, we apply the 3-2-1 principle:
+                            </p>
+<div class="space-y-3 mt-4 text-xs text-slate-600">
+<div class="p-4 bg-slate-50 border-l-4 border-blue-600 rounded-r-lg">
+<span class="font-bold text-slate-800 text-sm">Primary Plane (3 Pins):</span>
+<p class="mt-1 leading-relaxed">
+                                        Three pins are placed on the bottom surface (primary datum flat face). This establishes a plane in space and restricts **three degrees of freedom**: translation along the vertical axis ($T_z$) and rotations around the two horizontal axes ($R_x, R_y$).
+                                    </p>
+</div>
+<div class="p-4 bg-slate-50 border-l-4 border-indigo-600 rounded-r-lg">
+<span class="font-bold text-slate-800 text-sm">Secondary Plane (2 Pins):</span>
+<p class="mt-1 leading-relaxed">
+                                        Two pins are placed on a vertical side surface perpendicular to the primary plane. This restricts **two degrees of freedom**: translation along the horizontal axis perpendicular to this plane ($T_y$) and rotation around the vertical axis ($R_z$).
+                                    </p>
+</div>
+<div class="p-4 bg-slate-50 border-l-4 border-emerald-600 rounded-r-lg">
+<span class="font-bold text-slate-800 text-sm">Tertiary Plane (1 Pin):</span>
+<p class="mt-1 leading-relaxed">
+                                        One pin is placed on a vertical side surface perpendicular to both the primary and secondary surfaces. This restricts the final **one degree of freedom**: translation along the remaining horizontal axis ($T_x$).
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Visual Representation Panel -->
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 h-fit space-y-4">
+<h4 class="text-md font-bold text-slate-800 uppercase tracking-wider">Degrees of Freedom Map</h4>
+<div class="border border-slate-350 p-4 bg-white rounded-xl flex flex-col items-center shadow-inner">
+<svg class="w-full h-40" viewbox="0 0 200 150">
+<!-- Draw workpiece box -->
+<rect fill="#cbd5e1" height="60" rx="4" stroke="#475569" stroke-width="2" width="100" x="50" y="50"></rect>
+<text fill="#334155" font-size="12" font-weight="bold" text-anchor="middle" x="100" y="85">Workpiece</text>
+<!-- Coordinates Axis -->
+<line stroke="#ef4444" stroke-dasharray="4" stroke-width="1.5" x1="100" x2="100" y1="110" y2="10"></line>
+<text fill="#ef4444" font-size="9" font-weight="bold" x="100" y="22">Z axis</text>
+<line stroke="#3b82f6" stroke-dasharray="4" stroke-width="1.5" x1="30" x2="170" y1="80" y2="80"></line>
+<text fill="#3b82f6" font-size="9" font-weight="bold" x="160" y="92">X axis</text>
+<!-- 3 Pins Indicator underneath -->
+<circle cx="65" cy="115" fill="#10b981" r="5"></circle>
+<circle cx="100" cy="115" fill="#10b981" r="5"></circle>
+<circle cx="135" cy="115" fill="#10b981" r="5"></circle>
+<text fill="#10b981" font-size="8" font-weight="bold" text-anchor="middle" x="100" y="132">3 Pins Plane (Restricts Tz, Rx, Ry)</text>
+</svg>
+</div>
+<p class="text-[11px] text-slate-500 leading-relaxed text-center">
+                            By adding 2 perpendicular pins on the back and 1 on the left side, the workpiece is fully located in space.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== MODULE 3: CAPP SYSTEMS ==================== -->
+<section class="tab-content space-y-8" id="content-m3">
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between border-b border-slate-100 pb-4 mb-6">
+<div>
+<span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Module 1.3</span>
+<h2 class="text-2xl font-extrabold text-slate-900 mt-1">Computer-Aided Process Planning (CAPP) Systems</h2>
+</div>
+<span class="mt-2 lg:mt-0 px-3 py-1 bg-blue-100 text-blue-800 text-[10px] font-bold rounded-full uppercase tracking-wider">K2 - Understand</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-6">
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.3.1 Why Computer-Aided Process Planning?</h4>
+<p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                                Manual process planning is highly dependent on the personal experience of individual engineers. It is slow, highly inconsistent, prone to manual entry mistakes, and cannot scale in high-variety smart factories. 
+                            </p>
+<p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                                **CAPP** automates this workflow by using decision logic, data dictionaries, and database queries. It guarantees process plan consistency, standardizes factory workflows, and saves up to 80% of planning lead time.
+                            </p>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.3.2 Variant (Retrieval) CAPP</h4>
+<p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                                **Variant CAPP** relies on **Group Technology (GT)**. Workparts are grouped into families and coded using alphanumeric classification codes (e.g., Opitz system).
+                            </p>
+<ol class="list-decimal pl-5 mt-2 text-sm text-slate-600 space-y-2">
+<li>The planner inputs the GT code of a new workpiece.</li>
+<li>The computer searches the database to find an existing **standard process plan** developed for that part family.</li>
+<li>The process planner retrieves this standard routing and edits or customizes it slightly to match the exact dimensions of the new part drawing.</li>
+</ol>
+<p class="mt-2 text-xs font-semibold text-slate-700">
+                                *Strengths:* Highly consistent, simple to implement, utilizes proven historical manufacturing routines.  
+                                *Limitations:* Cannot generate plans for entirely new part geometries that do not belong to existing families.
+                            </p>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.3.3 Generative CAPP</h4>
+<p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                                **Generative CAPP** synthesizes a brand-new process plan from scratch without human intervention.
+                            </p>
+<ul class="list-disc pl-5 mt-2 text-sm text-slate-600 space-y-2">
+<li>It uses **Feature Recognition** algorithms to directly extract geometric features (e.g., holes, pockets, slots) from 3D CAD step files.</li>
+<li>The system processes this feature data through a **decision tree or rule-based expert system** (IF-THEN production rules representing machining constraints).</li>
+<li>The system automatically selects raw materials, machines, sequences, tools, and optimal feeds and speeds, exporting a finished digital routing sheet.</li>
+</ul>
+<p class="mt-2 text-xs font-semibold text-slate-700">
+                                *Strengths:* Fully automated, adaptable to unique part geometries, links directly with autonomous manufacturing nodes.  
+                                *Limitations:* Complex and expensive to develop and maintain the manufacturing rule database.
+                            </p>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.3.4 Semi-Generative CAPP</h4>
+<p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                                A **hybrid system** that combines both philosophies. The computer automatically generates a standard plan for 80% of routine features (Generative) but allows a human process planner to manually intervene to sequence complex or exceptional geometry (Variant).
+                            </p>
+</div>
+</div>
+<!-- Comparison Summary Card -->
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 h-fit space-y-4">
+<h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider">CAPP Architecture Summary</h4>
+<div class="space-y-4 text-xs text-slate-600">
+<div class="border-b pb-2">
+<span class="font-bold text-slate-800">Manual Planning:</span>
+<p class="text-[11px] text-slate-500 mt-0.5">Planner experience, highly inconsistent, slow paper sheets.</p>
+</div>
+<div class="border-b pb-2">
+<span class="font-bold text-blue-600">Variant CAPP:</span>
+<p class="text-[11px] text-slate-500 mt-0.5">Database retrieval of standard plans via GT codes, then manual editing.</p>
+</div>
+<div class="border-b pb-2">
+<span class="font-bold text-emerald-600">Generative CAPP:</span>
+<p class="text-[11px] text-slate-500 mt-0.5">Rule-based expert systems and CAD feature recognition. Fully automated.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== MODULE 4: CNC SYSTEMS & RESOLUTION ==================== -->
+<section class="tab-content space-y-8" id="content-m4">
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between border-b border-slate-100 pb-4 mb-6">
+<div>
+<span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Module 1.4</span>
+<h2 class="text-2xl font-extrabold text-slate-900 mt-1">CNC Positioning Systems: Resolution &amp; Accuracy</h2>
+</div>
+<span class="mt-2 lg:mt-0 px-3 py-1 bg-blue-100 text-blue-800 text-[10px] font-bold rounded-full uppercase tracking-wider">K3 - Apply</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-6">
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.4.1 Mechanics of a CNC Linear Axis</h4>
+<p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                                A typical CNC linear motion axis consists of a driver motor (stepper motor or servomotor) connected to a high-precision leadscrew (ball screw) with a pitch $p$ (mm/thread). When the motor turns, the leadscrew rotates, causing the machine table to translate.
+                            </p>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.4.2 Mathematical Resolution Models</h4>
+<p class="text-sm text-slate-600 leading-relaxed mt-2">
+                                A positioning system has two distinct resolution boundaries:
+                            </p>
+<div class="space-y-4 mt-3">
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-xl">
+<h5 class="font-bold text-xs uppercase text-blue-800">1. Mechanical Resolution ($CR_1$)</h5>
+<p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                        The physical step size dictated by the motor steps and mechanical drive configuration. For a stepper motor:
+                                    </p>
+<div class="math-scroll">
+                                        $$CR_1 = \frac{p}{n_s \cdot r_g}$$
+                                    </div>
+<p class="text-[10px] text-slate-500 mt-1">
+                                        Where $p$ is leadscrew pitch (mm), $n_s$ is the number of steps per revolution of the motor ($n_s = 360^\circ / \theta_{step}$), and $r_g$ is the gear ratio ($r_g = \omega_{motor} / \omega_{leadscrew}$).
+                                    </p>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-xl">
+<h5 class="font-bold text-xs uppercase text-blue-800">2. Control Resolution ($CR_2$)</h5>
+<p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                        The digital resolution dictated by the control register size (bits) of the CNC controller computer:
+                                    </p>
+<div class="math-scroll">
+                                        $$CR_2 = \frac{L}{2^B - 1}$$
+                                    </div>
+<p class="text-[10px] text-slate-500 mt-1">
+                                        Where $L$ is the total physical travel length of the machine axis (mm), and $B$ is the bit depth of the controller's register (e.g., 12-bit or 16-bit).
+                                    </p>
+</div>
+</div>
+<p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                The **overall system resolution (Control Resolution, $CR$)** is the larger of the two limits:
+                                $$CR = \max(CR_1, CR_2)$$
+                            </p>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.4.3 System Positioning Accuracy ($Ac$) and Repeatability ($Re$)</h4>
+<p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                                Due to mechanical errors (such as pitch variation, backlash, and temperature expansion), the final positioning is statistical. We model these mechanical errors as a Gaussian normal distribution with a standard deviation $\sigma$.
+                            </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-xs">
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-xl">
+<h5 class="font-bold text-slate-800">System Accuracy ($Ac$):</h5>
+<p class="text-slate-500 mt-1">The maximum expected deviation from a target position. It includes half of the system resolution plus three standard deviations of the mechanical error:</p>
+<div class="math-scroll">
+                                        $$Ac = \frac{CR}{2} + 3\sigma$$
+                                    </div>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-xl">
+<h5 class="font-bold text-slate-800">System Repeatability ($Re$):</h5>
+<p class="text-slate-500 mt-1">The spread of positions when the system repeatedly returns to the same programmed target. It represents six standard deviations of mechanical error:</p>
+<div class="math-scroll">
+                                        $$Re = 6\sigma$$
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side Solved Panel -->
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 h-fit space-y-4">
+<h4 class="text-md font-bold text-slate-800 uppercase tracking-wider">Example Calibration</h4>
+<div class="space-y-3 text-xs text-slate-600">
+<p class="italic">
+                                Calculate the accuracy of a CNC axis with 500 mm travel range, 12-bit register, leadscrew pitch of 5.0 mm, connected via 1:1 gear to a stepper motor ($0.9^\circ$/step). The mechanical error deviation is $\sigma = 0.0015$ mm.
+                            </p>
+<hr class="border-slate-200"/>
+<ol class="list-decimal pl-4 space-y-2 text-[11px]">
+<li>
+<strong>Steps per rev:</strong>
+                                    $$n_s = 360 / 0.9 = 400 \text{ steps}$$
+                                </li>
+<li>
+<strong>Mechanical $CR_1$:</strong>
+                                    $$CR_1 = \frac{5.0}{400 \cdot 1.0} = 0.0125 \text{ mm}$$
+                                </li>
+<li>
+<strong>Control $CR_2$:</strong>
+                                    $$CR_2 = \frac{500}{2^{12} - 1} = \frac{500}{4095} = 0.1221 \text{ mm}$$
+                                </li>
+<li>
+<strong>System $CR$:</strong>
+                                    $$CR = \max(0.0125, 0.1221) = 0.1221 \text{ mm}$$
+                                </li>
+<li>
+<strong>Accuracy ($Ac$):</strong>
+                                    $$Ac = \frac{0.1221}{2} + 3(0.0015) = 0.0656 \text{ mm}$$
+                                </li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== MODULE 5: TURNING & FEED MATH ==================== -->
+<section class="tab-content space-y-8" id="content-m5">
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between border-b border-slate-100 pb-4 mb-6">
+<div>
+<span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Module 1.5</span>
+<h2 class="text-2xl font-extrabold text-slate-900 mt-1">Quantitative Machining Calculations</h2>
+</div>
+<span class="mt-2 lg:mt-0 px-3 py-1 bg-blue-100 text-blue-800 text-[10px] font-bold rounded-full uppercase tracking-wider">K3 - Apply</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-6">
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.5.1 Rotational Machining: Cutting Speed &amp; Spindle RPM</h4>
+<p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                                For rotational processes like turning or milling, the cutting tool and workpiece move relative to each other. The **Cutting Speed ($v$)** represents the relative linear velocity of the workpiece surface passing the cutting edge. To convert cutting speed into **Spindle Speed ($N$, RPM)**:
+                            </p>
+<div class="math-scroll">
+                                $$N = \frac{1000 \cdot v}{\pi \cdot D}$$
+                            </div>
+<p class="text-[10px] text-slate-500">
+                                Where $v$ is the target cutting speed (m/min), and $D$ is the initial workpiece diameter for turning or cutter diameter for milling (mm).
+                            </p>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.5.2 Feed Speed and Material Removal Rate</h4>
+<p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                                The cutter translates along the work axis at a defined axial speed called the **Feed Speed ($f_m$, mm/min)**:
+                            </p>
+<div class="math-scroll">
+                                $$f_m = N \cdot f \quad \text{(for single-point turning)}$$
+                                $$f_m = N \cdot z \cdot f_t \quad \text{(for multi-point milling)}$$
+                            </div>
+<p class="text-[10px] text-slate-500">
+                                Where $f$ is feed rate (mm/rev), $z$ is the number of cutter teeth, and $f_t$ is feed per tooth (mm/tooth).
+                            </p>
+</div>
+<div>
+<h4 class="text-lg font-bold text-slate-800">1.5.3 Machining Execution Time ($T_m$)</h4>
+<p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                                The total processing time required to complete a linear machining pass depends on the total travel length ($L$) and feed speed ($f_m$):
+                            </p>
+<div class="math-scroll">
+                                $$T_m = \frac{L}{f_m} = \frac{L_c + A}{N \cdot f}$$
+                            </div>
+<p class="text-[10px] text-slate-500">
+                                Where $L_c$ is the physical cutting length of the workpiece (mm), and $A$ is the approach and overtravel allowance (mm) added to allow the tool to safely transition into and out of the cutting zone.
+                            </p>
+</div>
+</div>
+<!-- Solved Problem Box -->
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 h-fit space-y-4">
+<h4 class="text-md font-bold text-slate-800 uppercase tracking-wider">Example Turning Calculation</h4>
+<div class="space-y-3 text-xs text-slate-600">
+<p class="italic">
+                                A cylinder with diameter $D = 80$ mm and length $L_c = 150$ mm is machined on a CNC lathe at a target cutting speed of $v = 120$ m/min. The feed is programmed to $f = 0.25$ mm/rev. Standard allowance $A = 5$ mm. Calculate the machining time.
+                            </p>
+<hr class="border-slate-200"/>
+<ol class="list-decimal pl-4 space-y-2 text-[11px]">
+<li>
+<strong>Calculate Spindle Speed ($N$):</strong>
+                                    $$N = \frac{1000 \cdot 120}{\pi \cdot 80} = 477.46 \text{ RPM}$$
+                                </li>
+<li>
+<strong>Calculate Feed Speed ($f_m$):</strong>
+                                    $$f_m = 477.46 \cdot 0.25 = 119.37 \text{ mm/min}$$
+                                </li>
+<li>
+<strong>Calculate Total Travel ($L$):</strong>
+                                    $$L = 150 + 5 = 155 \text{ mm}$$
+                                </li>
+<li>
+<strong>Calculate Machining Time ($T_m$):</strong>
+                                    $$T_m = \frac{155}{119.37} = 1.30 \text{ minutes}$$
+                                </li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== MODULE 6: INTERACTIVE SIMULATORS ==================== -->
+<section class="tab-content space-y-8" id="content-m6">
+<!-- SIMULATOR A: CNC Axis Resolution Optimizer -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+<h3 class="text-xl font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full mr-3"></span>
+                    Interactive Simulator A: CNC Axis Precision &amp; Resolution Solver
+                </h3>
+<p class="text-slate-600 text-xs mt-2 leading-relaxed">
+                    Adjust the physical mechanical drive specifications and the digital control register bit depth below to instantly recalculate and compare physical and digital resolutions, expected positioning accuracy, and 6-sigma repeatability limits.
+                </p>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
+<!-- Left Slider Inputs -->
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+<h4 class="font-bold text-xs uppercase tracking-wider text-slate-700">Mechanical &amp; Controller Inputs</h4>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase">Leadscrew Pitch (p, mm):</label>
+<input class="w-full mt-1" id="sim-pitch" max="10.0" min="1.0" oninput="calculateCNCResolution()" step="0.5" type="range" value="5.0"/>
+<span class="text-xs font-semibold text-slate-800" id="lbl-pitch">5.0 mm</span>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase">Motor Step Angle (degrees/step):</label>
+<select class="mt-1 w-full bg-white border border-slate-300 rounded-lg p-2 text-xs" id="sim-stepangle" onchange="calculateCNCResolution()">
+<option value="1.8">1.8° (200 steps/rev)</option>
+<option selected="" value="0.9">0.9° (400 steps/rev)</option>
+<option value="0.45">0.45° (800 steps/rev)</option>
+</select>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase">Axis Travel Range (L, mm):</label>
+<input class="w-full mt-1" id="sim-travel" max="2000" min="100" oninput="calculateCNCResolution()" step="100" type="range" value="500"/>
+<span class="text-xs font-semibold text-slate-800" id="lbl-travel">500 mm</span>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase">Controller Register Bit Depth (B, bits):</label>
+<input class="w-full mt-1" id="sim-bits" max="16" min="8" oninput="calculateCNCResolution()" step="1" type="range" value="12"/>
+<span class="text-xs font-semibold text-slate-800" id="lbl-bits">12 bits</span>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase">Mechanical Standard Deviation (σ, μm):</label>
+<input class="w-full mt-1" id="sim-sigma" max="10.0" min="0.5" oninput="calculateCNCResolution()" step="0.5" type="range" value="1.5"/>
+<span class="text-xs font-semibold text-slate-800" id="lbl-sigma">1.5 μm (0.0015 mm)</span>
+</div>
+</div>
+<!-- Middle Outputs Grid -->
+<div class="lg:col-span-2 space-y-6">
+<h4 class="font-bold text-xs uppercase tracking-wider text-slate-700">Calculated Resolution Metrics</h4>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-slate-100 p-4 rounded-xl text-center border border-slate-150">
+<div class="text-[10px] font-bold text-slate-500 uppercase">Mechanical CR1</div>
+<div class="text-lg font-extrabold text-slate-800 mt-1" id="out-cr1">0.0000 mm</div>
+</div>
+<div class="bg-slate-100 p-4 rounded-xl text-center border border-slate-150">
+<div class="text-[10px] font-bold text-slate-500 uppercase">Control CR2</div>
+<div class="text-lg font-extrabold text-slate-800 mt-1" id="out-cr2">0.0000 mm</div>
+</div>
+<div class="bg-slate-100 p-4 rounded-xl text-center border border-blue-200 bg-blue-50/20">
+<div class="text-[10px] font-bold text-blue-600 uppercase">System Resolution</div>
+<div class="text-lg font-extrabold text-blue-700 mt-1" id="out-syscr">0.0000 mm</div>
+</div>
+<div class="bg-slate-100 p-4 rounded-xl text-center border border-indigo-200 bg-indigo-50/20">
+<div class="text-[10px] font-bold text-indigo-600 uppercase">Accuracy (Ac)</div>
+<div class="text-lg font-extrabold text-indigo-700 mt-1" id="out-accuracy">0.0000 mm</div>
+</div>
+</div>
+<!-- Bar chart visualization -->
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+<h5 class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-4">Precision Sizing Analysis</h5>
+<div class="space-y-4 text-xs font-semibold">
+<div>
+<div class="flex justify-between mb-1">
+<span>System Resolution (CR) Limit Contribution</span>
+<span id="bar-lbl-cr">0.000 mm</span>
+</div>
+<div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+<div class="bg-blue-600 h-full" id="bar-fill-cr" style="width: 0%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span>Expected Axis Positioning Accuracy (Ac)</span>
+<span class="text-indigo-600 font-bold" id="bar-lbl-ac">0.000 mm</span>
+</div>
+<div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+<div class="bg-indigo-600 h-full" id="bar-fill-ac" style="width: 0%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span>6-Sigma System Repeatability (Re)</span>
+<span class="text-emerald-600" id="bar-lbl-re">0.000 mm</span>
+</div>
+<div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+<div class="bg-emerald-600 h-full" id="bar-fill-re" style="width: 0%"></div>
+</div>
+</div>
+</div>
+<div class="mt-4 p-3 bg-blue-50 text-blue-950 text-xs rounded-lg font-medium" id="sim-summary">
+                                Adjust the inputs to see real-time calibration statistics...
+                            </div>
+</div>
+</div>
+</div>
+</div>
+<!-- SIMULATOR B: Turning Machining Time Optimizer -->
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 mt-8">
+<h3 class="text-xl font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center">
+<span class="w-2.5 h-6 bg-blue-600 rounded-full mr-3"></span>
+                    Interactive Simulator B: Rotational Turning &amp; Cutting Time Solver
+                </h3>
+<p class="text-slate-600 text-xs mt-2 leading-relaxed">
+                    Optimize spindle speed, feed rate, and allowances to calculate machining speed and execution times.
+                </p>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+<h4 class="font-bold text-xs uppercase tracking-wider text-slate-700">Machining Inputs</h4>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase">Workpiece Diameter (D, mm):</label>
+<input class="w-full mt-1" id="sim-dia" max="300" min="10" oninput="calculateMachiningTime()" step="5" type="range" value="80"/>
+<span class="text-xs font-semibold text-slate-800" id="lbl-dia">80 mm</span>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase">Cutting Speed (v, m/min):</label>
+<input class="w-full mt-1" id="sim-vspeed" max="400" min="50" oninput="calculateMachiningTime()" step="10" type="range" value="120"/>
+<span class="text-xs font-semibold text-slate-800" id="lbl-vspeed">120 m/min</span>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase">Feed Rate (f, mm/rev):</label>
+<input class="w-full mt-1" id="sim-feed" max="1.00" min="0.05" oninput="calculateMachiningTime()" step="0.05" type="range" value="0.25"/>
+<span class="text-xs font-semibold text-slate-800" id="lbl-feed">0.25 mm/rev</span>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase">Cut Length (Lc, mm):</label>
+<input class="w-full mt-1" id="sim-length" max="1000" min="50" oninput="calculateMachiningTime()" step="50" type="range" value="150"/>
+<span class="text-xs font-semibold text-slate-800" id="lbl-length">150 mm</span>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase">Approach Allowance (A, mm):</label>
+<input class="w-full mt-1" id="sim-allowance" max="20" min="1" oninput="calculateMachiningTime()" step="1" type="range" value="5"/>
+<span class="text-xs font-semibold text-slate-800" id="lbl-allowance">5 mm</span>
+</div>
+</div>
+<!-- Output Panel -->
+<div class="lg:col-span-2 bg-slate-50 p-6 rounded-2xl border border-slate-200 h-fit space-y-4">
+<h4 class="font-bold text-xs uppercase tracking-wider text-slate-700">Execution Output Summary</h4>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+<div class="p-4 bg-white border border-slate-150 rounded-xl">
+<span class="font-bold text-slate-500">Spindle Speed</span>
+<div class="text-lg font-extrabold text-slate-800 mt-1" id="out-spindle">0 RPM</div>
+</div>
+<div class="p-4 bg-white border border-slate-150 rounded-xl">
+<span class="font-bold text-slate-500">Feed Travel Speed</span>
+<div class="text-lg font-extrabold text-slate-800 mt-1" id="out-feedspeed">0.00 mm/min</div>
+</div>
+<div class="p-4 bg-white border border-slate-200 rounded-xl bg-blue-50/40">
+<span class="font-bold text-blue-600">Machining Time (Tm)</span>
+<div class="text-lg font-extrabold text-blue-700 mt-1" id="out-machining">0.00 min</div>
+</div>
+</div>
+<div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2 text-xs">
+<span class="font-bold text-slate-700 block">Calculation Steps:</span>
+<ul class="list-disc pl-5 space-y-1.5 text-slate-600">
+<li><strong>$N$ Spindle:</strong> $1000 \cdot v / (\pi \cdot D) = 1000 \cdot <span id="calc-v">120</span> / (\pi \cdot <span id="calc-d">80</span>)$</li>
+<li><strong>$f_m$ Feed Speed:</strong> $N \cdot f = <span id="calc-n">477.5</span> \cdot <span id="calc-f">0.25</span> \text{ mm/min}$</li>
+<li><strong>$T_m$ Time:</strong> $(L_c + A) / f_m = (<span id="calc-lc">150</span> + <span id="calc-a">5</span>) / <span id="calc-fm">119.4</span> \text{ minutes}$</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== MODULE 7: ASSESSMENT & SOLVED PROBLEMS ==================== -->
+<section class="tab-content space-y-8" id="content-m7">
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6">
+<h3 class="text-xl font-bold text-slate-900 mb-2 border-b border-slate-100 pb-2">
+                    Step-by-Step Solved Quantitative Problems
+                </h3>
+<!-- Problem 1 -->
+<div class="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-4">
+<span class="bg-blue-100 text-blue-800 text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Example Problem 1: CNC Positioning Resolution Tuning</span>
+<p class="text-xs text-slate-700 leading-relaxed">
+<strong>Problem Statement:</strong> A sliding stage on a CNC milling center has a travel range of $1000$ mm. The control computer uses a 16-bit register to track positioning commands. The mechanical axis is driven by a servomotor connected to a ballscrew with a pitch of $4.0$ mm. The motor steps are configured to 800 per revolution, and the gear ratio is 1:1. The mechanical error standard deviation is evaluated as $\sigma = 2.0$ μm. Determine (a) Mechanical Resolution ($CR_1$), (b) Digital Control Resolution ($CR_2$), and (c) Positioning Accuracy ($Ac$).
+                    </p>
+<div class="border-t border-slate-200 pt-3 text-xs text-slate-600 space-y-2">
+<h5 class="font-bold text-slate-900">Step-by-Step Analytical Solution:</h5>
+<div class="p-3 bg-white rounded border border-slate-150 space-y-1">
+<p><strong>(a) Evaluate Mechanical Resolution ($CR_1$):</strong></p>
+<p>For a stepper or servomotor drive:</p>
+<div class="math-scroll">
+                                $$CR_1 = \frac{p}{n_s \cdot r_g} = \frac{4.0 \text{ mm}}{800 \cdot 1.0} = 0.0050 \text{ mm} = 5.0\ \mu\text{m}$$
+                            </div>
+</div>
+<div class="p-3 bg-white rounded border border-slate-150 space-y-1">
+<p><strong>(b) Evaluate Digital Control Resolution ($CR_2$):</strong></p>
+<div class="math-scroll">
+                                $$CR_2 = \frac{L}{2^B - 1} = \frac{1000 \text{ mm}}{2^{16} - 1} = \frac{1000}{65535} = 0.015259 \text{ mm} \approx 15.26\ \mu\text{m}$$
+                            </div>
+</div>
+<div class="p-3 bg-white rounded border border-slate-150 space-y-2">
+<p><strong>(c) Determine Positioning Accuracy ($Ac$):</strong></p>
+<p>The system resolution ($CR$) is governed by the larger limit of physical vs. digital constraints:</p>
+<div class="math-scroll">
+                                $$CR = \max(CR_1, CR_2) = \max(0.0050, 0.01526) = 0.01526 \text{ mm}$$
+                            </div>
+<p>Positioning Accuracy is defined as:</p>
+<div class="math-scroll">
+                                $$Ac = \frac{CR}{2} + 3\sigma = \frac{0.01526 \text{ mm}}{2} + 3(0.0020 \text{ mm})$$
+                                $$Ac = 0.00763 + 0.0060 = 0.01363 \text{ mm} \approx 13.63\ \mu\text{m}$$
+                            </div>
+</div>
+</div>
+</div>
+<!-- Part B: Multiple Choice Questions -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-6">
+<h4 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">Unit IV Conceptual Self-Assessment (Multiple-Choice)</h4>
+<!-- MCQ 1 -->
+<div class="space-y-2">
+<p class="text-xs font-bold text-slate-800">Q1: Which of the following represents a key characteristic of Variant (Retrieval) CAPP systems?</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(1, 'A', 'incorrect', 'Incorrect. Fully generating plans from rules is the core definition of Generative CAPP.')">A) It generates custom toolpaths from raw 3D drawings automatically.</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(1, 'B', 'correct', 'Correct! Variant CAPP utilizes Group Technology (GT) codes to search a database and retrieve standard files for editing.')">B) It retrieves a standard process plan from a database via GT codes and allows the user to edit it.</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(1, 'C', 'incorrect', 'Incorrect. Precedence calculations are common in operational sequences but do not represent retrieval models.')">C) It calculates the physical deflection constraints of tooling setups.</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(1, 'D', 'incorrect', 'Incorrect. SCADA is a supervisory control framework covered in Unit V, not process planning.')">D) It links physical PLCs directly to the central scheduling core.</button>
+</div>
+<div class="hidden" id="quiz-feedback-1"></div>
+</div>
+<!-- MCQ 2 -->
+<div class="space-y-2 border-t border-slate-100 pt-4">
+<p class="text-xs font-bold text-slate-800">Q2: In the 3-2-1 locating principle, how many spatial degrees of freedom are restricted by the secondary datum surface (2 pins)?</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(2, 'A', 'incorrect', 'Incorrect. The primary plane (3 pins) restricts three degrees of freedom.')">A) Three degrees of freedom.</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(2, 'B', 'correct', 'Correct! The secondary plane (2 pins) restricts exactly two degrees of freedom.')">B) Two degrees of freedom.</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(2, 'C', 'incorrect', 'Incorrect. The tertiary plane (1 pin) restricts one degree of freedom.')">C) One degree of freedom.</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(2, 'D', 'incorrect', 'Incorrect. Setting pins doesn\'t increase unconstrained movement.')">D) Six degrees of freedom.</button>
+</div>
+<div class="hidden" id="quiz-feedback-2"></div>
+</div>
+<!-- MCQ 3 -->
+<div class="space-y-2 border-t border-slate-100 pt-4">
+<p class="text-xs font-bold text-slate-800">Q3: How is the overall positioning resolution of a CNC drive axis evaluated?</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(3, 'A', 'incorrect', 'Incorrect. Adding mechanical and digital constraints is mathematically incorrect.')">A) By summing mechanical and digital resolutions together.</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(3, 'B', 'incorrect', 'Incorrect. The smaller value does not represent the governing resolution limit.')">B) By selecting the smaller value of mechanical and control resolutions.</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(3, 'C', 'correct', 'Correct! System resolution is determined by the larger of mechanical and control resolution limits.')">C) By selecting the larger of mechanical and control resolution limits.</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(3, 'D', 'incorrect', 'Incorrect. Standard deviation represents mechanical random variation errors, not base resolution.')">D) By dividing total travel by the standard deviation of error.</button>
+</div>
+<div class="hidden" id="quiz-feedback-3"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Curated YouTube Learning Resources Section (Dual-Mode Resilient) -->
+<section class="cims-video-section mt-10">
+<div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+<div>
+<h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+<span>📺</span> Curated Video Lectures &amp; Visual Case Studies
+                    </h3>
+<p class="text-xs text-slate-600">Verified lecture modules aligned with Unit IV syllabus topics (NPTEL / IITs / Industrial Engineering).</p>
+</div>
+<span class="text-xs font-semibold px-2.5 py-1 bg-red-100 text-red-700 rounded-full">Unit IV Resources</span>
+</div>
+<div class="cims-video-grid">
+<div class="cims-video-card" data-channel="Manufacturing Systems Technology" data-title="The Generative CAPP Method in Manufacturing" data-video-id="S5lhPGL9TIk">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=S5lhPGL9TIk" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="The Generative CAPP Method in Manufacturing" loading="lazy" onerror="this.src='https://img.youtube.com/vi/S5lhPGL9TIk/mqdefault.jpg'" src="https://img.youtube.com/vi/S5lhPGL9TIk/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">The Generative CAPP Method in Manufacturing</h4>
+<span class="cims-video-channel">Manufacturing Systems Technology</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=S5lhPGL9TIk" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+<div class="cims-video-card" data-channel="Drawing Guru India" data-title="3-2-1 Locating Principle Explained (Fixture Design &amp; 6 DOFs)" data-video-id="Xt5GZERRy1A">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=Xt5GZERRy1A" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="3-2-1 Locating Principle Explained (Fixture Design &amp; 6 DOFs)" loading="lazy" onerror="this.src='https://img.youtube.com/vi/Xt5GZERRy1A/mqdefault.jpg'" src="https://img.youtube.com/vi/Xt5GZERRy1A/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">3-2-1 Locating Principle Explained (Fixture Design &amp; 6 DOFs)</h4>
+<span class="cims-video-channel">Drawing Guru India</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=Xt5GZERRy1A" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+<div class="cims-video-card" data-channel="MechTech Stuff" data-title="Machining Time &amp; Parameter Calculations in Cutting Operations" data-video-id="BDOulmCu_dA">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=BDOulmCu_dA" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="Machining Time &amp; Parameter Calculations in Cutting Operations" loading="lazy" onerror="this.src='https://img.youtube.com/vi/BDOulmCu_dA/mqdefault.jpg'" src="https://img.youtube.com/vi/BDOulmCu_dA/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">Machining Time &amp; Parameter Calculations in Cutting Operations</h4>
+<span class="cims-video-channel">MechTech Stuff</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=BDOulmCu_dA" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+<div class="cims-video-card" data-channel="Engineering Process Planning" data-title="Introduction to Computer-Aided Process Planning (CAPP)" data-video-id="_oFoXyDBZyA">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=_oFoXyDBZyA" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="Introduction to Computer-Aided Process Planning (CAPP)" loading="lazy" onerror="this.src='https://img.youtube.com/vi/_oFoXyDBZyA/mqdefault.jpg'" src="https://img.youtube.com/vi/_oFoXyDBZyA/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">Introduction to Computer-Aided Process Planning (CAPP)</h4>
+<span class="cims-video-channel">Engineering Process Planning</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=_oFoXyDBZyA" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Previous / Next Unit Pagination -->
+<nav aria-label="Unit Pagination" class="cims-prev-next-nav">
+<a class="cims-pagination-link prev" href="cims_unit3_portal.html">
+<span class="cims-pagination-label">← Previous</span>
+<span class="cims-pagination-target">Unit III: Group Technology &amp; FMS</span>
+</a>
+<a class="cims-pagination-link next" href="cims_unit5_portal.html">
+<span class="cims-pagination-label">Next →</span>
+<span class="cims-pagination-target">Unit V: Process Control &amp; AIDC</span>
+</a>
+</nav>
+</main>
+<!-- Footer -->
+
+<!-- Global Footer -->
+<footer class="cims-footer">
+<div class="cims-footer-container">
+<div class="cims-footer-col">
+<h4>U21MIP12 Course Portal</h4>
+<p class="text-xs text-slate-400 mb-2">Unit IV: Process Planning &amp; CNC Precision</p>
+<p class="text-xs text-slate-500">Autonomous Regulations R2021 CBCS • Vertical 2</p>
+</div>
+<div class="cims-footer-col">
+<h4>Unit Navigation</h4>
+<ul class="cims-footer-links text-xs space-y-1">
+<li><a href="index.html">Course Home</a></li>
+<li><a href="cims_unit1_portal.html">Unit I: Foundations &amp; CIM Architecture</a></li>
+<li><a href="cims_unit2_portal.html">Unit II: Automated Manufacturing Systems</a></li>
+<li><a href="cims_unit3_portal.html">Unit III: Group Technology &amp; FMS</a></li>
+<li><a href="cims_unit4_portal.html">Unit IV: Process Planning &amp; CNC Precision</a></li>
+<li><a href="cims_unit5_portal.html">Unit V: Process Control &amp; AIDC</a></li>
+</ul>
+</div>
+<div class="cims-footer-col">
+<h4>Department of Mechatronics Engineering</h4>
+<p class="text-xs text-slate-400">KPR Institute of Engineering and Technology<br/>Arasur, Coimbatore – 641407</p>
+<p class="text-xs text-slate-500 mt-2">Faculty: Joel E, AP (Sl. Gr.) / Mechatronics</p>
+</div>
+</div>
+<div class="cims-footer-bottom">
+<p>© 2026–2027 KPR Institute of Engineering and Technology • U21MIP12 Computer Integrated Systems</p>
+</div>
+</footer>
+<script src="assets/js/cims-common.js"></script>
+
+<!-- Interactive JavaScript Controllers -->
+<script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById('content-' + tabId).classList.add('active');
+            document.getElementById('btn-' + tabId).classList.add('active');
+
+            if (tabId === 'm6') {
+                calculateCNCResolution();
+                calculateMachiningTime();
+            }
+        }
+
+        // --- SIMULATOR A: CNC RESOLUTION LOGIC ---
+        function calculateCNCResolution() {
+            const pitch = parseFloat(document.getElementById('sim-pitch').value);
+            const stepAngleStr = document.getElementById('sim-stepangle').value;
+            const travel = parseFloat(document.getElementById('sim-travel').value);
+            const bits = parseInt(document.getElementById('sim-bits').value);
+            const sigma_um = parseFloat(document.getElementById('sim-sigma').value);
+            const sigma = sigma_um / 1000.0; // convert to mm
+
+            // Update Labels
+            document.getElementById('lbl-pitch').innerText = pitch.toFixed(1) + " mm";
+            document.getElementById('lbl-travel').innerText = travel.toFixed(0) + " mm";
+            document.getElementById('lbl-bits').innerText = bits + " bits";
+            document.getElementById('lbl-sigma').innerText = sigma_um.toFixed(1) + " μm (" + sigma.toFixed(4) + " mm)";
+
+            // Steps per rev ns
+            const ns = 360.0 / parseFloat(stepAngleStr);
+
+            // Calculations
+            // CR1
+            const cr1 = pitch / ns;
+            // CR2
+            const cr2 = travel / (Math.pow(2, bits) - 1);
+            // System CR
+            const syscr = Math.max(cr1, cr2);
+            // Accuracy Ac
+            const ac = (syscr / 2.0) + (3.0 * sigma);
+            // Repeatability Re
+            const re = 6.0 * sigma;
+
+            // Output updates
+            document.getElementById('out-cr1').innerText = cr1.toFixed(5) + " mm";
+            document.getElementById('out-cr2').innerText = cr2.toFixed(5) + " mm";
+            document.getElementById('out-syscr').innerText = syscr.toFixed(5) + " mm";
+            document.getElementById('out-accuracy').innerText = ac.toFixed(5) + " mm";
+
+            // Bar Charts Fill (normalized to 0.3 mm max scale)
+            const maxScale = 0.3;
+            const crPct = Math.min(100, (syscr / maxScale) * 100);
+            const acPct = Math.min(100, (ac / maxScale) * 100);
+            const rePct = Math.min(100, (re / maxScale) * 100);
+
+            document.getElementById('bar-fill-cr').style.width = crPct + "%";
+            document.getElementById('bar-fill-ac').style.width = acPct + "%";
+            document.getElementById('bar-fill-re').style.width = rePct + "%";
+
+            document.getElementById('bar-lbl-cr').innerText = syscr.toFixed(5) + " mm";
+            document.getElementById('bar-lbl-ac').innerText = ac.toFixed(5) + " mm";
+            document.getElementById('bar-lbl-re').innerText = re.toFixed(5) + " mm";
+
+            // Summary Text Builder
+            let summaryHTML = `<strong>Calibration Summary:</strong> At a travel range of ${travel} mm and register capacity of ${bits} bits, `;
+            if (cr2 > cr1) {
+                summaryHTML += `the positioning performance is <strong>restricted by digital control resolution ($CR_2$)</strong>. Upgrading the register resolution (e.g., from 12-bit to 16-bit) will decrease the system resolution boundary and improve positioning accuracy.`;
+            } else {
+                summaryHTML += `the positioning performance is <strong>governed by physical mechanical steps ($CR_1$)</strong>. The digital controller provides ample resolution to resolve individual physical steps cleanly.`;
+            }
+            document.getElementById('sim-summary').innerHTML = summaryHTML;
+        }
+
+        // --- SIMULATOR B: TURNING TIME LOGIC ---
+        function calculateMachiningTime() {
+            const D = parseFloat(document.getElementById('sim-dia').value);
+            const v = parseFloat(document.getElementById('sim-vspeed').value);
+            const f = parseFloat(document.getElementById('sim-feed').value);
+            const Lc = parseFloat(document.getElementById('sim-length').value);
+            const A = parseFloat(document.getElementById('sim-allowance').value);
+
+            // Update Labels
+            document.getElementById('lbl-dia').innerText = D.toFixed(0) + " mm";
+            document.getElementById('lbl-vspeed').innerText = v.toFixed(0) + " m/min";
+            document.getElementById('lbl-feed').innerText = f.toFixed(2) + " mm/rev";
+            document.getElementById('lbl-length').innerText = Lc.toFixed(0) + " mm";
+            document.getElementById('lbl-allowance').innerText = A.toFixed(0) + " mm";
+
+            // Spindle RPM
+            const N = (1000.0 * v) / (Math.PI * D);
+            // Feed Speed fm
+            const fm = N * f;
+            // Machining Time Tm
+            const Tm = (Lc + A) / fm;
+
+            // Output updates
+            document.getElementById('out-spindle').innerText = Math.round(N) + " RPM";
+            document.getElementById('out-feedspeed').innerText = fm.toFixed(2) + " mm/min";
+            document.getElementById('out-machining').innerText = Tm.toFixed(2) + " minutes";
+
+            // Math Steps Trace update
+            document.getElementById('calc-v').innerText = v.toFixed(0);
+            document.getElementById('calc-d').innerText = D.toFixed(0);
+            document.getElementById('calc-n').innerText = N.toFixed(1);
+            document.getElementById('calc-f').innerText = f.toFixed(2);
+            document.getElementById('calc-lc').innerText = Lc.toFixed(0);
+            document.getElementById('calc-a').innerText = A.toFixed(0);
+            document.getElementById('calc-fm').innerText = fm.toFixed(1);
+        }
+
+        // --- MCQ CHECKER ENGINE ---
+        function checkQuiz(qNum, selectedOpt, type, explanation) {
+            const feedback = document.getElementById('quiz-feedback-' + qNum);
+            feedback.classList.remove('hidden');
+            
+            if (type === 'correct') {
+                feedback.innerHTML = `<p class="text-xs font-semibold mt-2 text-emerald-600">✅ ${explanation}</p>`;
+            } else {
+                feedback.innerHTML = `<p class="text-xs font-semibold mt-2 text-red-600">❌ ${explanation}</p>`;
+            }
+        }
+
+        // Initial Calculations on load
+        window.onload = function() {
+            calculateCNCResolution();
+            calculateMachiningTime();
+        };
+    </script>
+</body>
+</html>

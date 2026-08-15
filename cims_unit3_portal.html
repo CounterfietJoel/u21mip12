@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CIMS Student Learning Portal - Unit III: Group Technology &amp; FMS</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- MathJax CDN for dynamic LaTeX math rendering -->
+<script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-btn.active {
+            border-color: #2563eb;
+            color: #2563eb;
+            background-color: #f0f6ff;
+        }
+        .math-scroll {
+            overflow-x: auto;
+            max-width: 100%;
+            padding: 0.5rem 0;
+            margin-bottom: 1rem;
+        }
+    </style>
+<link href="assets/css/cims-theme.css" rel="stylesheet"/></head>
+<body class="bg-slate-50 font-sans text-slate-800">
+<!-- Header Navigation -->
+
+<!-- Top Global Navigation Header -->
+<header class="cims-global-header">
+<div class="cims-header-container">
+<a class="cims-brand" href="index.html">
+<span class="cims-brand-badge">U21MIP12</span>
+<div class="cims-brand-title">
+<span class="cims-brand-main">Computer Integrated Systems</span>
+<span class="cims-brand-sub">B.E. Mechatronics Engineering • R2021 CBCS</span>
+</div>
+</a>
+<nav aria-label="Main Navigation">
+<ul class="cims-nav-links">
+<li class="cims-nav-item"><a href="index.html">🏠 Home</a></li>
+<li class="cims-nav-item"><a href="cims_unit1_portal.html">Unit I</a></li>
+<li class="cims-nav-item"><a href="cims_unit2_portal.html">Unit II</a></li>
+<li class="cims-nav-item active"><a href="cims_unit3_portal.html">Unit III</a></li>
+<li class="cims-nav-item"><a href="cims_unit4_portal.html">Unit IV</a></li>
+<li class="cims-nav-item"><a href="cims_unit5_portal.html">Unit V</a></li>
+<li class="cims-nav-item"><a href="index.html#simulators">⚙️ All Simulators</a></li>
+<li class="cims-nav-item"><a href="index.html#syllabus">📋 Syllabus</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<!-- Sub-Navigation & Breadcrumbs -->
+<div class="cims-unit-subnav">
+<div class="cims-subnav-container">
+<div class="cims-breadcrumbs">
+<a href="index.html">Course Portal</a>
+<span>/</span>
+<span class="text-white font-semibold">Unit III: Group Technology &amp; Flexible Manufacturing Systems</span>
+</div>
+<div class="cims-unit-switcher-pills">
+<span class="text-xs text-slate-400 mr-1 hidden sm:inline">Jump to Unit:</span>
+<a class="cims-unit-pill" href="cims_unit1_portal.html">U1</a>
+<a class="cims-unit-pill" href="cims_unit2_portal.html">U2</a>
+<a class="cims-unit-pill active" href="cims_unit3_portal.html">U3</a>
+<a class="cims-unit-pill" href="cims_unit4_portal.html">U4</a>
+<a class="cims-unit-pill" href="cims_unit5_portal.html">U5</a>
+</div>
+</div>
+</div>
+
+<!-- Hero Section -->
+<section class="relative bg-slate-900 text-white overflow-hidden py-12">
+<div class="absolute inset-0 z-0">
+<img alt="Automated Machining Cell" class="w-full h-full object-cover opacity-20 filter blur-[1px]" src="https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"/>
+<div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<span class="bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">Module III</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold mt-3 text-white tracking-tight">Group Technology &amp; Flexible Manufacturing Systems</h2>
+<p class="text-slate-300 mt-2 max-w-3xl text-sm sm:text-base">
+                Master the advanced methodologies for clustering multi-variety parts into cell topologies, streamlining part routings using the Hollier heuristic, and mathematically optimizing FMS capacities via Solberg's Bottleneck and Queueing models.
+            </p>
+</div>
+</section>
+<!-- Secondary Navigation (Syllabus Tabs) -->
+<div class="bg-white border-b border-slate-200 sticky top-16 z-40 shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto">
+<nav aria-label="Tabs" class="flex space-x-1 py-2 min-w-[760px]">
+<button class="tab-btn active px-4 py-2 font-semibold text-xs sm:text-sm rounded-lg border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all duration-150" onclick="switchTab(event, 'u3-tab1')">
+                    1. Group Technology
+                </button>
+<button class="tab-btn px-4 py-2 font-semibold text-xs sm:text-sm rounded-lg border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all duration-150" onclick="switchTab(event, 'u3-tab2')">
+                    2. Classification &amp; Coding
+                </button>
+<button class="tab-btn px-4 py-2 font-semibold text-xs sm:text-sm rounded-lg border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all duration-150" onclick="switchTab(event, 'u3-tab3')">
+                    3. PFA &amp; ROC Clustering
+                </button>
+<button class="tab-btn px-4 py-2 font-semibold text-xs sm:text-sm rounded-lg border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all duration-150" onclick="switchTab(event, 'u3-tab4')">
+                    4. FMS Systems Layout
+                </button>
+<button class="tab-btn px-4 py-2 font-semibold text-xs sm:text-sm rounded-lg border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all duration-150" onclick="switchTab(event, 'u3-tab5')">
+                    5. Hollier Optimization
+                </button>
+<button class="tab-btn px-4 py-2 font-semibold text-xs sm:text-sm rounded-lg border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all duration-150" onclick="switchTab(event, 'u3-tab6')">
+                    6. Solberg Bottleneck Model
+                </button>
+<button class="tab-btn px-4 py-2 font-semibold text-xs sm:text-sm rounded-lg border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all duration-150" onclick="switchTab(event, 'u3-tab7')">
+                    7. Assessment &amp; Quizzes
+                </button>
+</nav>
+</div>
+</div>
+<!-- Main Workspace Content -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- TAB 1: Group Technology Foundations -->
+<section class="tab-content active space-y-8" id="u3-tab1">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Theoretical Content Column (Left/Center) -->
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<h3 class="text-xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-2 flex items-center space-x-2">
+<span class="w-1.5 h-6 bg-blue-600 rounded-full"></span>
+<span>The Paradigm of Group Technology (GT)</span>
+</h3>
+<p class="text-sm leading-relaxed text-slate-600 mb-4">
+<strong>Group Technology (GT)</strong> is a manufacturing philosophy in which similar parts are identified and grouped together to take advantage of their similarities in design and/or manufacturing. Instead of traditional job-shop layouts where functional machine departments (milling, grinding, drilling) are separated, GT reorganizes these resources into autonomous manufacturing <strong>cells</strong> tailored to process specific <strong>part families</strong>.
+                        </p>
+<p class="text-sm leading-relaxed text-slate-600">
+                            By grouping manufacturing processes into cells, materials do not transit across the entire shop floor. This structural transformation fundamentally cuts material handling times, minimizes setup changes, decreases work-in-process (WIP) storage requirements, and achieves high-efficiency flows similar to mass production while maintaining the versatility of low-volume jobbing.
+                        </p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="text-base font-bold text-slate-900 mb-3 flex items-center space-x-2">
+<span>Defining Part Families</span>
+</h4>
+<p class="text-sm leading-relaxed text-slate-600 mb-4">
+                            A <strong>Part Family</strong> is a collection of parts that possess similarities in geometric shape and size, or in the processing steps required for their manufacture. Although distinct in physical function, members of a family share sufficient design or manufacturing attributes that they can be processed on a single, dedicated group of machines.
+                        </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg">
+<h5 class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-1">Design Similarities</h5>
+<p class="text-xs text-slate-600 leading-normal">
+                                    Parts share geometric shapes, external profiles, dimensional limits, tolerances, surface finishes, or base materials. No production processing commonalities are implicitly required.
+                                </p>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg">
+<h5 class="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">Manufacturing Similarities</h5>
+<p class="text-xs text-slate-600 leading-normal">
+                                    Parts require identical operations, machining cuts, tooling arrays, fixtures, sequences, and machine setups. The geometric shapes of the parts may look completely distinct, yet they share the same physical routing.
+                                </p>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="text-base font-bold text-slate-900 mb-3">Methods of Part Family Formation</h4>
+<p class="text-sm leading-relaxed text-slate-600 mb-4">
+                            Identifying part families is the most critical hurdle in deploying GT. Three general methods are utilized in industrial systems:
+                        </p>
+<ul class="space-y-3 text-xs text-slate-600">
+<li class="flex items-start">
+<span class="bg-blue-100 text-blue-800 font-semibold px-2 py-0.5 rounded mr-3 mt-0.5 text-[10px]">Method 1</span>
+<div>
+<strong class="text-slate-800">Visual Inspection:</strong> 
+                                    Planners review parts visually or examine physical part drawings to group them into family structures based on obvious geometric similarities. While rapid and low-cost, it is highly subjective, heavily reliant on individual memory, and cannot effectively parse complex manufacturing routing requirements.
+                                </div>
+</li>
+<li class="flex items-start">
+<span class="bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded mr-3 mt-0.5 text-[10px]">Method 2</span>
+<div>
+<strong class="text-slate-800">Parts Classification and Coding:</strong> 
+                                    Assigning alphanumeric symbols to parts to represent their design and manufacturing characteristics. This is a highly formal, computer-searchable, and detailed method that allows engineering teams to identify families with mathematical precision.
+                                </div>
+</li>
+<li class="flex items-start">
+<span class="bg-purple-100 text-purple-800 font-semibold px-2 py-0.5 rounded mr-3 mt-0.5 text-[10px]">Method 3</span>
+<div>
+<strong class="text-slate-800">Production Flow Analysis (PFA):</strong> 
+                                    Using routing data from the factory's existing route sheets instead of geometric drawings. PFA groups parts that follow identical or highly overlapping sequences of machines, allowing cells to be designed for direct physical flow.
+                                </div>
+</li>
+</ul>
+</div>
+</div>
+<!-- Technical Specs & Context Imagery (Right) -->
+<div class="space-y-6">
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+<img alt="Process Engineering Inspecting Machining Line" class="w-full h-44 object-cover" src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&amp;fit=crop&amp;w=600&amp;q=80"/>
+<div class="p-4 bg-slate-900 text-white">
+<h4 class="text-xs font-bold uppercase tracking-wider text-blue-400">System Integration Focus</h4>
+<p class="text-xs text-slate-300 mt-1">
+                                Effective Group Technology implementations bridge the gap between design databases (CAD) and physical machine tools (CAM) by establishing standardized processing cells.
+                            </p>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Key Benefits of GT Cells</h4>
+<div class="space-y-3">
+<div class="flex items-center space-x-3">
+<div class="p-1.5 bg-blue-150 text-blue-700 rounded-md">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-800">70% Setup Time Reduction</p>
+<p class="text-[10px] text-slate-500">Standardized fixtures and modular tooling profiles minimize modification changes between parts.</p>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<div class="p-1.5 bg-emerald-150 text-emerald-700 rounded-md">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-800">Minimized Manufacturing Lead Times</p>
+<p class="text-[10px] text-slate-500">Eliminating long queues between distant machine centers reduces overall non-operation buffer time.</p>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<div class="p-1.5 bg-purple-150 text-purple-700 rounded-md">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-800">Lower Work-In-Process (WIP)</p>
+<p class="text-[10px] text-slate-500">Continuous parts flow inside the cell limits queue accumulation, stabilizing material tracking.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TAB 2: Classification and Coding -->
+<section class="tab-content space-y-8" id="u3-tab2">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Coding Structures Deep Dive -->
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<h3 class="text-xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-2 flex items-center space-x-2">
+<span class="w-1.5 h-6 bg-blue-600 rounded-full"></span>
+<span>Structure of Parts Classification &amp; Coding Systems</span>
+</h3>
+<p class="text-sm leading-relaxed text-slate-600 mb-4">
+                            A parts coding system translates a part’s physical design attributes (e.g., shape, size, tolerances) and manufacturing parameters (e.g., material, machining operations, sequence) into an alphanumeric designator. This digital profile allows automated CAD/CAM classification, computer-aided process planning, and rapid database searching.
+                        </p>
+<p class="text-sm leading-relaxed text-slate-600">
+                            The primary structural taxonomies utilized in engineering databases include:
+                        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+<span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Monocode</span>
+<h4 class="text-sm font-bold text-slate-900 mt-2">Hierarchical Coding</h4>
+<p class="text-xs text-slate-500 leading-relaxed">
+                                In a monocode, the interpretation of each subsequent digit depends on the value of its preceding digit. The structure functions like a hierarchical tree.
+                            </p>
+<p class="text-xs text-slate-600 font-semibold bg-slate-50 p-2 rounded">
+                                ✅ High information density; captures deep taxonomic relations.<br/>
+                                ❌ Complex to design and query mathematically in flat databases.
+                            </p>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+<span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Polycode</span>
+<h4 class="text-sm font-bold text-slate-900 mt-2">Chain-Type Coding</h4>
+<p class="text-xs text-slate-500 leading-relaxed">
+                                In a polycode, each position represents a fixed, independent physical attribute. The meaning of digit position 4 is identical regardless of digit position 3.
+                            </p>
+<p class="text-xs text-slate-600 font-semibold bg-slate-50 p-2 rounded">
+                                ✅ Easy to program and query in standard database tables.<br/>
+                                ❌ Requires longer code lengths to represent fine-grained hierarchical details.
+                            </p>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+<span class="bg-purple-100 text-purple-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Hybrid Code</span>
+<h4 class="text-sm font-bold text-slate-900 mt-2">Hybrid Structure</h4>
+<p class="text-xs text-slate-500 leading-relaxed">
+                                A combination of hierarchical and chain-type structures. Most commercial industrial coding schemes deploy a hybrid architecture.
+                            </p>
+<p class="text-xs text-slate-600 font-semibold bg-slate-50 p-2 rounded">
+                                ✅ Balances taxonomic depth of shape categorization with flat attributes for processing steps.<br/>
+                                ⚙️ Industry Standard (e.g., Opitz system).
+                            </p>
+</div>
+</div>
+<!-- Opitz Coding Deep Dive -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+<h4 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">The Opitz Coding System</h4>
+<p class="text-sm leading-relaxed text-slate-600">
+                            Developed by H. Opitz of Aachen Tech University, Germany, the system represents a highly structured, industry-standard hybrid coding system. It consists of a 9-digit basic alphanumeric sequence, optionally extended by a 4-digit production code:
+                        </p>
+<div class="border border-slate-200 rounded-lg overflow-hidden text-xs">
+<div class="bg-slate-800 text-white grid grid-cols-12 font-semibold p-2.5 text-center">
+<div class="col-span-5 bg-blue-700">Form Code (Digits 1-5)</div>
+<div class="col-span-4 bg-emerald-700">Supplementary Code (Digits 6-9)</div>
+<div class="col-span-3 bg-purple-700">Production Code (4 Digits)</div>
+</div>
+<div class="grid grid-cols-12 text-center border-t border-slate-200 p-2 text-slate-600 bg-slate-50">
+<div class="col-span-1 border-r border-slate-200">1</div>
+<div class="col-span-1 border-r border-slate-200">2</div>
+<div class="col-span-1 border-r border-slate-200">3</div>
+<div class="col-span-1 border-r border-slate-200">4</div>
+<div class="col-span-1 border-r border-slate-200">5</div>
+<div class="col-span-1 border-r border-slate-200">6</div>
+<div class="col-span-1 border-r border-slate-200">7</div>
+<div class="col-span-1 border-r border-slate-200">8</div>
+<div class="col-span-1 border-r border-slate-200">9</div>
+<div class="col-span-1 border-r border-slate-200">A</div>
+<div class="col-span-1 border-r border-slate-200">B</div>
+<div class="col-span-1">C</div>
+</div>
+<div class="grid grid-cols-12 p-3 text-slate-500 bg-white gap-2 text-[10px] leading-normal text-left">
+<div class="col-span-5 space-y-1">
+<p><strong>Digit 1:</strong> Part class (rotational L/D ratio, flat, sheet metal, etc.)</p>
+<p><strong>Digit 2:</strong> External shape &amp; features (threads, steps, curves)</p>
+<p><strong>Digit 3:</strong> Internal shape features (bores, holes, keyways)</p>
+<p><strong>Digit 4:</strong> Plane surface machining (slots, splines, flats)</p>
+<p><strong>Digit 5:</strong> Auxiliary holes, gear teeth, and transverse profiles</p>
+</div>
+<div class="col-span-4 space-y-1 border-l border-slate-150 pl-3">
+<p><strong>Digit 6:</strong> Dimensions (nominal envelope size class)</p>
+<p><strong>Digit 7:</strong> Material classification (steel, cast iron, non-ferrous)</p>
+<p><strong>Digit 8:</strong> Raw material shape profile (casting, bar, sheet)</p>
+<p><strong>Digit 9:</strong> Dimensional tolerance requirements</p>
+</div>
+<div class="col-span-3 space-y-1 border-l border-slate-150 pl-3">
+<p>Identifies actual process routing, operation sequencing, tooling paths, and work machine types.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Commercial Systems Reference (Right) -->
+<div class="space-y-6">
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Key Academic Classifications</h4>
+<div class="space-y-4 text-xs text-slate-600">
+<div>
+<h5 class="font-bold text-slate-900">Opitz Coding System</h5>
+<p class="text-slate-500 mt-1">Excellent for classifying basic machine parts and structural configurations in standard manufacturing setups.</p>
+</div>
+<div class="border-t border-slate-100 pt-3">
+<h5 class="font-bold text-slate-900">MICLASS System</h5>
+<p class="text-slate-500 mt-1">Stands for "Metal Institute Classification System". A highly computerized, 12-to-30 digit interactive hybrid classification structure developed to bridge manufacturing routines and CAD geometries.</p>
+</div>
+<div class="border-t border-slate-100 pt-3">
+<h5 class="font-bold text-slate-900">KK-3 Coding System</h5>
+<p class="text-slate-500 mt-1">A highly comprehensive 21-digit Japanese standard classification system designed for rotational parts, with detailed definitions of gears, shafts, and functional component types.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TAB 3: PFA and Rank-Order Clustering (ROC) -->
+<section class="tab-content space-y-8" id="u3-tab3">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Mathematical Logic and Detailed Steps -->
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<h3 class="text-xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-2 flex items-center space-x-2">
+<span class="w-1.5 h-6 bg-blue-600 rounded-full"></span>
+<span>Production Flow Analysis &amp; Rank-Order Clustering</span>
+</h3>
+<p class="text-sm leading-relaxed text-slate-600 mb-4">
+<strong>Production Flow Analysis (PFA)</strong> is a method for grouping machines and parts into manufacturing cells based on their routings. Unlike coding systems, PFA relies entirely on operational route sheets.
+                        </p>
+<p class="text-sm leading-relaxed text-slate-600">
+                            The **Rank-Order Clustering (ROC)** algorithm (developed by King) is a mathematical procedure used to group machine tools and part routes into distinct diagonal block matrices. By iteratively calculating decimal weights for binary rows and columns, ROC automatically clusters parts and machines, minimizing material backtracking.
+                        </p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="text-base font-bold text-slate-900 mb-3">The Mathematical Steps of King's ROC Algorithm</h4>
+<div class="space-y-4 text-xs text-slate-600">
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg">
+<h5 class="font-bold text-slate-900 mb-2">Step 1: Row Values Derivation</h5>
+<p class="mb-2 leading-relaxed">
+                                    For each row $i$ in the $M \times P$ binary machine-part incidence matrix, calculate its decimal equivalent weight. Treat each column $j$ as a binary digit position from left to right:
+                                </p>
+<div class="math-scroll">
+                                    $$W_i = \sum_{j=1}^{P} a_{ij} 2^{P - j}$$
+                                </div>
+<p class="text-slate-500">Where $a_{ij} \in \{0, 1\}$ represents the matrix value at machine $i$ and part $j$.</p>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg">
+<h5 class="font-bold text-slate-900 mb-2">Step 2: Row Reordering</h5>
+<p class="leading-relaxed">
+                                    Reorder rows in descending order of their calculated decimal weights ($W_i$). If no row movement occurs, proceed directly to Step 5.
+                                </p>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg">
+<h5 class="font-bold text-slate-900 mb-2">Step 3: Column Values Derivation</h5>
+<p class="mb-2 leading-relaxed">
+                                    For each column $j$, calculate its decimal equivalent weight by treating each row $i$ as a binary digit position from top to bottom:
+                                </p>
+<div class="math-scroll">
+                                    $$W_j = \sum_{i=1}^{M} a_{ij} 2^{M - i}$$
+                                </div>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg">
+<h5 class="font-bold text-slate-900 mb-2">Step 4: Column Reordering</h5>
+<p class="leading-relaxed">
+                                    Reorder columns in descending order of their calculated decimal weights ($W_j$). If column ordering shifts, return to Step 1 and repeat the sequence.
+                                </p>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg">
+<h5 class="font-bold text-slate-900 mb-2">Step 5: Analysis of Diagonal Blocks</h5>
+<p class="leading-relaxed mb-2">
+                                    The diagonal block patterns define the target manufacturing cells. Planners evaluate the final matrix for structural flaws:
+                                </p>
+<ul class="list-disc pl-5 space-y-1">
+<li><strong>Voids:</strong> Zeros within clustered blocks, indicating underutilized machines within the cell.</li>
+<li><strong>Exceptional Elements:</strong> Isolated ones outside the clustered blocks, representing parts that require transfer out of their home cell to visit other machines.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive ROC Matrix Clustering Simulation Workspace -->
+<div class="space-y-6">
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+<div class="border-b border-slate-100 pb-2">
+<h4 class="text-sm font-bold text-slate-900">Interactive ROC Visualizer</h4>
+<p class="text-[10px] text-slate-500 mt-0.5">Toggle cells to change part routings (1 = visited, 0 = unvisited) and click "Run ROC Clustering" to watch the algorithm sort the matrix.</p>
+</div>
+<!-- ROC Matrix Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-center text-xs border border-slate-200">
+<thead class="bg-slate-100 font-semibold">
+<tr>
+<th class="p-1 border border-slate-200">MC</th>
+<th class="p-1 border border-slate-200 text-blue-600" id="th-p0">P1</th>
+<th class="p-1 border border-slate-200 text-blue-600" id="th-p1">P2</th>
+<th class="p-1 border border-slate-200 text-blue-600" id="th-p2">P3</th>
+<th class="p-1 border border-slate-200 text-blue-600" id="th-p3">P4</th>
+<th class="p-1 border border-slate-200 text-blue-600" id="th-p4">P5</th>
+</tr>
+</thead>
+<tbody class="bg-white" id="roc-matrix-body">
+<!-- Dynamic Rows filled in by JS -->
+</tbody>
+</table>
+</div>
+<div class="flex space-x-2">
+<button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-3 rounded-lg text-xs transition duration-150 shadow-sm" onclick="runROCStep()">
+                                Run ROC Clustering
+                            </button>
+<button class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2 px-3 rounded-lg text-xs transition duration-150 border border-slate-200" onclick="resetROC()">
+                                Reset
+                            </button>
+</div>
+<div class="hidden bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2" id="roc-stats-panel">
+<h5 class="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Analysis Summary</h5>
+<div class="grid grid-cols-2 gap-2 text-[10px] text-slate-600">
+<div>Exceptional Elements: <span class="font-bold text-red-600" id="roc-stats-ee">0</span></div>
+<div>Total Voids Detected: <span class="font-bold text-amber-600" id="roc-stats-voids">0</span></div>
+</div>
+<p class="text-[9px] text-slate-400 italic">Sorted diagonal profiles minimize inter-cell transfer bottlenecks.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TAB 4: FMS Layout and Systems Architecture -->
+<section class="tab-content space-y-8" id="u3-tab4">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Architecture Deep Dive -->
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<h3 class="text-xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-2 flex items-center space-x-2">
+<span class="w-1.5 h-6 bg-blue-600 rounded-full"></span>
+<span>Flexible Manufacturing Systems (FMS) Architecture</span>
+</h3>
+<p class="text-sm leading-relaxed text-slate-600 mb-4">
+                            A <strong>Flexible Manufacturing System (FMS)</strong> is a highly integrated, computer-controlled manufacturing configuration of CNC machine tools and robotic handling cells. It is capable of processing a variety of parts with zero down-time lost for machine changeovers.
+                        </p>
+<p class="text-sm leading-relaxed text-slate-600">
+                            To qualify as "flexible," a system must successfully pass four critical operational tests:
+                        </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg space-y-1">
+<h4 class="text-xs font-bold text-slate-900 uppercase">1. Part-Variety Test</h4>
+<p class="text-[11px] text-slate-500 leading-normal">The capacity to process distinct part styles with non-sequential, random mix changes without stopping the production line.</p>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg space-y-1">
+<h4 class="text-xs font-bold text-slate-900 uppercase">2. Schedule-Change Test</h4>
+<p class="text-[11px] text-slate-500 leading-normal">The system's agility to dynamically modify production quantities, delivery schedules, and run mixes in response to market demands.</p>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg space-y-1">
+<h4 class="text-xs font-bold text-slate-900 uppercase">3. Error-Recovery Test</h4>
+<p class="text-[11px] text-slate-500 leading-normal">The resilience to isolate malfunctioning machines and route ongoing part production paths around the defect, maintaining throughput.</p>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg space-y-1">
+<h4 class="text-xs font-bold text-slate-900 uppercase">4. New-Part Test</h4>
+<p class="text-[11px] text-slate-500 leading-normal">The ability to introduce a brand-new part geometry with minor software modifications, avoiding physical reconstruction.</p>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+<h4 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">Primary Components of FMS</h4>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-600">
+<div class="space-y-1">
+<h5 class="font-bold text-blue-600">1. Workstations</h5>
+<p class="text-[11px] text-slate-500 leading-relaxed">CNC machining centers with automatic tool changers, coordinate measuring machines (CMM), washing units, and robotic load/unload stations.</p>
+</div>
+<div class="space-y-1 border-l border-slate-150 pl-4">
+<h5 class="font-bold text-emerald-600">2. Material Handling</h5>
+<p class="text-[11px] text-slate-500 leading-relaxed">Automated Guided Vehicles (AGVs), overhead monorails, industrial robots, power-and-free conveyors, and high-rise AS/RS storage structures.</p>
+</div>
+<div class="space-y-1 border-l border-slate-150 pl-4">
+<h5 class="font-bold text-purple-600">3. Computer Control</h5>
+<p class="text-[11px] text-slate-500 leading-relaxed">Distributed control systems linking workstation controllers, material routing controllers, tool management systems, and factory scheduling software.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Storage Configurations / Layout Schemes (Right) -->
+<div class="space-y-6">
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+<img alt="Robotic Assembly Line" class="w-full h-44 object-cover" src="https://images.unsplash.com/photo-1537462715879-360eeb61a0bc?auto=format&amp;fit=crop&amp;w=600&amp;q=80"/>
+<div class="p-4 bg-slate-900 text-white">
+<h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Layout Selection Metrics</h4>
+<p class="text-xs text-slate-300 mt-1">
+                                Choosing an FMS layout (In-line, Loop, Ladder, or Open-field) directly determines system cycle time, routing flexibility, and the complexity of real-time control software.
+                            </p>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+<h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Primary FMS Layout Topologies</h4>
+<div class="space-y-2 text-xs text-slate-600">
+<div>
+<span class="font-bold text-slate-800">In-Line Layout:</span>
+<p class="text-[10px] text-slate-500">Workstations are arranged in a straight path. It is optimized for simple sequential part processing.</p>
+</div>
+<div class="border-t border-slate-100 pt-2">
+<span class="font-bold text-slate-800">Loop Layout:</span>
+<p class="text-[10px] text-slate-500">Workstations are arranged in a closed loop, with parts moving in a single direction around the loop.</p>
+</div>
+<div class="border-t border-slate-100 pt-2">
+<span class="font-bold text-slate-800">Ladder Layout:</span>
+<p class="text-[10px] text-slate-500">Adds rungs or cross-conveyor links to the loop to reduce overall transit distance and transfer bottleneck delays.</p>
+</div>
+<div class="border-t border-slate-100 pt-2">
+<span class="font-bold text-slate-800">Open-Field Layout:</span>
+<p class="text-[10px] text-slate-500">Designed for highly complex processing, utilizing multiple interconnected loops and AGVs to handle highly variable part flows.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TAB 5: Hollier Method for Cell Design -->
+<section class="tab-content space-y-8" id="u3-tab5">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Hollier Method Calculations -->
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<h3 class="text-xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-2 flex items-center space-x-2">
+<span class="w-1.5 h-6 bg-blue-600 rounded-full"></span>
+<span>Machine Cell Layout: The Hollier Method</span>
+</h3>
+<p class="text-sm leading-relaxed text-slate-600 mb-4">
+                            The <strong>Hollier Method</strong> is a heuristic procedure used to design machine cells by analyzing flow data (trip counts) between machine tools. The objective is to organize machines sequentially, minimizing backtracking and bypass operations.
+                        </p>
+<p class="text-sm leading-relaxed text-slate-600">
+                            The method uses a <strong>From-To trip matrix</strong>, which charts flow rates (e.g., parts per hour) between different machine pairs. It calculates the ratio of output (From) to input (To) flow for each machine, sequencing machines in descending order of this ratio.
+                        </p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+<h4 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">The Heuristic Algorithm</h4>
+<div class="space-y-4 text-xs text-slate-600">
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg">
+<h5 class="font-bold text-slate-900 mb-1">Step 1: Construct From-To Matrix</h5>
+<p class="leading-relaxed">Tabulate the flow of parts between all machines. Rows represent the source machine ("From") and columns represent the target machine ("To").</p>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg">
+<h5 class="font-bold text-slate-900 mb-1">Step 2: Evaluate Marginal Flow Sums</h5>
+<p class="leading-relaxed mb-2">For each machine $i$, sum the elements across its row to evaluate total outgoing flow, and down its column to evaluate total incoming flow:</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>$$\text{Total From}_i = \sum_{j} a_{ij}$$</div>
+<div>$$\text{Total To}_j = \sum_{i} a_{ij}$$</div>
+</div>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg">
+<h5 class="font-bold text-slate-900 mb-1">Step 3: Evaluate From-To Ratios</h5>
+<p class="leading-relaxed mb-2">For each machine tool, calculate the ratio of outgoing flow to incoming flow:</p>
+<div class="math-scroll">
+                                    $$\text{From-To Ratio}_i = \frac{\text{Total From}_i}{\text{Total To}_i}$$
+                                </div>
+<p class="text-[11px] text-slate-500 italic mt-1">Note: If a machine has an incoming flow sum of zero ($\text{Total To}_i = 0$), its ratio is treated as infinity ($\infty$).</p>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg">
+<h5 class="font-bold text-slate-900 mb-1">Step 4: Layout Sequencing</h5>
+<p class="leading-relaxed">
+                                    Arrange the machines in descending order of their calculated From-To ratios. If any machines have equal ratios, resolve ties by examining flow volumes to adjacent machines, aiming to keep high-volume flows together.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Hollier Interactive Widget Panel (Right) -->
+<div class="space-y-6">
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+<div class="border-b border-slate-100 pb-2">
+<h4 class="text-sm font-bold text-slate-900">Interactive Hollier Sequencer</h4>
+<p class="text-[10px] text-slate-500 mt-0.5">Customize the From-To trip counts below and click "Compute Sequence" to run the layout optimization algorithm.</p>
+</div>
+<!-- From-To Table Input -->
+<div class="overflow-x-auto">
+<table class="w-full text-center text-xs border border-slate-200">
+<thead class="bg-slate-100 font-semibold">
+<tr>
+<th class="p-1 border border-slate-200">From \ To</th>
+<th class="p-1 border border-slate-200 text-blue-600">M1</th>
+<th class="p-1 border border-slate-200 text-blue-600">M2</th>
+<th class="p-1 border border-slate-200 text-blue-600">M3</th>
+<th class="p-1 border border-slate-200 text-blue-600">M4</th>
+</tr>
+</thead>
+<tbody class="bg-white">
+<tr>
+<td class="p-1 border border-slate-200 font-semibold bg-slate-50">M1</td>
+<td class="p-1 border border-slate-200 bg-slate-100 font-semibold text-slate-400">0</td>
+<td class="p-1 border border-slate-200"><input class="w-10 text-center border rounded" id="h-1-2" type="number" value="10"/></td>
+<td class="p-1 border border-slate-200"><input class="w-10 text-center border rounded" id="h-1-3" type="number" value="0"/></td>
+<td class="p-1 border border-slate-200"><input class="w-10 text-center border rounded" id="h-1-4" type="number" value="80"/></td>
+</tr>
+<tr>
+<td class="p-1 border border-slate-200 font-semibold bg-slate-50">M2</td>
+<td class="p-1 border border-slate-200"><input class="w-10 text-center border rounded" id="h-2-1" type="number" value="0"/></td>
+<td class="p-1 border border-slate-200 bg-slate-100 font-semibold text-slate-400">0</td>
+<td class="p-1 border border-slate-200"><input class="w-10 text-center border rounded" id="h-2-3" type="number" value="0"/></td>
+<td class="p-1 border border-slate-200"><input class="w-10 text-center border rounded" id="h-2-4" type="number" value="0"/></td>
+</tr>
+<tr>
+<td class="p-1 border border-slate-200 font-semibold bg-slate-50">M3</td>
+<td class="p-1 border border-slate-200"><input class="w-10 text-center border rounded" id="h-3-1" type="number" value="90"/></td>
+<td class="p-1 border border-slate-200"><input class="w-10 text-center border rounded" id="h-3-2" type="number" value="0"/></td>
+<td class="p-1 border border-slate-200 bg-slate-100 font-semibold text-slate-400">0</td>
+<td class="p-1 border border-slate-200"><input class="w-10 text-center border rounded" id="h-3-4" type="number" value="0"/></td>
+</tr>
+<tr>
+<td class="p-1 border border-slate-200 font-semibold bg-slate-50">M4</td>
+<td class="p-1 border border-slate-200"><input class="w-10 text-center border rounded" id="h-4-1" type="number" value="0"/></td>
+<td class="p-1 border border-slate-200"><input class="w-10 text-center border rounded" id="h-4-2" type="number" value="80"/></td>
+<td class="p-1 border border-slate-200"><input class="w-10 text-center border rounded" id="h-4-3" type="number" value="0"/></td>
+<td class="p-1 border border-slate-200 bg-slate-100 font-semibold text-slate-400">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-lg text-xs transition duration-150 shadow-sm" onclick="computeHollier()">
+                            Compute Optimal Sequence
+                        </button>
+<div class="hidden bg-slate-50 p-4 rounded-lg border border-slate-200 space-y-3" id="hollier-out-panel">
+<h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Results Analysis</h5>
+<div class="text-[11px] text-slate-600 space-y-1">
+<p><strong>Optimal Sequence:</strong> <span class="text-blue-700 font-bold" id="h-out-seq"></span></p>
+<p><strong>Flow Sums &amp; Ratios:</strong></p>
+<ul class="list-disc pl-4 text-[10px] space-y-0.5 text-slate-500" id="h-out-list">
+<!-- Dynamic elements -->
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TAB 6: Solberg's Bottleneck Model for FMS Analysis -->
+<section class="tab-content space-y-8" id="u3-tab6">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Solberg Model Deep Dive -->
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<h3 class="text-xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-2 flex items-center space-x-2">
+<span class="w-1.5 h-6 bg-blue-600 rounded-full"></span>
+<span>Solberg's FMS Bottleneck Model</span>
+</h3>
+<p class="text-sm leading-relaxed text-slate-600 mb-4">
+                            The <strong>Bottleneck Model</strong> developed by Solberg is a deterministic analysis framework used to size and optimize FMS layouts. The model assumes that the system operates under steady-state conditions, with constant production routes and workloads. It provides closed-form equations to identify system bottlenecks, determine maximum production rates, and evaluate machine utilization.
+                        </p>
+<p class="text-sm leading-relaxed text-slate-600">
+                            By calculating individual workstation workloads based on part mix fractions and processing times, planners can identify which machine station restricts overall system throughput.
+                        </p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+<h4 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">Mathematical Framework &amp; Sizing Equations</h4>
+<div class="space-y-4 text-xs text-slate-600">
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg">
+<h5 class="font-bold text-slate-900 mb-1">1. Workstation Workload Calculation (\(W_i\))</h5>
+<p class="leading-relaxed mb-2">The workload at a workstation is the total time spent by all parts in the part mix at that station. It is calculated by multiplying each part's processing time by its corresponding mix fraction:</p>
+<div class="math-scroll">
+                                    $$W_i = \sum_{j=1}^{P} p_j t_{cij}$$
+                                </div>
+<p class="text-[10px] text-slate-500">Where $p_j$ is the mix fraction of part style $j$ (\(\sum p_j = 1.0\)), and $t_{cij}$ is the processing time of part $j$ at workstation $i$.</p>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg">
+<h5 class="font-bold text-slate-900 mb-1">2. Bottleneck Identification</h5>
+<p class="leading-relaxed mb-2">The bottleneck station is the workstation with the highest workload-to-server ratio (highest workload per machine):</p>
+<div class="math-scroll">
+                                    $$\frac{W_b}{s_b} = \max_{i} \left( \frac{W_i}{s_i} \right)$$
+                                </div>
+<p class="text-[10px] text-slate-500">Where $s_i$ is the number of identical parallel servers (machines) at workstation $i$.</p>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg">
+<h5 class="font-bold text-slate-900 mb-1">3. Maximum System Production Rate (\(R_p^*\))</h5>
+<p class="leading-relaxed mb-2">The maximum production rate of the system is governed by the bottleneck station's capacity:</p>
+<div class="math-scroll">
+                                    $$R_p^* = \frac{s_b}{W_b}$$
+                                </div>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg">
+<h5 class="font-bold text-slate-900 mb-1">4. Individual Workstation Utilization (\(U_i\))</h5>
+<p class="leading-relaxed mb-2">The utilization of each workstation is the proportion of total capacity that is actively utilized under peak production:</p>
+<div class="math-scroll">
+                                    $$U_i = \left(\frac{W_i}{s_i}\right) R_p^* = \frac{W_i \cdot s_b}{s_i \cdot W_b}$$
+                                </div>
+<p class="text-[10px] text-slate-500">Note: The utilization of the bottleneck station (\(U_b\)) is always 100% (\(1.0\)) under maximum output conditions.</p>
+</div>
+<div class="p-4 bg-slate-50 border border-slate-150 rounded-lg bg-blue-50/50 border-blue-200">
+<h5 class="font-bold text-blue-900 mb-1">5. The Extended Sizing Model: WIP Critical Inventory Threshold (\(N^*\))</h5>
+<p class="leading-relaxed mb-2">
+                                    By applying Little's Law to the deterministic system, we define a critical part inventory threshold ($N^*$). Below this inventory level, workstations are starved of parts; above it, machines are fully utilized, and excess parts sit in queue buffers:
+                                </p>
+<div class="math-scroll">
+                                    $$N^* = R_p^* \times \sum_{i=1}^{n} W_i$$
+                                </div>
+<ul class="list-disc pl-5 mt-2 space-y-1">
+<li>If active part count <strong>\(N &lt; N^*\)</strong>: Actual system production rate is constrained by part starvation: \(R_p = \frac{N}{\sum W_i}\).</li>
+<li>If active part count <strong>\(N \ge N^*\)</strong>: Actual system production rate runs at peak bottleneck capacity: \(R_p = R_p^* = \frac{s_b}{W_b}\).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Solberg FMS Sizing Simulator Workspace (Right) -->
+<div class="space-y-6">
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+<div class="border-b border-slate-100 pb-2">
+<h4 class="text-sm font-bold text-slate-900">FMS Capacity &amp; Sizing Optimizer</h4>
+<p class="text-[10px] text-slate-500 mt-0.5">Adjust part mix fractions and workstation machine counts to instantly recalculate FMS capacity, workloads, and bottlenecks.</p>
+</div>
+<!-- Inputs Sliders -->
+<div class="space-y-3">
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-150 space-y-2">
+<h5 class="text-[11px] font-bold text-slate-700 uppercase tracking-wider">1. Part Production Mix</h5>
+<div class="space-y-1">
+<div class="flex justify-between text-[11px]">
+<span class="text-slate-600 font-medium">Part A Mix:</span>
+<span class="font-bold text-blue-600" id="fms-val-pa">40%</span>
+</div>
+<input class="w-full accent-blue-600" id="fms-sld-pa" max="100" min="0" oninput="updateFMSSliders('pa')" type="range" value="40"/>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[11px]">
+<span class="text-slate-600 font-medium">Part B Mix:</span>
+<span class="font-bold text-blue-600" id="fms-val-pb">35%</span>
+</div>
+<input class="w-full accent-blue-600" disabled="" id="fms-sld-pb" max="100" min="0" oninput="updateFMSSliders('pb')" type="range" value="35"/>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[11px]">
+<span class="text-slate-600 font-medium">Part C Mix:</span>
+<span class="font-bold text-blue-600" id="fms-val-pc">25%</span>
+</div>
+<input class="w-full accent-blue-600" id="fms-sld-pc" max="100" min="0" oninput="updateFMSSliders('pc')" type="range" value="25"/>
+</div>
+<p class="text-[9px] text-slate-400 italic">Total part mix must sum to exactly 100%.</p>
+</div>
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-150 space-y-2">
+<h5 class="text-[11px] font-bold text-slate-700 uppercase tracking-wider">2. Machine Capacities (Servers)</h5>
+<div class="grid grid-cols-2 gap-2 text-[10px]">
+<div>
+<label class="block text-slate-600">Station 1:</label>
+<input class="w-full p-1 border rounded text-center font-bold" id="fms-srv-1" max="10" min="1" onchange="runFMSSizing()" type="number" value="2"/>
+</div>
+<div>
+<label class="block text-slate-600">Station 2:</label>
+<input class="w-full p-1 border rounded text-center font-bold" id="fms-srv-2" max="10" min="1" onchange="runFMSSizing()" type="number" value="1"/>
+</div>
+<div>
+<label class="block text-slate-600">Station 3:</label>
+<input class="w-full p-1 border rounded text-center font-bold" id="fms-srv-3" max="10" min="1" onchange="runFMSSizing()" type="number" value="1"/>
+</div>
+<div>
+<label class="block text-slate-600">Station 4:</label>
+<input class="w-full p-1 border rounded text-center font-bold" id="fms-srv-4" max="10" min="1" onchange="runFMSSizing()" type="number" value="2"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Output Results Matrix -->
+<div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2">
+<h5 class="text-[11px] font-bold text-slate-700 uppercase tracking-wider">FMS Performance Metrics</h5>
+<div class="text-[11px] text-slate-600 space-y-1">
+<div class="flex justify-between border-b border-slate-100 py-1">
+<span>Identified Bottleneck:</span>
+<span class="font-bold text-red-600" id="fms-out-bneck"></span>
+</div>
+<div class="flex justify-between border-b border-slate-100 py-1">
+<span>Max Production Rate (\(R_p^*\)):</span>
+<span class="font-bold text-slate-900"><span id="fms-out-rate"></span> parts/hr</span>
+</div>
+<div class="flex justify-between border-b border-slate-100 py-1">
+<span>Critical Inventory (\(N^*\)):</span>
+<span class="font-bold text-slate-900"><span id="fms-out-nstar"></span> parts</span>
+</div>
+</div>
+<!-- Station Utilizations -->
+<div class="pt-2 space-y-1.5">
+<h6 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Station Utilizations</h6>
+<div class="space-y-1">
+<div class="flex justify-between text-[9px] font-medium text-slate-600">
+<span>Station 1:</span>
+<span id="fms-util-txt-1">0%</span>
+</div>
+<div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+<div class="bg-blue-600 h-1.5 rounded-full" id="fms-util-bar-1" style="width: 0%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[9px] font-medium text-slate-600">
+<span>Station 2:</span>
+<span id="fms-util-txt-2">0%</span>
+</div>
+<div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+<div class="bg-blue-600 h-1.5 rounded-full" id="fms-util-bar-2" style="width: 0%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[9px] font-medium text-slate-600">
+<span>Station 3:</span>
+<span id="fms-util-txt-3">0%</span>
+</div>
+<div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+<div class="bg-blue-600 h-1.5 rounded-full" id="fms-util-bar-3" style="width: 0%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[9px] font-medium text-slate-600">
+<span>Station 4:</span>
+<span id="fms-util-txt-4">0%</span>
+</div>
+<div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+<div class="bg-blue-600 h-1.5 rounded-full" id="fms-util-bar-4" style="width: 0%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TAB 7: Assessment and Solved Numerical Problems -->
+<section class="tab-content space-y-8" id="u3-tab7">
+<!-- Solved Quantitative Problems -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6">
+<h3 class="text-xl font-bold text-slate-900 mb-2 border-b border-slate-100 pb-2">
+                    Step-by-Step Solved Quantitative Problems
+                </h3>
+<!-- Solved Problem 1: Hollier Heuristic Matrix Optimization -->
+<div class="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-4">
+<span class="bg-blue-100 text-blue-800 text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Example Problem 1: Hollier Cell Sizing Heuristic</span>
+<p class="text-xs text-slate-700 leading-relaxed">
+<strong>Problem Statement:</strong> A flexible cell consists of four workstations. The trip counts representing hourly part flows between these machines are recorded as:
+                    </p>
+<div class="overflow-x-auto text-xs text-slate-700">
+<table class="w-full text-center border border-slate-200 max-w-sm mx-auto my-2">
+<thead class="bg-slate-100 font-semibold">
+<tr>
+<th class="p-1 border border-slate-200">From \ To</th>
+<th class="p-1 border border-slate-200">M1</th>
+<th class="p-1 border border-slate-200">M2</th>
+<th class="p-1 border border-slate-200">M3</th>
+<th class="p-1 border border-slate-200">M4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="p-1 border bg-slate-50 font-bold">M1</td>
+<td class="p-1 border">0</td>
+<td class="p-1 border">5</td>
+<td class="p-1 border">0</td>
+<td class="p-1 border">45</td>
+</tr>
+<tr>
+<td class="p-1 border bg-slate-50 font-bold">M2</td>
+<td class="p-1 border">0</td>
+<td class="p-1 border">0</td>
+<td class="p-1 border">0</td>
+<td class="p-1 border">0</td>
+</tr>
+<tr>
+<td class="p-1 border bg-slate-50 font-bold">M3</td>
+<td class="p-1 border">50</td>
+<td class="p-1 border">0</td>
+<td class="p-1 border">0</td>
+<td class="p-1 border">0</td>
+</tr>
+<tr>
+<td class="p-1 border bg-slate-50 font-bold">M4</td>
+<td class="p-1 border">0</td>
+<td class="p-1 border">45</td>
+<td class="p-1 border">0</td>
+<td class="p-1 border">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-slate-700">
+                        Determine the optimal machine sequencing layout using the Hollier method and evaluate the proportion of non-standard backward material flow.
+                    </p>
+<div class="border-t border-slate-200 pt-3 text-xs text-slate-600 space-y-2">
+<h5 class="font-bold text-slate-900">Step-by-Step Analytical Solution:</h5>
+<div class="p-3 bg-white rounded border border-slate-150 space-y-2">
+<p><strong>Step 1: Calculate the Total Flow Out (Total From) and Total Flow In (Total To)</strong></p>
+<ul class="list-disc pl-5 space-y-1">
+<li>M1: Total From = \(5 + 45 = 50\); Total To = \(0 + 0 + 50 + 0 = 50\)</li>
+<li>M2: Total From = \(0\); Total To = \(5 + 0 + 0 + 45 = 50\)</li>
+<li>M3: Total From = \(50\); Total To = \(0\)</li>
+<li>M4: Total From = \(45\); Total To = \(45\)</li>
+</ul>
+</div>
+<div class="p-3 bg-white rounded border border-slate-150 space-y-2">
+<p><strong>Step 2: Evaluate the From-To Ratios</strong></p>
+<ul class="list-disc pl-5 space-y-1">
+<li>M1 From-To Ratio = \(\frac{50}{50} = 1.0\)</li>
+<li>M2 From-To Ratio = \(\frac{0}{50} = 0.0\)</li>
+<li>M3 From-To Ratio = \(\frac{50}{0} = \infty\) (defined as infinity because input flow is zero)</li>
+<li>M4 From-To Ratio = \(\frac{45}{45} = 1.0\)</li>
+</ul>
+</div>
+<div class="p-3 bg-white rounded border border-slate-150 space-y-2">
+<p><strong>Step 3: Arrange Machines in Descending Order of From-To Ratios</strong></p>
+<p class="leading-relaxed">
+                                Sequencing by ratio: M3 (\(\infty\)) is placed first, followed by M1 and M4 (tied at 1.0), and M2 (0.0) last.
+                            </p>
+<p class="leading-relaxed font-semibold mt-1">
+                                Standard Sequence Option: M3 \(\rightarrow\) M1 \(\rightarrow\) M4 \(\rightarrow\) M2
+                            </p>
+</div>
+<div class="p-3 bg-white rounded border border-slate-150 space-y-2">
+<p><strong>Step 4: Flow Diagram &amp; Backtracking Check</strong></p>
+<p class="leading-relaxed">
+                                Let's evaluate the trip movements based on the sequence <strong>M3 \(\rightarrow\) M1 \(\rightarrow\) M4 \(\rightarrow\) M2</strong>:
+                            </p>
+<ul class="list-disc pl-5 space-y-1">
+<li>M3 \(\rightarrow\) M1 (50 trips): This represents a standard forward flow of 1 machine step.</li>
+<li>M1 \(\rightarrow\) M2 (5 trips): Standard forward flow bypassing M4 (2 steps forward).</li>
+<li>M1 \(\rightarrow\) M4 (45 trips): Standard forward flow of 1 step.</li>
+<li>M4 \(\rightarrow\) M2 (45 trips): Standard forward flow of 1 step.</li>
+</ul>
+<p class="mt-1 leading-relaxed">
+                                Total system trips = \(50 + 5 + 45 + 45 = 145\) trips. All 145 trips flow in the forward direction. There is **0% backward material flow**.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Solved Problem 2: FMS Sizing via Solberg Model -->
+<div class="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-4">
+<span class="bg-blue-100 text-blue-800 text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Example Problem 2: Solberg Bottleneck &amp; WIP Sizing</span>
+<p class="text-xs text-slate-700 leading-relaxed">
+<strong>Problem Statement:</strong> An FMS with three workstations processes two part styles (Part 1 and Part 2) with equal mix fractions (\(p_1 = 0.5, p_2 = 0.5\)). The workstation details and processing times (minutes) are recorded as:
+                    </p>
+<div class="overflow-x-auto text-xs text-slate-700">
+<table class="w-full text-center border border-slate-200 max-w-sm mx-auto my-2">
+<thead class="bg-slate-100 font-semibold">
+<tr>
+<th class="p-1 border border-slate-200">Workstation (i)</th>
+<th class="p-1 border border-slate-200">No. of Machines (\(s_i\))</th>
+<th class="p-1 border border-slate-200">Processing Part 1 (\(t_{c11}\))</th>
+<th class="p-1 border border-slate-200">Processing Part 2 (\(t_{c22}\))</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="p-1 border font-bold">1 (Milling)</td>
+<td class="p-1 border">2</td>
+<td class="p-1 border">15 min</td>
+<td class="p-1 border">25 min</td>
+</tr>
+<tr>
+<td class="p-1 border font-bold">2 (Drilling)</td>
+<td class="p-1 border">1</td>
+<td class="p-1 border">8 min</td>
+<td class="p-1 border">12 min</td>
+</tr>
+<tr>
+<td class="p-1 border font-bold">3 (Grinding)</td>
+<td class="p-1 border">1</td>
+<td class="p-1 border">12 min</td>
+<td class="p-1 border">6 min</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-slate-700">
+                        Calculate: (a) The workloads (\(W_i\)) for each station, (b) Identify the bottleneck station, (c) Determine the maximum production rate (\(R_p^*\)), and (d) Compute the critical WIP threshold (\(N^*\)).
+                    </p>
+<div class="border-t border-slate-200 pt-3 text-xs text-slate-600 space-y-2">
+<h5 class="font-bold text-slate-900">Step-by-Step Analytical Solution:</h5>
+<div class="p-3 bg-white rounded border border-slate-150 space-y-2">
+<p><strong>(a) Calculate Workloads (\(W_i\)):</strong></p>
+<ul class="list-disc pl-5 space-y-1">
+<li>Station 1: \(W_1 = p_1 t_{c11} + p_2 t_{c12} = 0.5(15) + 0.5(25) = 7.5 + 12.5 = 20.0 \text{ minutes}\)</li>
+<li>Station 2: \(W_2 = p_1 t_{c21} + p_2 t_{c22} = 0.5(8) + 0.5(12) = 4.0 + 6.0 = 10.0 \text{ minutes}\)</li>
+<li>Station 3: \(W_3 = p_1 t_{c31} + p_2 t_{c32} = 0.5(12) + 0.5(6) = 6.0 + 3.0 = 9.0 \text{ minutes}\)</li>
+</ul>
+</div>
+<div class="p-3 bg-white rounded border border-slate-150 space-y-2">
+<p><strong>(b) Identify the Bottleneck Station:</strong></p>
+<p class="mb-1">Evaluate the workload-to-server ratio (\(W_i / s_i\)) for each station:</p>
+<ul class="list-disc pl-5 space-y-1">
+<li>Station 1: \(\frac{W_1}{s_1} = \frac{20.0}{2} = 10.0 \text{ minutes/machine}\)</li>
+<li>Station 2: \(\frac{W_2}{s_2} = \frac{10.0}{1} = 10.0 \text{ minutes/machine}\)</li>
+<li>Station 3: \(\frac{W_3}{s_3} = \frac{9.0}{1} = 9.0 \text{ minutes/machine}\)</li>
+</ul>
+<p class="mt-1">
+                                Stations 1 and 2 are tied for the highest workload-to-server ratio (\(10.0\) minutes). Both are bottleneck stations (\(W_b / s_b = 10.0\)).
+                            </p>
+</div>
+<div class="p-3 bg-white rounded border border-slate-150 space-y-2">
+<p><strong>(c) Determine Maximum Production Rate (\(R_p^*\)):</strong></p>
+<div class="math-scroll">
+                                $$R_p^* = \frac{s_b}{W_b} = \frac{1}{10.0 \text{ min}} = 0.1 \text{ parts/minute} = 6.0 \text{ parts/hour}$$
+                            </div>
+</div>
+<div class="p-3 bg-white rounded border border-slate-150 space-y-2">
+<p><strong>(d) Compute Critical WIP Threshold (\(N^*\)):</strong></p>
+<p class="mb-1">The critical inventory threshold is calculated as:</p>
+<div class="math-scroll">
+                                $$N^* = R_p^* \times \sum_{i=1}^{3} W_i = 0.1 \text{ parts/min} \times (20.0 + 10.0 + 9.0) \text{ min}$$
+                            </div>
+<div class="math-scroll">
+                                $$N^* = 0.1 \times 39.0 = 3.9 \text{ parts}$$
+                            </div>
+<p class="text-[10px] text-slate-500 mt-1">
+                                Conclusion: If the system contains 4 or more active parts, it will operate at its maximum capacity of 6 parts/hour. If the inventory falls below 3.9 parts, the system throughput will be limited by starvation.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive MCQ Sandbox -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6">
+<h4 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">Unit III Concepts Self-Assessment (Multiple-Choice)</h4>
+<!-- MCQ 1 -->
+<div class="space-y-2">
+<p class="text-xs font-bold text-slate-800">Q1: Which part family formation method is based entirely on routing documents rather than drawings?</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(1, 'A', 'incorrect', 'Incorrect. Visual inspection relies on part drawings or physical inspections, not route sheets.')">A) Visual Inspection</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(1, 'B', 'incorrect', 'Incorrect. Classification and coding assigns codes based on part drawings, dimensions, and specifications.')">B) Classification and Coding</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(1, 'C', 'correct', 'Correct! Production Flow Analysis (PFA) extracts routing steps directly from standard factory route sheets.')">C) Production Flow Analysis (PFA)</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(1, 'D', 'incorrect', 'Incorrect. Opitz coding is a specific parts classification system that relies on geometric and supplementary data.')">D) Opitz Coding System</button>
+</div>
+<div class="hidden" id="quiz-feedback-1"></div>
+</div>
+<!-- MCQ 2 -->
+<div class="space-y-2 border-t border-slate-100 pt-4">
+<p class="text-xs font-bold text-slate-800">Q2: What is the primary characteristic of a Monocode (Hierarchical) classification structure?</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(2, 'A', 'incorrect', 'Incorrect. Chain-type structures assign a fixed, independent meaning to each digit position.')">A) Each digit has a fixed, independent meaning.</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(2, 'B', 'correct', 'Correct! In a monocode, the interpretation of each subsequent digit depends on the value of its preceding digit.')">B) The meaning of each subsequent digit depends on its preceding digit.</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(2, 'C', 'incorrect', 'Incorrect. Hierarchical codes are more complex and challenging to query in standard flat databases than chain codes.')">C) It is exceptionally easy to query in flat relational databases.</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(2, 'D', 'incorrect', 'Incorrect. The Opitz system is a hybrid coding structure, not a pure monocode.')">D) It represents the structure used by the Opitz coding system.</button>
+</div>
+<div class="hidden" id="quiz-feedback-2"></div>
+</div>
+<!-- MCQ 3 -->
+<div class="space-y-2 border-t border-slate-100 pt-4">
+<p class="text-xs font-bold text-slate-800">Q3: How does Solberg's model determine the maximum possible FMS production rate?</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(3, 'A', 'incorrect', 'Incorrect. System throughput is constrained by the slowest workstation (the bottleneck), not the fastest.')">A) By dividing the minimum workload by the total number of machines.</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(3, 'B', 'incorrect', 'Incorrect. Average workload does not account for capacity constraints at the bottleneck station.')">B) By averaging the processing times of all parts across all stations.</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(3, 'C', 'incorrect', 'Incorrect. Total machine count does not determine capacity unless workloads are perfectly balanced.')">C) By dividing total parts by the absolute count of workstations.</button>
+<button class="p-2.5 text-left border rounded hover:bg-slate-50" onclick="checkQuiz(3, 'D', 'correct', 'Correct! Solberg\'s model defines maximum system throughput based on the capacity of the bottleneck station: Rp* = sb / Wb.')">D) By dividing the bottleneck server count by the bottleneck workload.</button>
+</div>
+<div class="hidden" id="quiz-feedback-3"></div>
+</div>
+</div>
+</section>
+
+<!-- Curated YouTube Learning Resources Section (Dual-Mode Resilient) -->
+<section class="cims-video-section mt-10">
+<div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+<div>
+<h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+<span>📺</span> Curated Video Lectures &amp; Visual Case Studies
+                    </h3>
+<p class="text-xs text-slate-600">Verified lecture modules aligned with Unit III syllabus topics (NPTEL / IITs / Industrial Engineering).</p>
+</div>
+<span class="text-xs font-semibold px-2.5 py-1 bg-red-100 text-red-700 rounded-full">Unit III Resources</span>
+</div>
+<div class="cims-video-grid">
+<div class="cims-video-card" data-channel="Manufacturing Engineering" data-title="Part Family Concept - Opitz Part Classification &amp; Coding System" data-video-id="Jjga0p0ef7Q">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=Jjga0p0ef7Q" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="Part Family Concept - Opitz Part Classification &amp; Coding System" loading="lazy" onerror="this.src='https://img.youtube.com/vi/Jjga0p0ef7Q/mqdefault.jpg'" src="https://img.youtube.com/vi/Jjga0p0ef7Q/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">Part Family Concept - Opitz Part Classification &amp; Coding System</h4>
+<span class="cims-video-channel">Manufacturing Engineering</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=Jjga0p0ef7Q" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+<div class="cims-video-card" data-channel="Industrial Engineering Tutorials" data-title="Rank Order Clustering (ROC) &amp; Hollier Heuristic Cell Layout Method" data-video-id="Dtfvj4vBrEU">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=Dtfvj4vBrEU" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="Rank Order Clustering (ROC) &amp; Hollier Heuristic Cell Layout Method" loading="lazy" onerror="this.src='https://img.youtube.com/vi/Dtfvj4vBrEU/mqdefault.jpg'" src="https://img.youtube.com/vi/Dtfvj4vBrEU/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">Rank Order Clustering (ROC) &amp; Hollier Heuristic Cell Layout Method</h4>
+<span class="cims-video-channel">Industrial Engineering Tutorials</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=Dtfvj4vBrEU" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+<div class="cims-video-card" data-channel="Manufacturing Automation" data-title="Flexible Manufacturing Systems (FMS): Architecture &amp; Industrial Types" data-video-id="HuGyD0rHI9M">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=HuGyD0rHI9M" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="Flexible Manufacturing Systems (FMS): Architecture &amp; Industrial Types" loading="lazy" onerror="this.src='https://img.youtube.com/vi/HuGyD0rHI9M/mqdefault.jpg'" src="https://img.youtube.com/vi/HuGyD0rHI9M/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">Flexible Manufacturing Systems (FMS): Architecture &amp; Industrial Types</h4>
+<span class="cims-video-channel">Manufacturing Automation</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=HuGyD0rHI9M" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+<div class="cims-video-card" data-channel="Prof. G. Srinivasan • IIT Madras (nptelhrd)" data-title="Machine Cell Layout &amp; Cellular Manufacturing (Mod-01 Lec-26)" data-video-id="D2OJB1EgBSI">
+<div class="cims-video-media-box">
+<!-- Dual-Mode Media Facade (Auto-managed by cims-common.js) -->
+<a class="cims-video-facade" href="https://www.youtube.com/watch?v=D2OJB1EgBSI" rel="noopener noreferrer" target="_blank" title="Click to watch on YouTube">
+<img alt="Machine Cell Layout &amp; Cellular Manufacturing (Mod-01 Lec-26)" loading="lazy" onerror="this.src='https://img.youtube.com/vi/D2OJB1EgBSI/mqdefault.jpg'" src="https://img.youtube.com/vi/D2OJB1EgBSI/hqdefault.jpg"/>
+<div class="cims-play-overlay">
+<div class="cims-play-btn-circle">
+<svg fill="currentColor" style="width:24px;height:24px;margin-left:3px;" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="cims-play-text">Watch on YouTube ↗</span>
+</div>
+</a>
+</div>
+<div class="cims-video-body">
+<span class="cims-video-badge">▶ NPTEL / Academic Video</span>
+<h4 class="cims-video-title">Machine Cell Layout &amp; Cellular Manufacturing (Mod-01 Lec-26)</h4>
+<span class="cims-video-channel">Prof. G. Srinivasan • IIT Madras (nptelhrd)</span>
+<a class="cims-video-fallback-link" href="https://www.youtube.com/watch?v=D2OJB1EgBSI" rel="noopener noreferrer" target="_blank">
+                    Watch on YouTube ↗
+                </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Previous / Next Unit Pagination -->
+<nav aria-label="Unit Pagination" class="cims-prev-next-nav">
+<a class="cims-pagination-link prev" href="cims_unit2_portal.html">
+<span class="cims-pagination-label">← Previous</span>
+<span class="cims-pagination-target">Unit II: Automated Manufacturing Systems</span>
+</a>
+<a class="cims-pagination-link next" href="cims_unit4_portal.html">
+<span class="cims-pagination-label">Next →</span>
+<span class="cims-pagination-target">Unit IV: Process Planning &amp; CNC Precision</span>
+</a>
+</nav>
+</main>
+<!-- Footer -->
+
+<!-- Global Footer -->
+<footer class="cims-footer">
+<div class="cims-footer-container">
+<div class="cims-footer-col">
+<h4>U21MIP12 Course Portal</h4>
+<p class="text-xs text-slate-400 mb-2">Unit III: Group Technology &amp; Flexible Manufacturing Systems</p>
+<p class="text-xs text-slate-500">Autonomous Regulations R2021 CBCS • Vertical 2</p>
+</div>
+<div class="cims-footer-col">
+<h4>Unit Navigation</h4>
+<ul class="cims-footer-links text-xs space-y-1">
+<li><a href="index.html">Course Home</a></li>
+<li><a href="cims_unit1_portal.html">Unit I: Foundations &amp; CIM Architecture</a></li>
+<li><a href="cims_unit2_portal.html">Unit II: Automated Manufacturing Systems</a></li>
+<li><a href="cims_unit3_portal.html">Unit III: Group Technology &amp; FMS</a></li>
+<li><a href="cims_unit4_portal.html">Unit IV: Process Planning &amp; CNC Precision</a></li>
+<li><a href="cims_unit5_portal.html">Unit V: Process Control &amp; AIDC</a></li>
+</ul>
+</div>
+<div class="cims-footer-col">
+<h4>Department of Mechatronics Engineering</h4>
+<p class="text-xs text-slate-400">KPR Institute of Engineering and Technology<br/>Arasur, Coimbatore – 641407</p>
+<p class="text-xs text-slate-500 mt-2">Faculty: Joel E, AP (Sl. Gr.) / Mechatronics</p>
+</div>
+</div>
+<div class="cims-footer-bottom">
+<p>© 2026–2027 KPR Institute of Engineering and Technology • U21MIP12 Computer Integrated Systems</p>
+</div>
+</footer>
+<script src="assets/js/cims-common.js"></script>
+
+<!-- Interactive JavaScript Controllers -->
+<script>
+        // Tab switching logic
+        function switchTab(evt, tabId) {
+            let tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+            let tabBtns = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove("active");
+            }
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // --- ROC SIMULATOR STATE & LOGIC ---
+        let rocMatrix = [
+            [1, 0, 1, 0, 0], // M1
+            [0, 1, 0, 1, 0], // M2
+            [1, 0, 0, 0, 1], // M3
+            [0, 1, 0, 1, 1], // M4
+            [0, 0, 1, 0, 0]  // M5
+        ];
+        let rowLabels = ["M1", "M2", "M3", "M4", "M5"];
+        let colLabels = ["P1", "P2", "P3", "P4", "P5"];
+
+        function renderROC() {
+            let body = document.getElementById("roc-matrix-body");
+            body.innerHTML = "";
+            for (let r = 0; r < 5; r++) {
+                let rowHTML = `<tr><td class="p-1.5 border border-slate-200 font-bold bg-slate-50 text-slate-700">${rowLabels[r]}</td>`;
+                for (let c = 0; c < 5; c++) {
+                    let val = rocMatrix[r][c];
+                    let cellBg = val === 1 ? "bg-blue-100 text-blue-800 font-bold" : "bg-white text-slate-300";
+                    rowHTML += `<td onclick="toggleROCCell(${r}, ${c})" class="p-1.5 border border-slate-200 cursor-pointer hover:bg-slate-50 transition ${cellBg}">${val}</td>`;
+                }
+                rowHTML += "</tr>";
+                body.innerHTML += rowHTML;
+            }
+            // Update labels
+            for (let c = 0; c < 5; c++) {
+                document.getElementById("th-p" + c).innerText = colLabels[c];
+            }
+        }
+
+        function toggleROCCell(r, c) {
+            rocMatrix[r][c] = rocMatrix[r][c] === 1 ? 0 : 1;
+            renderROC();
+        }
+
+        function resetROC() {
+            rocMatrix = [
+                [1, 0, 1, 0, 0],
+                [0, 1, 0, 1, 0],
+                [1, 0, 0, 0, 1],
+                [0, 1, 0, 1, 1],
+                [0, 0, 1, 0, 0]
+            ];
+            rowLabels = ["M1", "M2", "M3", "M4", "M5"];
+            colLabels = ["P1", "P2", "P3", "P4", "P5"];
+            document.getElementById("roc-stats-panel").classList.add("hidden");
+            renderROC();
+        }
+
+        function runROCStep() {
+            let changed = false;
+
+            // 1. Calculate row values and sort
+            let rowWeights = [];
+            for (let r = 0; r < 5; r++) {
+                let sum = 0;
+                for (let c = 0; c < 5; c++) {
+                    sum += rocMatrix[r][c] * Math.pow(2, 4 - c);
+                }
+                rowWeights.push({ index: r, label: rowLabels[r], weight: sum, data: [...rocMatrix[r]] });
+            }
+            // Sort rows in descending order
+            rowWeights.sort((a, b) => b.weight - a.weight);
+            
+            // Check if row order changed
+            for (let r = 0; r < 5; r++) {
+                if (rowLabels[r] !== rowWeights[r].label) changed = true;
+                rowLabels[r] = rowWeights[r].label;
+                rocMatrix[r] = rowWeights[r].data;
+            }
+
+            // 2. Calculate column values and sort
+            let colWeights = [];
+            for (let c = 0; c < 5; c++) {
+                let sum = 0;
+                for (let r = 0; r < 5; r++) {
+                    sum += rocMatrix[r][c] * Math.pow(2, 4 - r);
+                }
+                colWeights.push({ index: c, label: colLabels[c], weight: sum });
+            }
+            // Sort columns in descending order
+            colWeights.sort((a, b) => b.weight - a.weight);
+
+            // Reconstruct matrix columns based on sorted column indices
+            let newMatrix = Array.from({ length: 5 }, () => Array(5).fill(0));
+            let newColLabels = [];
+            for (let c = 0; c < 5; c++) {
+                let oldIdx = colWeights[c].index;
+                newColLabels.push(colWeights[c].label);
+                if (colLabels[c] !== colWeights[c].label) changed = true;
+                for (let r = 0; r < 5; r++) {
+                    newMatrix[r][c] = rocMatrix[r][oldIdx];
+                }
+            }
+            rocMatrix = newMatrix;
+            colLabels = newColLabels;
+
+            renderROC();
+
+            // Calculate Voids & Exceptional Elements for the structured blocks
+            let voids = 0;
+            let exceptional = 0;
+            for (let r = 0; r < 5; r++) {
+                for (let c = 0; c < 5; c++) {
+                    let val = rocMatrix[r][c];
+                    // High-level heuristic cell boundaries check
+                    let inCell1 = (r < 3 && c < 3);
+                    let inCell2 = (r >= 3 && c >= 3);
+                    if ((inCell1 || inCell2) && val === 0) {
+                        voids++;
+                    } else if (!(inCell1 || inCell2) && val === 1) {
+                        exceptional++;
+                    }
+                }
+            }
+
+            document.getElementById("roc-stats-panel").classList.remove("hidden");
+            document.getElementById("roc-stats-ee").innerText = exceptional;
+            document.getElementById("roc-stats-voids").innerText = voids;
+        }
+
+        // --- HOLLIER METHOD LOGIC ---
+        function computeHollier() {
+            let mCount = 4;
+            let fromTo = Array.from({ length: mCount }, () => Array(mCount).fill(0));
+
+            // Read input values
+            for (let r = 1; r <= mCount; r++) {
+                for (let c = 1; c <= mCount; c++) {
+                    if (r === c) continue;
+                    let val = parseFloat(document.getElementById(`h-${r}-${c}`).value) || 0;
+                    fromTo[r - 1][c - 1] = val;
+                }
+            }
+
+            // Calculate sums
+            let fromSums = Array(mCount).fill(0);
+            let toSums = Array(mCount).fill(0);
+            for (let i = 0; i < mCount; i++) {
+                for (let j = 0; j < mCount; j++) {
+                    fromSums[i] += fromTo[i][j];
+                    toSums[j] += fromTo[i][j];
+                }
+            }
+
+            // Calculate ratios
+            let machines = [];
+            for (let i = 0; i < mCount; i++) {
+                let ratio = toSums[i] === 0 ? Infinity : fromSums[i] / toSums[i];
+                machines.push({ index: i, name: "M" + (i + 1), from: fromSums[i], to: toSums[i], ratio: ratio });
+            }
+
+            // Sort descending of ratio
+            machines.sort((a, b) => b.ratio - a.ratio);
+
+            // Populate output results
+            let seq = machines.map(m => m.name).join(" &rarr; ");
+            document.getElementById("h-out-seq").innerHTML = seq;
+
+            let listHTML = "";
+            machines.forEach(m => {
+                let ratioStr = m.ratio === Infinity ? "&infin;" : m.ratio.toFixed(3);
+                listHTML += `<li><strong>${m.name}:</strong> Total From = ${m.from}, Total To = ${m.to}, Ratio = ${ratioStr}</li>`;
+            });
+            document.getElementById("h-out-list").innerHTML = listHTML;
+            document.getElementById("hollier-out-panel").classList.remove("hidden");
+        }
+
+        // --- SOLBERG BOTTLE-NECK SIZING LOGIC ---
+        let fmsProcessingTimes = [
+            [15, 25, 10], // WS1 (Part A, B, C)
+            [8,  12, 14], // WS2
+            [12, 6,  18], // WS3
+            [10, 15, 8]   // WS4
+        ];
+
+        function updateFMSSliders(changedPart) {
+            let sldA = parseFloat(document.getElementById("fms-sld-pa").value) || 0;
+            let sldC = parseFloat(document.getElementById("fms-sld-pc").value) || 0;
+
+            // Enforce sum of mix equals 100%
+            let sldB = 100 - (sldA + sldC);
+            if (sldB < 0) {
+                if (changedPart === 'pa') {
+                    sldC = 100 - sldA;
+                } else {
+                    sldA = 100 - sldC;
+                }
+                sldB = 0;
+            }
+
+            document.getElementById("fms-sld-pa").value = sldA;
+            document.getElementById("fms-sld-pc").value = sldC;
+            document.getElementById("fms-sld-pb").value = sldB;
+
+            document.getElementById("fms-val-pa").innerText = sldA + "%";
+            document.getElementById("fms-val-pb").innerText = sldB + "%";
+            document.getElementById("fms-val-pc").innerText = sldC + "%";
+
+            runFMSSizing();
+        }
+
+        function runFMSSizing() {
+            let mixA = (parseFloat(document.getElementById("fms-sld-pa").value) || 0) / 100;
+            let mixB = (parseFloat(document.getElementById("fms-sld-pb").value) || 0) / 100;
+            let mixC = (parseFloat(document.getElementById("fms-sld-pc").value) || 0) / 100;
+            let mix = [mixA, mixB, mixC];
+
+            // Servers counts
+            let servers = [
+                parseInt(document.getElementById("fms-srv-1").value) || 1,
+                parseInt(document.getElementById("fms-srv-2").value) || 1,
+                parseInt(document.getElementById("fms-srv-3").value) || 1,
+                parseInt(document.getElementById("fms-srv-4").value) || 1
+            ];
+
+            // Calculate Workloads
+            let workloads = [0, 0, 0, 0];
+            let ratios = [0, 0, 0, 0];
+            let bneckStationIdx = 0;
+            let maxRatio = 0;
+
+            for (let i = 0; i < 4; i++) {
+                let wl = 0;
+                for (let j = 0; j < 3; j++) {
+                    wl += mix[j] * fmsProcessingTimes[i][j];
+                }
+                workloads[i] = wl;
+                let ratio = wl / servers[i];
+                ratios[i] = ratio;
+
+                if (ratio > maxRatio) {
+                    maxRatio = ratio;
+                    bneckStationIdx = i;
+                }
+            }
+
+            // Calculations
+            let maxRate = servers[bneckStationIdx] / workloads[bneckStationIdx]; // parts/minute
+            let maxRateHr = maxRate * 60; // parts/hour
+
+            let sumWl = workloads.reduce((a, b) => a + b, 0);
+            let nStar = maxRate * sumWl;
+
+            // Render Output Panel
+            document.getElementById("fms-out-bneck").innerText = "Workstation " + (bneckStationIdx + 1);
+            document.getElementById("fms-out-rate").innerText = maxRateHr.toFixed(2);
+            document.getElementById("fms-out-nstar").innerText = nStar.toFixed(1);
+
+            // Render Utilizations
+            for (let i = 0; i < 4; i++) {
+                let util = (workloads[i] / servers[i]) * maxRate * 100;
+                document.getElementById(`fms-util-txt-${i + 1}`).innerText = util.toFixed(1) + "%";
+                document.getElementById(`fms-util-bar-${i + 1}`).style.width = util + "%";
+            }
+        }
+
+        // Quiz Correction engine
+        function checkQuiz(qNum, selectedOpt, type, explanation) {
+            let feedback = document.getElementById('quiz-feedback-' + qNum);
+            feedback.classList.remove('hidden');
+            
+            if (type === 'correct') {
+                feedback.innerHTML = `<p class="text-xs font-semibold mt-2 text-emerald-600">✅ ${explanation}</p>`;
+            } else {
+                feedback.innerHTML = `<p class="text-xs font-semibold mt-2 text-red-600">❌ ${explanation}</p>`;
+            }
+        }
+
+        // Initializer
+        window.onload = function() {
+            renderROC();
+            computeHollier();
+            runFMSSizing();
+        };
+    </script>
+</body>
+</html>
